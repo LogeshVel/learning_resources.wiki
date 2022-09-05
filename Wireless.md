@@ -1,3 +1,3 @@
 # Basics
 
-[Basic wireless concepts](https://www.cisco.com/web/TH/assets/docs/seminar/201001_night_academy_wireless_solutions.pdf)
+[Basic wireless concepts](https://github.com/LogeshVel/networking_resources/blob/main/Cisco_Wireless_Basics_Slides.pdf)
