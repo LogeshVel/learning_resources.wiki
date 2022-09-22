@@ -12,3 +12,58 @@ In the computer science world, the way how concurrency is achieved in various pr
 ![image](https://user-images.githubusercontent.com/69865283/191718704-5dd27ab6-b9c5-4374-bd01-313ff1ee43ef.png)
 
 Execution of tasks in a single core environment. Tasks are context switched between one another.
+
+
+# Parallelism
+
+Consider you are given two tasks of cooking and speaking to your friend over the phone. You could do these two things simultaneously. You could cook as well as speak over the phone. Now you are doing your tasks parallelly.
+
+Parallelism means performing two or more tasks simultaneously. Parallel computing in computer science refers to the process of performing multiple calculations simultaneously.
+
+![image](https://user-images.githubusercontent.com/69865283/191719015-0b454d93-035e-4f82-8a27-6c63c01227af.png)
+
+How is concurrency related to parallelism?
+* Concurrency and Parallelism refer to computer architectures which focus on how our tasks or computations are performed.
+
+* In a single core environment, concurrency happens with tasks executing over same time period via context switching i.e at a particular time period, only a single task gets executed.
+
+* In a multi-core environment, concurrency can be achieved via parallelism in which multiple tasks are executed simultaneously.
+
+
+# Threads
+
+Threads are a sequence of execution of code which can be executed independently of one another. It is the smallest unit of tasks that can be executed by an OS. A program can be single threaded or multi-threaded.
+
+# Process
+
+A process is an instance of a running program. A program can have multiple processes. A process usually starts with a single thread i.e a primary thread but later down the line of execution it can create multiple threads.
+
+![image](https://user-images.githubusercontent.com/69865283/191719275-b2c37df2-6b6b-415c-9f4c-4cb79f411df7.png)
+
+
+# Synchronous
+Imagine you were given to write two letters one to your mom and another to your best friend. You can not at the same time write two letters unless you are a pro ambidextrous.
+
+In a synchronous programming model, tasks are executed one after another. Each task waits for any previous task to complete and then gets executed.
+
+
+# Asynchronous
+
+Imagine you were given to make a sandwich and wash your clothes in a washing machine. You could put your clothes in the washing machine and without waiting for it to be done, you could go and make the sandwich. Here you performed these two tasks asynchronously.
+
+In an asynchronous programming model, when one task gets executed, you could switch to a different task without waiting for the previous to get completed.
+
+
+![image](https://user-images.githubusercontent.com/69865283/191719441-d9ff5ec7-51d6-4014-8b94-680bea1c2822.png)
+
+![image](https://user-images.githubusercontent.com/69865283/191719494-4be3af4a-34d8-4491-a029-7f66363383b0.png)
+
+![image](https://user-images.githubusercontent.com/69865283/191719568-d698ef16-8579-4ea1-9ff7-2b09f63016d9.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/191719605-ab17b27d-eb79-4f12-a016-f9f280da966e.png)
+
+
+
+
+
