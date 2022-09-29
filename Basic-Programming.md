@@ -76,5 +76,6 @@ While calling the function, the pointer to the original value is get passed so n
 
 Only method name, parameters, return types are defined
 
+Implementation is not defined.
 
 
