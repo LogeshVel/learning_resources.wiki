@@ -72,7 +72,9 @@ While calling the function, the entire value of the argument is copied to the fu
 
 While calling the function, the pointer to the original value is get passed so no copy process is required. This can modify the original value. No need to copy the values.
 
+# Method Signature
 
+Only method name, parameters, return types are defined
 
 
 
