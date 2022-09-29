@@ -64,6 +64,15 @@ In an asynchronous programming model, when one task gets executed, you could swi
 ![image](https://user-images.githubusercontent.com/69865283/191719605-ab17b27d-eb79-4f12-a016-f9f280da966e.png)
 
 
+# Call by value
+
+While calling the function, the entire value of the argument is copied to the function. The original (caller value) is not modified
+
+# Call by reference
+
+While calling the function, the pointer to the original value is get passed so no copy process is required. This can modify the original value. No need to copy the values.
+
+
 
 
 
