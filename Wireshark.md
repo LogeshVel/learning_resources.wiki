@@ -28,5 +28,19 @@ tcp.port in {47640..47650}
 
 ![image](https://user-images.githubusercontent.com/69865283/194735676-c0b6115e-ef86-4a03-8ba2-2f2c85c19638.png)
 
+# contains
+
+contains is case sensitive
+
+![image](https://user-images.githubusercontent.com/69865283/194736016-0b392c51-a306-4809-82b5-0ba2f8eba37d.png)
+
+
+# matches
+
+macthes is case insensitive
+
+![image](https://user-images.githubusercontent.com/69865283/194736219-c5a16211-bf15-4013-bc74-d89b32ac64dd.png)
+
+
 
 
