@@ -17,6 +17,15 @@ Allows two endpoints to exchange data reliably and efficiently over a network ev
 
 ![image](https://user-images.githubusercontent.com/69865283/195637249-944a1965-5b33-4e9b-9c03-8765486e7fd0.png)
 
+# Socket
+
+IP:Port is socket.
+
+![image](https://user-images.githubusercontent.com/69865283/195638677-3f4a3be6-91fb-4fda-9c43-6cb429094663.png)
+
+[Socket](https://www.scaler.com/topics/computer-network/socket-programming/)
+
+
 # Connection State
 
 There are 11 different TCP conenction states. Here is the few
