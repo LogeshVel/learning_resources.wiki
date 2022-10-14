@@ -111,5 +111,35 @@ Sometimes the MSS value of the SYN packets can be changed by the intermediate ro
 
 ![image](https://user-images.githubusercontent.com/69865283/195745393-5620580d-8824-46cf-97b2-2a6ab70cd80d.png)
 
+# ISN
+
+![image](https://user-images.githubusercontent.com/69865283/195852918-22bfc8c1-2933-4915-b8f5-3ffbe430c342.png)
+
+## Sequence number
+
+![image](https://user-images.githubusercontent.com/69865283/195853342-c48662fb-89fc-4af2-b8fe-0c584d134b6c.png)
+
+The Application data transported to the Transport layer. The transport layer then breaks the big chuck of data into pieces according to the **MSS** value they have negotiated.
+
+Lets assume MSS as 1460 bytes
+
+![image](https://user-images.githubusercontent.com/69865283/195854391-0b65d627-42e7-43c4-9b02-e113bb30cc0a.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195854528-242c924b-6d0d-4f8a-8816-17291c25c950.png)
+
+Acks for the received bytes.
+
+**The sequence number is a counter used to keep track of every byte sent outward by a host. 
+If a TCP packet contains 1400 bytes of data, then the sequence number will be increased by 1400 after the packet is transmitted.**
+
+**The acknowledgement number is a counter to keep track of every byte that has been received. If 1000 bytes are received by a host, it increases the acknowledgement number by 1000 when it sends out a packet in response.**
+
+[Reference](https://www.ibm.com/docs/en/zos-basic-skills?topic=layer-transmission-control-protocol-tcp)
+
+![image](https://user-images.githubusercontent.com/69865283/195854739-a6da2637-3964-4e76-a003-7f272f742578.png)
+
+
+
+
 
 
