@@ -49,7 +49,10 @@ Relative Sequence number is set by the wireshark. Because the client will advert
 
 ## Window size
 
-It is TCP receive buffer values. Meaning that the client can receive that amount of bytes from the Server at a time.
+It is TCP receive buffer values. Meaning that the receivercan receive that amount of bytes from the sender without sending the ACK.
+
+![image](https://user-images.githubusercontent.com/69865283/195746658-c3d87b00-4bac-4ee7-bb9b-4b105835684a.png)
+
 
 ![image](https://user-images.githubusercontent.com/69865283/195742582-e57c6c70-a32e-451c-b917-6069ea64da9d.png)
 
@@ -62,6 +65,8 @@ It is TCP receive buffer values. Meaning that the client can receive that amount
 ![image](https://user-images.githubusercontent.com/69865283/195743050-905d0ef6-bdfa-4072-acaa-c8631eec8a5e.png)
 
 ### Window Size
+
+
 
 ![image](https://user-images.githubusercontent.com/69865283/195743170-acc7c4ee-94cc-4774-9be6-412ce0efdda0.png)
 
@@ -77,7 +82,7 @@ It is TCP receive buffer values. Meaning that the client can receive that amount
 
 ![image](https://user-images.githubusercontent.com/69865283/195744448-30c7f67e-dd24-4abf-9408-940acea24d56.png)
 
-**The maximum calculated window size can be of 1Gb**
+![image](https://user-images.githubusercontent.com/69865283/195746114-7d63a09a-c274-4346-ab17-d743fbda2dc5.png)
 
 # MSS
 
