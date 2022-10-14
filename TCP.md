@@ -198,5 +198,42 @@ B - Bytes
 
 If the TCP window size of the Client is equal to the Bandwidth Delay product then only we could make use of the available Bandwidth.
 
+# Retransmission
+
+## Time based retransmission
+
+*Note: in the below example we have ack for the packet but in the real world its not the case. In real world the ACK is for bytes of data received. For simplicity we mentioned packet.
+
+![image](https://user-images.githubusercontent.com/69865283/195882454-6762c383-fd6d-44b5-9220-a15e647b70e2.png)
+
+## RTO - Retransmission Timeout 
+
+The Transmission control protocol (TCP) retransmission timeout (RTO) is calculated based on a round-trip time (RTT) with weighted smoothing.
+
+**This is the Standard retransmission time in TCP**
+
+![image](https://user-images.githubusercontent.com/69865283/195883382-57450e91-128e-49a7-83d8-1a3757d7647d.png)
+
+
+# Fast Retransmission
+
+**SACK (Selection ACK) must be supported for the Fast retransmission**
+
+
+![image](https://user-images.githubusercontent.com/69865283/195883810-53614ea7-7683-4aad-ae1a-8b33186fbc7f.png)
+
+When an endpoint receives 2 or 3 Dup ACKs with SACK (Dup ACK - The ACK number will be the same as the previous packet ACK number but in the TCP options the Seclection ACK will be done with the bytes ranges.) 
+
+The SACK supporting will be negotioted at the time of handshake. 
+
+![image](https://user-images.githubusercontent.com/69865283/195884547-d57647c6-9a55-48e3-8cfa-e4776b7bff89.png)
+
+# Spurious retransmission
+
+Basically “Spurious Retransmission” means that data was sent again that the receiver had already acknowledged but the Sender not got that ACK.
+
+![image](https://user-images.githubusercontent.com/69865283/195884785-4d67c542-41b0-4155-8589-f52f81c0509c.png)
+
+
 
 
