@@ -215,7 +215,7 @@ The Transmission control protocol (TCP) retransmission timeout (RTO) is calculat
 ![image](https://user-images.githubusercontent.com/69865283/195883382-57450e91-128e-49a7-83d8-1a3757d7647d.png)
 
 
-# Fast Retransmission
+# Fast Retransmission by SACK
 
 **SACK (Selection ACK) must be supported for the Fast retransmission**
 
@@ -233,6 +233,28 @@ The SACK supporting will be negotioted at the time of handshake.
 Basically “Spurious Retransmission” means that data was sent again that the receiver had already acknowledged but the Sender not got that ACK.
 
 ![image](https://user-images.githubusercontent.com/69865283/195884785-4d67c542-41b0-4155-8589-f52f81c0509c.png)
+
+
+# Duplicate Acknowledgements
+
+![image](https://user-images.githubusercontent.com/69865283/195886693-b0b6802e-d5f5-4ac7-8be2-7e3be83d36a5.png)
+
+## Dup ACK with SACK
+
+There can be the Dup ACK with the SACK to indicate the sender some intermidient seq have been missed(not receiver by the receiver)
+
+![image](https://user-images.githubusercontent.com/69865283/195886953-8fad29ee-e029-4cff-9315-a36d6d633773.png)
+
+**The Dup ACK will be continously sent until the sender sends the missed sequences.**
+
+Possibly,
+
+![image](https://user-images.githubusercontent.com/69865283/195887546-cf8f2b75-8912-4346-b809-f3e9151fba36.png)
+
+
+# Packet Loss - Cause
+
+![image](https://user-images.githubusercontent.com/69865283/195887844-e5166618-7974-4358-b46d-3518e8013452.png)
 
 
 
