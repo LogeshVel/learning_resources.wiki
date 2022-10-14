@@ -145,6 +145,16 @@ _Acknowledge number - number of bytes received by the host_
 
 ![image](https://user-images.githubusercontent.com/69865283/195857942-690bbbf1-4024-4d9b-bed3-cc9563525fd0.png)
 
+# Packet Loss
+
+![image](https://user-images.githubusercontent.com/69865283/195858206-4aade587-eb04-490b-92fb-e39bfa320d19.png)
+
+# Out of Order
+
+![image](https://user-images.githubusercontent.com/69865283/195858522-a8f9a52a-8ed5-4c83-b541-512a285a64c9.png)
+
+
+
 
 
 
