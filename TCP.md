@@ -49,7 +49,7 @@ There are 11 different TCP conenction states. Here is the few
 
 ![image](https://user-images.githubusercontent.com/69865283/195741879-54492d59-60b4-43e9-bd1f-41aaa4d7edb8.png)
 
-# iRTT
+## iRTT
 
 iRTT - initial round trip time. 
 
