@@ -32,5 +32,43 @@ There are 11 different TCP conenction states. Here is the few
 
 ![image](https://user-images.githubusercontent.com/69865283/195637665-2e1cc414-f4b9-4d38-85af-6c57c64558b8.png)
 
+# Handshake
+
+![image](https://user-images.githubusercontent.com/69865283/195741879-54492d59-60b4-43e9-bd1f-41aaa4d7edb8.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/195742024-17d37521-1d06-4f1b-91e2-43a7e2043e8a.png)
+
+Relative Sequence number is set by the wireshark. Because the client will advertise the server the random sequence number that it will start counting the packets and the server also did the same. But wireshark shows that (raw) and also the relative sequence number that starts from 0. So for us (humans) it will be lot more easier.
+
+![image](https://user-images.githubusercontent.com/69865283/195742169-504d0362-5175-4377-acff-09b3508373e2.png)
+
+## Flags
+
+![image](https://user-images.githubusercontent.com/69865283/195742464-8f9e03dd-c727-4863-9f88-4a53b1febf3f.png)
+
+## Window size
+
+It is TCP receive buffer values. Meaning that the client can receive that amount of bytes from the Server at a time.
+
+![image](https://user-images.githubusercontent.com/69865283/195742582-e57c6c70-a32e-451c-b917-6069ea64da9d.png)
+
+## TCP Options
+
+![image](https://user-images.githubusercontent.com/69865283/195742790-bfc950a9-77fd-4682-bbe5-73fdefe45f2d.png)
+
+## SYN/ACK
+
+![image](https://user-images.githubusercontent.com/69865283/195743050-905d0ef6-bdfa-4072-acaa-c8631eec8a5e.png)
+
+### Window Size
+
+![image](https://user-images.githubusercontent.com/69865283/195743170-acc7c4ee-94cc-4774-9be6-412ce0efdda0.png)
+
+
+### Server Side Options
+
+![image](https://user-images.githubusercontent.com/69865283/195743252-2838d1f6-de39-412b-886c-ea2ac78bf04a.png)
+
 
 
