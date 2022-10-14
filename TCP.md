@@ -132,12 +132,18 @@ Acks for the received bytes.
 **The sequence number is a counter used to keep track of every byte sent outward by a host. 
 If a TCP packet contains 1400 bytes of data, then the sequence number will be increased by 1400 after the packet is transmitted.**
 
+_Sequence number - number of bytes sent by the host_
+
+
 **The acknowledgement number is a counter to keep track of every byte that has been received. If 1000 bytes are received by a host, it increases the acknowledgement number by 1000 when it sends out a packet in response.**
+
+_Acknowledge number - number of bytes received by the host_
 
 [Reference](https://www.ibm.com/docs/en/zos-basic-skills?topic=layer-transmission-control-protocol-tcp)
 
 ![image](https://user-images.githubusercontent.com/69865283/195854739-a6da2637-3964-4e76-a003-7f272f742578.png)
 
+![image](https://user-images.githubusercontent.com/69865283/195857942-690bbbf1-4024-4d9b-bed3-cc9563525fd0.png)
 
 
 
