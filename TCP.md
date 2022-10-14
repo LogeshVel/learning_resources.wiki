@@ -49,6 +49,10 @@ There are 11 different TCP conenction states. Here is the few
 
 ![image](https://user-images.githubusercontent.com/69865283/195741879-54492d59-60b4-43e9-bd1f-41aaa4d7edb8.png)
 
+iRTT - initial round trip time. Calculated by the wireshark. We can see that when we click on the SYN/ACK packet.
+
+![image](https://user-images.githubusercontent.com/69865283/195750574-bc08bf8c-a5e5-4c6c-8eaa-056a0eb481d5.png)
+
 
 ![image](https://user-images.githubusercontent.com/69865283/195742024-17d37521-1d06-4f1b-91e2-43a7e2043e8a.png)
 
