@@ -231,7 +231,7 @@ The Transmission control protocol (TCP) retransmission timeout (RTO) is calculat
 
 ![image](https://user-images.githubusercontent.com/69865283/195883810-53614ea7-7683-4aad-ae1a-8b33186fbc7f.png)
 
-When an endpoint receives 2 or 3 Dup ACKs with SACK (Dup ACK - The ACK number will be the same as the previous packet ACK number but in the TCP options the Seclection ACK will be done with the bytes ranges.) 
+When an endpoint receives 3 Dup ACKs with SACK (Dup ACK - The ACK number will be the same as the previous packet ACK number but in the TCP options the Seclection ACK will be done with the bytes ranges.) 
 
 The SACK supporting will be negotioted at the time of handshake. 
 
