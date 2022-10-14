@@ -163,7 +163,40 @@ The Receive Window size is always been sent in all packets, which is used to say
 ![image](https://user-images.githubusercontent.com/69865283/195863907-cc54ec27-afc9-4f5f-b500-00e6b54d5b47.png)
 
 
+![image](https://user-images.githubusercontent.com/69865283/195866601-28319346-3d52-4503-bfd4-4265579fa73b.png)
 
+![image](https://user-images.githubusercontent.com/69865283/195866724-2553b75c-59e2-4252-86bf-56f3a58c29d3.png)
+
+# Zero Window
+
+The client is not processing the data and it will receive the data until the window size is equal to zero.
+
+![image](https://user-images.githubusercontent.com/69865283/195867278-dfe976ee-9b5a-4701-9b18-6fb992cf7f90.png)
+
+**Window size 0 indicates that no more space left to receive data the Server has to stop sending the data.**
+
+After some time either the Client can request the data once it processed the data (got some space in buffer) else the Server can query the client like any update on the window size.
+
+![image](https://user-images.githubusercontent.com/69865283/195867921-b40a4555-6b4f-4ddd-b58e-ecd53f19dd3b.png)
+
+The Window size can actually limits the bandwidth. Even the Server and the network is ready to send the large data if the client has smaller window size then the Server won't send the data.
+
+![image](https://user-images.githubusercontent.com/69865283/195868558-e5a9350e-6156-4847-9401-38deaea8dcde.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195868736-ab9b28a1-b3e0-407d-a13e-75a3f3a51445.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195869075-1c8207c2-113b-43e0-bb6c-4ae3e76c735a.png)
+
+
+# Bandwidth Delay product
+
+b - bits
+
+B - Bytes
+
+![image](https://user-images.githubusercontent.com/69865283/195869564-f623b0a3-f1d6-4a9b-838a-d715cc86d060.png)
+
+If the TCP window size of the Client is equal to the Bandwidth Delay product then only we could make use of the available Bandwidth.
 
 
 
