@@ -25,6 +25,19 @@ IP:Port is socket.
 
 [Socket](https://www.scaler.com/topics/computer-network/socket-programming/)
 
+# TCP Header
+
+![image](https://user-images.githubusercontent.com/69865283/195749412-985d3a7f-2773-487a-90fa-555b7305b9e6.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195749462-1b68eba3-d169-4413-869f-d2412124c628.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195749505-f0a4a398-3ff7-4f20-9693-15f01a144822.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195749540-33c0feee-5217-4494-aaa1-f5686ce8085e.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195749577-c99b2dd4-cd08-4144-9ef9-92b397610604.png)
+
+
 
 # Connection State
 
