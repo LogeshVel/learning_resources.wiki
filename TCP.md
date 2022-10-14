@@ -71,4 +71,22 @@ It is TCP receive buffer values. Meaning that the client can receive that amount
 ![image](https://user-images.githubusercontent.com/69865283/195743252-2838d1f6-de39-412b-886c-ea2ac78bf04a.png)
 
 
+# TCP Window scale
+
+![image](https://user-images.githubusercontent.com/69865283/195744073-db3d016c-3d36-472b-9bf1-75f4d8e0b0ca.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195744448-30c7f67e-dd24-4abf-9408-940acea24d56.png)
+
+**The maximum calculated window size can be of 1Gb**
+
+# MSS
+
+![image](https://user-images.githubusercontent.com/69865283/195744804-5a98f558-6776-48a6-9146-e5289a8742a4.png)
+
+Sometimes the MSS value of the SYN packets can be changed by the intermediate routers(if it is configured to do so). The reason is if the Client sends the MSS value as 1460 and sent it to the wire, it should come across the networks. once it reaches the router it will see the MSS and its MTU if the MSS is greater than the MTU then that router will reduce the MSS to its MTU - 40. The - 40 is for the IP headers and Ethernet headers.. Since MSS is Maximum segement size (TCP segment). The MTU size considers the whole packet size.
+
+
+![image](https://user-images.githubusercontent.com/69865283/195745393-5620580d-8824-46cf-97b2-2a6ab70cd80d.png)
+
+
 
