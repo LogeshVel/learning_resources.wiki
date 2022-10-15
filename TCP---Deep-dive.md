@@ -180,6 +180,12 @@ Sender sends some data waits for ACK, then increases the size and waits for ACK.
 ![image](https://user-images.githubusercontent.com/69865283/195972672-44af5d3c-789f-4b8c-87ba-8c415c5d2b28.png)
 
 
+Below is the throughput graph which is used to see how the Congestion window build and rebuilds
+
+Statistics -> TCP Stream Graphs -> Throughput
+
+![image](https://user-images.githubusercontent.com/69865283/195972901-58c8fc62-1620-476a-9f0b-261521965057.png)
+
 
 
 
