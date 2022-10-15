@@ -47,6 +47,8 @@ This SACK makes that data to be fast retransmitted... Since the packet is delayi
 
 # Congestion Control
 
+[Reference](https://www.educative.io/answers/what-is-congestion-control-in-tcp)
+
 ![image](https://user-images.githubusercontent.com/69865283/195964471-c5d1b02d-125a-45eb-8b00-6129dec77a5f.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/195964506-51a3e089-5aa3-4013-9bfb-cc02a2e0a453.png)
