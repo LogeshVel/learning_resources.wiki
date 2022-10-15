@@ -45,6 +45,95 @@ This SACK makes that data to be fast retransmitted... Since the packet is delayi
 
 ![image](https://user-images.githubusercontent.com/69865283/195963913-f66c9d87-8abe-4bc2-99dd-1de18deddbf4.png)
 
+# Congestion Control
+
+![image](https://user-images.githubusercontent.com/69865283/195964471-c5d1b02d-125a-45eb-8b00-6129dec77a5f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195964506-51a3e089-5aa3-4013-9bfb-cc02a2e0a453.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/195964512-646ba565-b12e-4e51-953f-d24fb13bfbd2.png)
+
+The Endpoints that uses TCP were smart but not the Network
+
+![image](https://user-images.githubusercontent.com/69865283/195964541-7d534d74-a5d3-4c15-b8d3-c587239930b4.png)
+
+## Core Components
+There are lots of Congestion control algorithms out there.
+
+### Initial window
+
+At first the sender will send the 2 full size MSS packet and waits for the receiver to ACK that. Once the reciever ACks then it starts sending the data
+
+The Number of packets that put into the wire initially that depends on the Congestion control algorithm
+
+![image](https://user-images.githubusercontent.com/69865283/195965187-1f99d435-572d-4bba-b1db-bcd786247b14.png)
+
+### Slow Start
+
+After the intial data transfer, the sender then doubles the packet count that have sent in the initial window and waits for the acks and then doubles the packets and so on...
+
+![image](https://user-images.githubusercontent.com/69865283/195965240-206a1fe0-9df9-4a17-ae92-9965dc9eb7af.png)
+
+*cwnd - Congestion Window
+
+Note: The Congestion Window size is never put into the wire. We can't find whats the value of the Congestion window.
+
+![image](https://user-images.githubusercontent.com/69865283/195965375-bc33763c-b9f5-45a3-bd4b-618db987f1e4.png)
+
+
+*ssthresh - Slow Start Threshold.
+
+Once the Slow Start threshold is met the Congestion window mechanism is changed from Slow Start to the Congestion Avoidance.
+
+### Congestion Avoidance
+
+In the Congestion Avoidance state the packects stops doubling (seen in slow start) and increments one packet each time it got success ACKs
+
+![image](https://user-images.githubusercontent.com/69865283/195965447-c4dd5652-aa45-4f2f-9607-0003f4c678eb.png)
+
+### Timeout (Packet Loss)
+
+We send the packet but we haven't received the response
+
+When the Congestion algorithm detects the packet loss it just halves the current size, moves to the Slow start and then sets new Slow start threshold and then again moves to the Congestion Avoidance state gradually.
+
+![image](https://user-images.githubusercontent.com/69865283/195965544-f39b6c2e-ae27-4395-8aed-9dee897e5c0e.png)
+
+**The Congestion window size will be halfed even for one packet loss.. so this is not the efficient way to handle the scenario so comes the _Fast Recovery_**
+
+
+### Fast Recovery
+
+In the Fast recovery instead of backing off to half of the current size the congestion size will be becked off to little lower (not halfed can be 1/4th kindoff)
+
+![image](https://user-images.githubusercontent.com/69865283/195965711-0c947d3f-ce2f-4d8d-9700-2d486d8e6f0d.png)
+
+
+## Receive Window
+
+The Sender is limited to send the data not beyond the receive window
+
+![image](https://user-images.githubusercontent.com/69865283/195964581-8b503d90-6387-45d3-bfd9-8126eb626de5.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/195964878-e0886217-29c2-45c6-be3a-156a994b879f.png)
+
+Eventhough the recieve window is at its max (1GB) the sender will decide how much data should i send. 
+
+Its depends on the the congestion window or the receive window value which is smaller then thats the max data in flight.
+
+
+Also the max data in flight is depends on the Bandwidth Delay Product(BDP)
+
+## Receive window VS Congestion Control
+
+![image](https://user-images.githubusercontent.com/69865283/195964984-3d053c62-daaf-433a-9a9f-c8a52579252b.png)
+
+
+
+
+
 
 
 
