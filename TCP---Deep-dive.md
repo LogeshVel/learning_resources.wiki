@@ -186,7 +186,19 @@ Statistics -> TCP Stream Graphs -> Throughput
 
 ![image](https://user-images.githubusercontent.com/69865283/195972901-58c8fc62-1620-476a-9f0b-261521965057.png)
 
+# TCP Analysis feature - Wireshark
 
+![image](https://user-images.githubusercontent.com/69865283/195987578-de1f99bc-0c35-46f8-a2e6-8f6cf97e9495.png)
+
+**Whenever in the Wireshark packet if we see [] then it is calculted by the Wireshark**
+
+![image](https://user-images.githubusercontent.com/69865283/195987652-07f10be0-084b-418c-b960-d39cb90340d3.png)
+
+# TCP Window update
+
+Here in the image, packet number 229 and 232 is same except the TCP window size. The Ack number is same for the both packets.
+
+![image](https://user-images.githubusercontent.com/69865283/195988639-7057ecca-3913-4091-95d9-b6d370449c7c.png)
 
 
 
