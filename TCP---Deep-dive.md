@@ -169,6 +169,17 @@ Since the COngestion window size is not advertised we need to calculate that. We
 ![image](https://user-images.githubusercontent.com/69865283/195966494-5a5b8113-ba76-482b-8bbb-aaaa1afa22d1.png)
 
 
+In the Below image u could see the maximum receiver window size of the receiver is 212992. So the Sender will not have the congestion window greater than this or the bytes in flight won't be greater than this.
+
+![image](https://user-images.githubusercontent.com/69865283/195972585-d8d25df1-5fe2-4bf3-a0dc-db614914ab06.png)
+
+From the below image u could see that the slow start happens after the congestion window collapse.
+
+Sender sends some data waits for ACK, then increases the size and waits for ACK.......
+
+![image](https://user-images.githubusercontent.com/69865283/195972672-44af5d3c-789f-4b8c-87ba-8c415c5d2b28.png)
+
+
 
 
 
