@@ -102,6 +102,19 @@ It is TCP receive buffer values. Meaning that the receivercan receive that amoun
 
 ![image](https://user-images.githubusercontent.com/69865283/195743252-2838d1f6-de39-412b-886c-ea2ac78bf04a.png)
 
+## Session Termination
+
+Consider Endpoint A and B. 
+
+If A is sends Fin, B responds with ACK and the same happens in other direction B sends Fin, Responds with ACK.
+
+![image](https://user-images.githubusercontent.com/69865283/195995516-75a19ff6-082f-4d27-828f-d7765007192d.png)
+
+**Termination is kind of 4 way handshake.(2 pairs)**. But that can be done in only 2 packets. A sends Fin and B responds with FIN and ACK(ACKing the FIN and also it sends the FIN in the same packet).
+
+![image](https://user-images.githubusercontent.com/69865283/195995726-935e42b0-972e-4462-9dc5-c2de642e7bea.png)
+
+
 
 # TCP Window scale
 
