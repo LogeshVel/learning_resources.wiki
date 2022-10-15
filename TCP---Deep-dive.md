@@ -105,7 +105,9 @@ When the Congestion algorithm detects the packet loss it just halves the current
 
 ### Fast Recovery
 
-In the Fast recovery instead of backing off to half of the current size the congestion size will be becked off to little lower (not halfed can be 1/4th kindoff)
+In the Fast recovery instead of backing off to half of the current size of the congestion window, it  will be backed off to little lower size(not halfed can be 1/4th kindoff) 
+
+Again from there it will start the Slow Start and then move the Congestion Avoidance state..
 
 ![image](https://user-images.githubusercontent.com/69865283/195965711-0c947d3f-ce2f-4d8d-9700-2d486d8e6f0d.png)
 
