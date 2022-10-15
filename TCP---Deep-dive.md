@@ -158,6 +158,14 @@ The sender will calculate the latency and tries to adjust the congestion window 
 
 ![image](https://user-images.githubusercontent.com/69865283/195966362-a7fd9d1e-77de-4a6b-817e-5ca6742572e0.png)
 
+# Measuring Bytes in Flight
+
+Since the COngestion window size is not advertised we need to calculate that. We could calculate that successfuly only when the packet capture is done at the sender side.
+
+![image](https://user-images.githubusercontent.com/69865283/195966453-f5627c28-fa5b-4089-bf98-5e0b9f25ad62.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195966494-5a5b8113-ba76-482b-8bbb-aaaa1afa22d1.png)
+
 
 
 
