@@ -144,6 +144,19 @@ Also the max data in flight is depends on the Bandwidth Delay Product(BDP)
 
 ![image](https://user-images.githubusercontent.com/69865283/195964984-3d053c62-daaf-433a-9a9f-c8a52579252b.png)
 
+# Congestion Detection
+
+## Packet Loss
+
+When it saws the packet loss then it sticks with the previous congestion window size where it get the success ACKs
+
+![image](https://user-images.githubusercontent.com/69865283/195966320-718c6db0-22f2-40bd-a15f-c88587c8be37.png)
+
+## Latency
+
+The sender will calculate the latency and tries to adjust the congestion window based on that to avoid the congestion.
+
+![image](https://user-images.githubusercontent.com/69865283/195966362-a7fd9d1e-77de-4a6b-817e-5ca6742572e0.png)
 
 
 
