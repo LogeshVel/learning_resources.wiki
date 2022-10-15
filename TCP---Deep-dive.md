@@ -28,7 +28,22 @@ SACK acknowledges the all the data before the point of loss and all the data aft
 ![image](https://user-images.githubusercontent.com/69865283/195963148-4ca49ed5-586a-47ff-8674-c79e5b6f4033.png)
 
 
+# DSACK
 
+![image](https://user-images.githubusercontent.com/69865283/195963275-e71f2b35-aa69-4a06-92b6-e967d9f56561.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195963281-093553af-e37a-40ca-b6ec-ed7fc1a11132.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195963297-d64131da-dd25-4a88-ab20-4812ce18220e.png)
+
+This SACK makes that data to be fast retransmitted... Since the packet is delaying but not lost
+
+![image](https://user-images.githubusercontent.com/69865283/195963321-b467da36-155f-4962-8b95-b15bec3683d0.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/195963861-fb98c68d-fcd9-4257-b2fc-20aaa021c5ee.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195963913-f66c9d87-8abe-4bc2-99dd-1de18deddbf4.png)
 
 
 
