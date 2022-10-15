@@ -111,6 +111,18 @@ Again from there it will start the Slow Start and then move the Congestion Avoid
 
 ![image](https://user-images.githubusercontent.com/69865283/195965711-0c947d3f-ce2f-4d8d-9700-2d486d8e6f0d.png)
 
+## Flavors of Congestion Algorithms
+
+**All these values, initial window size, slow start threshold, backoff size all depends on the flavor of TCP used**
+
+![image](https://user-images.githubusercontent.com/69865283/195966141-9e956cf4-4d59-4e08-969d-848750cd6b3b.png)
+
+![image](https://user-images.githubusercontent.com/69865283/195966289-4f798b12-852f-4d8e-9319-fd00aa9c0340.png)
+
+
+*LFN - Long Fat networks (High bandwidth and High latency - 10Gbps,150ms)
+CTCP - Compund TCP
+
 
 ## Receive Window
 
