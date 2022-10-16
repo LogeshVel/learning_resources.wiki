@@ -19,6 +19,42 @@ Typically, after a client is assigned an address, it will validate that it's the
 
 In the DHCP process, the server will indicate to the client the length of time the address will be assigned. After this amount of time, the IP address will be released back into the dynamic pool for reassignment. At any point during the lease, the client has the ability to renew the lease and keep the same IP address as long as it's still available, or the server can tell the client when to request a renew.
 
+
+The DHCP sequence is
+
+- Discover
+- Offer
+- Request
+- Acknowledge
+
+# Discover - Broadcast
+
+In this Discover, the Client reaches for the DHCP server via Broadcast.
+
+When a client is trying to set itself up, it know’s NOTHING about the network it is on. Therefore it has to send it’s message by **broadcast** as it does not know what IP address the DHCP server is currently on.
+
+Therefore it broadcasts the Discover so that any and all DHCP servers on the same LAN segment can offer an IP address.
+
+Likewise at the Request stage, the client still hasn’t finalised it’s network information, so it again has to **broadcast the Request packet.**
+
+
+# Offer - Unicast or Broadcast
+
+The Offer is sent by the DHCP Server. It can be either Unicast or Broadcast, which depends on the **Bootp flag** set by the Client in the Discover request. If the **Broadcast Flag** under the **Bootp Flags** of the Discover request by the client is set then the response (Offer and ACK) from the Server will be Broadcast. If that flag is unset (0) then the Offer and ACK from the DHCP server will be a unicast.
+
+# Request - Broadcast
+
+Based on the offers from the multiple DHCP servers the Client selects an offer and sends the Request in Broadcast
+
+# Ack - Unicast or Broadcast
+
+The Server then acknowledges with the DHCP request of the Client either via Unicast or Broadcast depending the Bootp Flag set at the Discover request.
+
+
+
+
+
+
 # DHCP Server Hostname
 
 ![image](https://user-images.githubusercontent.com/69865283/196035652-990f71ed-c9fd-49ca-8720-ba59fab3ff8f.png)
