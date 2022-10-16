@@ -1,4 +1,22 @@
+
+![image](https://user-images.githubusercontent.com/69865283/196032480-8b628f46-4570-47d0-9967-4d9d506ec876.png)
+
+
 ![image](https://user-images.githubusercontent.com/69865283/195748965-f572c143-6d0b-4668-a1d7-6b99e5458306.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196032532-57f04df7-1ec6-4a83-9a2d-af37a6e8b854.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196032624-620985eb-2442-4c8b-84e2-73c23a4325c2.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196032679-8bb396c5-623f-4120-8967-436e712f9f69.png)
+
+Network unreachable means, there is no route to the target network itself. (ex: 10.10.10.0/24 network has no route)
+
+Host unreachable - the network is reachable and able to get into the network but in that network we are not able to find the target Host. (seems the host is not reachable. Ex: 10.10.10.10)
+
+Port unreachable - we could find the network, and get into the host but the host transport layer port is not available.
+
+Fragmentation needed - this means the packet size exceeds the MTU but when the router tries to fragement it, router saws that the Don't Fragment bit is set so the router replies with the Destination unreachable with the Fragementation needed message.
 
 If you are interested, here is a [full list with all ICMP codes and types](http://www.iana.org/assignments/icmp-parameters/icmp-parameters.xml).
 
