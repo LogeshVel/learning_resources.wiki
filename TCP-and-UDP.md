@@ -8,3 +8,8 @@
 
 ![image](https://user-images.githubusercontent.com/69865283/195995971-75839a8c-395a-45c0-bc95-13dca0e6ac04.png)
 
+![image](https://user-images.githubusercontent.com/69865283/196014276-aa807a6d-21cb-432d-9d34-fb4d54ef6b59.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196014304-bf91e759-aa81-4ba5-ab0d-957957536a98.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196014311-fb0aa122-e717-4b64-9170-5006bb2744fc.png)
