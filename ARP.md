@@ -1,5 +1,8 @@
 # ARP
 
+**ARP is Layer 2 broadcast. Since it knows the IP but needs the MAC of the host who is having that IP so its L2 Broadcast**
+
+
 ![image](https://user-images.githubusercontent.com/69865283/196019372-5d78191a-04a4-40db-8aca-2077767656db.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/196019385-ff460159-53e3-4caa-bafd-3d6126dbe61c.png)
@@ -17,5 +20,6 @@
 [Proxy ARP, Gratuitous ARP](https://www.practicalnetworking.net/series/arp/address-resolution-protocol/)
 
 [ARP video](https://www.practicalnetworking.net/series/arp/arp-in-5-minutes/)
+
 Ipv6 doesn't uses ARP. It uses neighbor discovery
 
