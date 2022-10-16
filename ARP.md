@@ -1,6 +1,8 @@
 # ARP
 
-**ARP is Layer 2 broadcast. Since it knows the IP but needs the MAC of the host who is having that IP so its L2 Broadcast**
+**ARP request is Layer 2 broadcast. Since it knows the IP but needs the MAC of the host who is having that IP so its L2 Broadcast**
+
+**Where as the ARP response is unicast. since the reciver knows the sender**
 
 
 ![image](https://user-images.githubusercontent.com/69865283/196019372-5d78191a-04a4-40db-8aca-2077767656db.png)
