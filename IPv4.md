@@ -46,6 +46,20 @@ Sometimes, IP will build a packet that's larger than the network can handle. Rem
 
 ## IP Fragment Ex
 
+Two important field to look
+
+- More Fragments
+
+- Fragment Offset
+
+```
+If More Fragments is set and Fragment offset is 0 then this is the First fragmented packet of the large size packet. 
+
+If More Fragments is not set and Fragment Offset has some value then that is the last fragemented packet of the large size packet.
+
+The Fragment offset value tells from which byte of the Big packet it carries. (Multiply the offset value with 8 to get the bytes value)
+```
+
 Now, this is just a two‑packet trace file, simple, and it was taken by **sending a ping that was too large**. So I went ahead and used the length switch to send a packet that was larger than 1500. Now, in this case, the sending interface is what fragmented the packet as it left the interface. However, this function would work exactly the same if this was a router that actually did the fragmentation. So let's examine. So if we come up here to our first packet, we can see that Wireshark is telling us that this is a fragmented IP protocol. So I can come down to my IP header values, and I see I have no real DiffServ field. The total length of this packet, including the IP header, is 1500, and I come down here to Flags. 
 
 Now, in this case, I can see that **I have More fragments is Set**. That means that this packet, although it's 1500, is a fragment of a larger packet, and there are more fragments to follow. Down here I can see **Fragment offset: 0.** _That means that this is the first fragment in the chain._ 
