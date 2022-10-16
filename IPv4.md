@@ -70,8 +70,9 @@ So we start our data at 0. That's how we start counting. Okay, so let's take a l
 
 ![image](https://user-images.githubusercontent.com/69865283/196022614-9dbe7233-3505-4d48-974f-fb1982356be8.png)
 
+![image](https://user-images.githubusercontent.com/69865283/196032192-97969ccf-f043-4931-9846-4fefd6e048ea.png)
 
-![image](https://user-images.githubusercontent.com/69865283/196022554-ea6f1c9c-06df-4181-9abf-2821270e7296.png)
+![image](https://user-images.githubusercontent.com/69865283/196032354-dc87e975-2c5b-45b4-a40f-d11de96248dc.png)
 
 
 
