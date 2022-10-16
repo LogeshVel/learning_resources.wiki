@@ -45,4 +45,26 @@ Sometimes, IP will build a packet that's larger than the network can handle. Rem
 ![image](https://user-images.githubusercontent.com/69865283/196021075-86f71581-d635-4afc-a0eb-c209b090790c.png)
 
 
+# IP TTL
+
+![image](https://user-images.githubusercontent.com/69865283/196021237-5220fb75-7b4f-4b0f-a235-f32b22f7c012.png)
+
+The Time to Live field and IP is **not a function of time**, but rather it's a value that's progressively decremented as the packet traverses routers and layer 3 switches. As that packet travels through a network, each router will decrement this value by one. If this value ever goes down to 0 or expires, **the router will drop the packet and reply with an ICMP message indicating that the time to live was exceeded.** 
+
+In the opposite direction of communication, a station will use its own starting full count TTL value when it transmits a packet. The same process will happen in the opposite direction. This way we can have an educated guess as far as how many routers a packet has traveled through. These days, the TTL value usually starts as one of these three numbers: 255, 128, or 64.
+
+If we see a packet that has a TTL of 253 then, we can determine that the TTL likely started at 255 and has been routed twice. Remember, the TTL field is useful to determine how many router hops away a station is. This is one reason why the TTL value is shown when we ping something. It gives us a good estimate of how many routers the packet has traveled through on the return path.
+
+![image](https://user-images.githubusercontent.com/69865283/196021155-852e9fa5-0091-4123-93ac-116e416e3adc.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196021171-b2465b0a-c456-46b9-bb81-08138a666bc9.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196021176-4f76c9f2-2516-4a23-b96a-7c5c9f818483.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196021189-7a10c21b-8931-4cc2-885c-558fa73b2f53.png)
+
+TTL value can start with 
+
+![image](https://user-images.githubusercontent.com/69865283/196021217-eb25edfb-cde7-4f13-b638-554a2c4fb1e0.png)
+
 
