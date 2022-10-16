@@ -29,3 +29,14 @@ But this not the scenario always, sometimes the ARP request might be unicast as 
 
 Ipv6 doesn't uses ARP. It uses neighbor discovery
 
+# ARP Request
+
+![image](https://user-images.githubusercontent.com/69865283/196020651-9ee2c48b-67e5-44dc-ab95-2e257c5af17a.png)
+
+# ARP Reply
+
+![image](https://user-images.githubusercontent.com/69865283/196020663-60c60776-cb19-40f8-af7a-28cff8c0b040.png)
+
+
+
+
