@@ -44,6 +44,23 @@ Sometimes, IP will build a packet that's larger than the network can handle. Rem
 
 ![image](https://user-images.githubusercontent.com/69865283/196021075-86f71581-d635-4afc-a0eb-c209b090790c.png)
 
+## IP Fragment Ex
+
+Now, this is just a two‑packet trace file, simple, and it was taken by **sending a ping that was too large**. So I went ahead and used the length switch to send a packet that was larger than 1500. Now, in this case, the sending interface is what fragmented the packet as it left the interface. However, this function would work exactly the same if this was a router that actually did the fragmentation. So let's examine. So if we come up here to our first packet, we can see that Wireshark is telling us that this is a fragmented IP protocol. So I can come down to my IP header values, and I see I have no real DiffServ field. The total length of this packet, including the IP header, is 1500, and I come down here to Flags. 
+
+Now, in this case, I can see that **I have More fragments is Set**. That means that this packet, although it's 1500, is a fragment of a larger packet, and there are more fragments to follow. Down here I can see **Fragment offset: 0.** _That means that this is the first fragment in the chain._ 
+
+So we start our data at 0. That's how we start counting. Okay, so let's take a look at the second packet. This is where I can see that this is a smaller one. Here in my Total Length, I can see that this is **148 bytes**, and if I come down to the Flags field, I can see that **More fragments is Not set**. That means that **this is the final fragment**. So we just have two fragments here that make up a larger packet. Down here, I can see the _**Fragment offset is 185. And you might be thinking 185? What does that have to do with 1500 up above? How do I reconcile those two values? Well, if you take the number of 185 and you multiply it by 8, you'll find that that is 1480**_. So what this is saying is offset the data, plug this data, cut and paste it at 1480, which is exactly past where the first one ends. Remember, **1480 also includes a 20‑byte IP header**. So as soon as we take away that 20 bytes, the actual encompassed payload is 1480. So this second packet, the second fragment starts at 1480 into the data stream. That's where we can reassemble those fragments, and we can pass them up the receiving IP stack. So remember, along the way, this fragmentation may happen, but it'll only happen as long as we don't have the do not fragment bit set.
+
+ If this bit is set, then the routers cannot break up these packets, and it will return an ICMP do not fragment bit is set, but we need to fragment.
+
+![image](https://user-images.githubusercontent.com/69865283/196022614-9dbe7233-3505-4d48-974f-fb1982356be8.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/196022554-ea6f1c9c-06df-4181-9abf-2821270e7296.png)
+
+
+
 
 # IP TTL
 
