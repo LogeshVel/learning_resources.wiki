@@ -4,6 +4,10 @@
 
 **Where as the ARP response is unicast. since the reciver knows the sender**
 
+But this not the scenario always, sometimes the ARP request might be unicast as well.. Image a scenario where the Host A resolves the MAC using the ARP request broadcast and response unicast. After the time out or before the timeout going to occur the **Host A sends the ARP unicast request to check whether the Host B is still there or not. So it uses ARP unicast request. _But still the Target Mac address in the ARP payload is 00:00:00:00:00:00_**
+
+![image](https://user-images.githubusercontent.com/69865283/196020208-a4c43c41-bffd-46ec-8346-82f5c3ad6a81.png)
+
 
 ![image](https://user-images.githubusercontent.com/69865283/196019372-5d78191a-04a4-40db-8aca-2077767656db.png)
 
