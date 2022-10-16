@@ -10,6 +10,10 @@
 
 ![image](https://user-images.githubusercontent.com/69865283/196014423-c46bfc7f-9641-493c-afcf-5b5f537c600c.png)
 
+## netstat
+
+![image](https://user-images.githubusercontent.com/69865283/196014975-a5371d0e-589a-4d7c-9f91-4770380ce809.png)
+
 
 
 # UDP
