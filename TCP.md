@@ -37,6 +37,29 @@ IP:Port is socket.
 
 ![image](https://user-images.githubusercontent.com/69865283/195749577-c99b2dd4-cd08-4144-9ef9-92b397610604.png)
 
+![image](https://user-images.githubusercontent.com/69865283/196013468-8c7af91c-ee96-4e9e-9ab3-1b944c78de3b.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196013483-f3e01e6e-3b29-4168-bf23-ae7f433150ae.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196013647-1e23665c-bfb5-47eb-baaa-43542452cd15.png)
+
+
+**Push flag in the sender side says don't put me in the buffer quickly send me on to the wire. In the receiver side, don't put me in buffer quikly send me to the application**
+
+![image](https://user-images.githubusercontent.com/69865283/196013567-e67ba872-e929-4eb8-b906-bdaac93c2f49.png)
+
+In TCP, packets with the "Reset" (RST or R) flag are sent to abort a connection. Probably the most common reason you are seeing this is that an SYN packet is sent to a closed port.
+
+But RST packets may be sent in other cases to indicate that a connection should be closed. 
+
+![image](https://user-images.githubusercontent.com/69865283/196013697-ea420f85-494c-4a07-b239-c6ce8170b26e.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196013749-136fe38d-594c-45d7-a7b1-bfa15abde370.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196013785-ce9dae51-8740-462c-ad9a-8f018febd1be.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196013853-20787ec0-d5b0-4f3d-98ca-a9d7b3eff792.png)
+
 
 
 # Connection State
