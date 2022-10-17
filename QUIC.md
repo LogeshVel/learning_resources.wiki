@@ -1,3 +1,12 @@
+The Connection request and the TLS Client hello are happend in the same packet.
+
+The ACk for the connection request and the TLC Server hello is in the response packet for the request
+
+
+**Only in the initial converstion (1 request, 2 ACK, 3 client ACk) the headers of the QUIC is clear text after that the all the packets of the QUIC is encrypted**
+
+![image](https://user-images.githubusercontent.com/69865283/196078599-5e42f746-84ba-4317-8503-f30734243c50.png)
+
 
 ![image](https://user-images.githubusercontent.com/69865283/196075986-e2a6a49b-9a78-4271-a031-cd7a709abd97.png)
 
