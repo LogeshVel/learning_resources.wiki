@@ -12,3 +12,18 @@
 
 ![image](https://user-images.githubusercontent.com/69865283/196073703-980d0168-0ba0-466b-ba5b-d54794cc4776.png)
 
+# HTTPS PCAP
+
+## Client Hello
+
+
+After the TCP connection, there is a Client hello packet
+
+![image](https://user-images.githubusercontent.com/69865283/196074286-f7895e16-c4b6-495c-94a2-8685607b1b53.png)
+
+## Server Hello
+
+![image](https://user-images.githubusercontent.com/69865283/196074345-662cc783-8279-4d81-95dc-193e157aaaa6.png)
+
+
+
