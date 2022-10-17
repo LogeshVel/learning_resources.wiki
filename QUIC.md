@@ -138,6 +138,10 @@ Another core feature of QUIC is the ability to support streams. Now, HTTP/2 over
 
 It's possible, let's just say that the IPs or port numbers changed, this QUIC Connection could still live on between these two endpoints. So QUIC is poised for mobility or for any other path adjustment within the network between the two endpoints.
 
+**Streams in a single QUIC connection and its Application data along with it**
+
+![image](https://user-images.githubusercontent.com/69865283/196083909-2023056c-f0b9-4163-857e-da6240e703d5.png)
+
 
 # Packet/Frames
 
@@ -148,6 +152,11 @@ Note: The Padding is done when the QUIC payload is smaller so that Network Devic
 ![image](https://user-images.githubusercontent.com/69865283/196083078-739b8a82-d1e0-42ba-81b8-9d7ba91c8023.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/196083257-52785480-7632-4782-a018-5a849fb26d4b.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196084174-ad7c1644-8343-4bc9-8fc2-faedb15ad34f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196084327-9fbd9937-2298-4390-ad2e-236cf090dbfe.png)
+
 
 
 
