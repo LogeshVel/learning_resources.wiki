@@ -11,6 +11,8 @@ In the DHCP Discover process, the host asks for the Subnet mask, Router(Default 
 
 To check whether only that PC has that IP address it will send the ARP request for its own address. If it gets the ARP reply then that Host knows that another host exists with the same ip and it has the duplicate address and it will inform the DHCP server to get the new ip address by **Decline and DORA Process**. 
 
+If there is no response for the ARP request then the client knows that it has the unique IP and it sends out the Gratuitous ARP to say that he has this IP and its mac(just advertising itself)
+
 ![image](https://user-images.githubusercontent.com/69865283/196033916-8551c561-7c22-4365-bc26-843e10c49b99.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/196034088-20ac9a69-25c5-454f-8fea-1ef9daa9a0e7.png)
