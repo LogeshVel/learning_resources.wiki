@@ -127,6 +127,7 @@ Connection IDs allow this connection to continue to be supported, even if the un
 
 ![image](https://user-images.githubusercontent.com/69865283/196082250-858e2b9d-e54c-4b3b-a77e-e514563df491.png)
 
+
 ## Streams
 
 **Stream has its own parameters for the data transfer**
@@ -134,6 +135,9 @@ Connection IDs allow this connection to continue to be supported, even if the un
 Another core feature of QUIC is the ability to support streams. Now, HTTP/2 over TCP, it was already supporting this type of feature with streams, but now it's a core‑embedded part of how QUIC works. So think of streams in a QUIC connection almost like lanes on a freeway. So, the QUIC connection is the freeway from one shoulder of the pavement to the other shoulder of the pavement, and the streams are the individual lanes. Unlike a freeway lane, however, a stream can send data in one direction or in both directions. So in our example here, we have one UDP conversation with one QUIC connection and four streams. But QUIC can support many streams, and those streams can have different types and attributes. So let's take a look at an example. In that first stream there, a client is requesting and receiving part of a web page. In the next one, the client is requesting and receiving an image. Now, in the last two streams, we see a flow of data going from the server to the client, maybe this could be a video stream, and from the client to the server in the final stream, maybe that's an audio portion of an application. So streams are a fundamental part of how QUIC works.
 
 ![image](https://user-images.githubusercontent.com/69865283/196082639-6e5badaa-b1ed-4bab-b9e1-f2116be22447.png)
+
+It's possible, let's just say that the IPs or port numbers changed, this QUIC Connection could still live on between these two endpoints. So QUIC is poised for mobility or for any other path adjustment within the network between the two endpoints.
+
 
 # Packet/Frames
 
