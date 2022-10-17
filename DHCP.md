@@ -37,19 +37,34 @@ Therefore it broadcasts the Discover so that any and all DHCP servers on the sam
 
 Likewise at the Request stage, the client still hasn’t finalised it’s network information, so it again has to **broadcast the Request packet.**
 
+![image](https://user-images.githubusercontent.com/69865283/196068393-c0c84eb6-61ab-419b-a6e1-e8913d0b86c0.png)
+
+*Here the Broadcast flag is not set so it asks the Servers to Unicast the Offer and Acks
+
 
 # Offer - Unicast or Broadcast
 
 The Offer is sent by the DHCP Server. It can be either Unicast or Broadcast, which depends on the **Bootp flag** set by the Client in the Discover request. If the **Broadcast Flag** under the **Bootp Flags** of the Discover request by the client is set then the response (Offer and ACK) from the Server will be Broadcast. If that flag is unset (0) then the Offer and ACK from the DHCP server will be a unicast.
 
+
+*Here, the DHCP Offer is Unicast.
+![image](https://user-images.githubusercontent.com/69865283/196068701-dae1c083-9f36-4b5e-b77b-2381ef52a677.png)
+
+
 # Request - Broadcast
 
 Based on the offers from the multiple DHCP servers the Client selects an offer and sends the Request in Broadcast
+
+
+
+![image](https://user-images.githubusercontent.com/69865283/196068931-8f6312d7-d7a8-46cb-b3e5-dbb8f67bed10.png)
+
 
 # Ack - Unicast or Broadcast
 
 The Server then acknowledges with the DHCP request of the Client either via Unicast or Broadcast depending the Bootp Flag set at the Discover request.
 
+![image](https://user-images.githubusercontent.com/69865283/196069120-517fa627-25d1-42ac-a666-d895bef34016.png)
 
 
 
