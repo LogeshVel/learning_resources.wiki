@@ -129,9 +129,21 @@ Connection IDs allow this connection to continue to be supported, even if the un
 
 ## Streams
 
+**Stream has its own parameters for the data transfer**
+
 Another core feature of QUIC is the ability to support streams. Now, HTTP/2 over TCP, it was already supporting this type of feature with streams, but now it's a core‑embedded part of how QUIC works. So think of streams in a QUIC connection almost like lanes on a freeway. So, the QUIC connection is the freeway from one shoulder of the pavement to the other shoulder of the pavement, and the streams are the individual lanes. Unlike a freeway lane, however, a stream can send data in one direction or in both directions. So in our example here, we have one UDP conversation with one QUIC connection and four streams. But QUIC can support many streams, and those streams can have different types and attributes. So let's take a look at an example. In that first stream there, a client is requesting and receiving part of a web page. In the next one, the client is requesting and receiving an image. Now, in the last two streams, we see a flow of data going from the server to the client, maybe this could be a video stream, and from the client to the server in the final stream, maybe that's an audio portion of an application. So streams are a fundamental part of how QUIC works.
 
 ![image](https://user-images.githubusercontent.com/69865283/196082639-6e5badaa-b1ed-4bab-b9e1-f2116be22447.png)
+
+# Packet/Frames
+
+![image](https://user-images.githubusercontent.com/69865283/196082932-d2320671-c4fd-4967-87c9-2b3c238653c4.png)
+
+Note: The Padding is done when the QUIC payload is smaller so that Network Device could drop that packet so QUIC adds a Padding to fill the empty space.
+
+![image](https://user-images.githubusercontent.com/69865283/196083078-739b8a82-d1e0-42ba-81b8-9d7ba91c8023.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196083257-52785480-7632-4782-a018-5a849fb26d4b.png)
 
 
 
