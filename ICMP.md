@@ -37,8 +37,18 @@ Fragmentation needed - this means the packet size exceeds the MTU but when the r
 
 - The **sequence number** serves a similar purpose as the identifier, except that it differenciates the replies to their original requests at a packet level once the identifier is matched. To specify the process that originated the Echo request, the sequence number measures which exact echo request, received the replies in which did not. Some networks may deliver packets out of order, which is why this field is important. 
 
-- I need to briefly mention what this **BE, LE** monkey business is all about. B. E and LE refer to the Indians of a machine be meaning **Big Indian** and LE, meaning **Little Indian**. Indian is the order in which bytes are stored in the CPU. 
-Big Indian stores more significant bytes first, that is to the left. Little Indian stores the most significant bytes last to the right. The Different CPU hardware uses different formats.
+- I need to briefly mention what this **BE, LE** monkey business is all about. B. E and LE refer to the endians of a machine, BE meaning **Big endian** and LE, meaning **Little endian **. Endian is the order in which bytes are stored in the CPU. 
+Big Endian stores more significant bytes first, that is to the left. Little Endian stores the most significant bytes last to the right. The Different CPU hardware uses different formats.
+
+### Endians
+
+Big Endian - Starts placing the values from the MSB
+
+Little Endian - Starts placing the values from the LSB
+
+![image](https://user-images.githubusercontent.com/69865283/196315170-25ac79a2-f6e2-4441-aa2f-b7f2f60a404b.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196315486-e4663189-5ad4-4463-b951-ca30127ebb6c.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/196311446-abf59796-f30b-4262-acbf-7cd0af374d8c.png)
 
