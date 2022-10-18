@@ -16,6 +16,7 @@
 
 ![image](https://user-images.githubusercontent.com/69865283/196316535-1e323478-75ab-4e7c-ab3c-72bbde9a7862.png)
 
+![image](https://user-images.githubusercontent.com/69865283/196321263-3d4db988-ba86-4768-b9ed-e81775846953.png)
 
 # Destination unreachable
 
@@ -119,9 +120,19 @@ Note: this client is Cisco IOS router
 
 ![image](https://user-images.githubusercontent.com/69865283/196319928-0e3a0315-922b-456b-a61c-48bb83ee3cc1.png)
 
-## UDP traceroute probe
+## UDP traceroute probe pcap
 
 ![image](https://user-images.githubusercontent.com/69865283/196320156-45bc368f-5838-4c41-aacb-bb5630435615.png)
+
+### TTL exceeded pcap
+
+**We can clearly see that the ICMP packet just cuts and paste the corresponding UDP probe packet in the reply(encapsulates).**
+
+![image](https://user-images.githubusercontent.com/69865283/196321384-fdae5349-b823-4e88-bffd-97c07ebb455b.png)
+
+### Traceroute Port-unreachable
+
+![image](https://user-images.githubusercontent.com/69865283/196321781-1ae5ebb9-be54-4961-941e-b0814db633af.png)
 
 
 
