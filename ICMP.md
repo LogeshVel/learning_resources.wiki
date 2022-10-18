@@ -1,4 +1,8 @@
 
+**The ICMP packet does not have source and destination port numbers because it was designed to communicate network-layer information between hosts and routers, not between application layer processes.**
+
+
+
 ![image](https://user-images.githubusercontent.com/69865283/196032480-8b628f46-4570-47d0-9967-4d9d506ec876.png)
 
 
