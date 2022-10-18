@@ -89,6 +89,8 @@ If you are interested, here is a [full list with all ICMP codes and types](http:
 
 **Traceroute works by using the IP TTL. Starting from 1 it increases the TTL to traverse the network. It uses the UDP port 33434 and also increaments this value by one for the next time**
 
+> Traceroute uses UDP port and gets the ICMP message back and notes the host in the table
+
 - First sends with the dest UDP port 33434 and TTL as 1. The Default gateway will drop that packet and sends the ICMP TTL exceeded msg. Now our machine makes the note of that 1st host from the rply packet.
 
 - Now, increments the TTL and port by one.(TTL 2, Port 33435). Now the second host will drop the pkt and sends the TTL exceeded msg. Our machine makes note of the second host from the reply packet.
@@ -116,6 +118,11 @@ Note: this client is Cisco IOS router
 ![image](https://user-images.githubusercontent.com/69865283/196319903-0a7a8712-14f2-45a0-8a2c-207804242577.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/196319928-0e3a0315-922b-456b-a61c-48bb83ee3cc1.png)
+
+## UDP traceroute probe
+
+![image](https://user-images.githubusercontent.com/69865283/196320156-45bc368f-5838-4c41-aacb-bb5630435615.png)
+
 
 
 ***
