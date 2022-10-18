@@ -87,6 +87,14 @@ If you are interested, here is a [full list with all ICMP codes and types](http:
 
 ## Traceroute
 
+**Traceroute works by using the IP TTL. Starting from 1 it increases the TTL to traverse the network. It uses the UDP port 33434 and also increaments this value by one for the next time**
+
+- First sends with the dest UDP port 33434 and TTL as 1. The Default gateway will drop that packet and sends the ICMP TTL exceeded msg. Now our machine makes the note of that 1st host from the rply packet.
+
+- Now, increments the TTL and port by one.(TTL 2, Port 33435). Now the second host will drop the pkt and sends the TTL exceeded msg. Our machine makes note of the second host from the reply packet.
+
+- By doing so.. at the end the TTL value is enough to hit the destination, if the destination is reachable then the dest host will try to read the packet and it saws the Dest port and it will reply with the Port unreachable (since it won't listen on that port). Once getting the reply packet Traceroute cames to know that the destination host is reachable but the port is closed.
+
 ![image](https://user-images.githubusercontent.com/69865283/195749138-dbaa0a34-f826-4412-97ca-50beffdfc88c.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/195749159-00535b29-5146-46b5-9de8-cb92903d78e8.png)
