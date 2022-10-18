@@ -109,5 +109,13 @@ If you are interested, here is a [full list with all ICMP codes and types](http:
 
 ![image](https://user-images.githubusercontent.com/69865283/195749253-33731dd0-f017-4c9b-a45e-1751c8966585.png)
 
+## ICMP debug logs
+
+Note: this client is Cisco IOS router
+
+![image](https://user-images.githubusercontent.com/69865283/196319903-0a7a8712-14f2-45a0-8a2c-207804242577.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196319928-0e3a0315-922b-456b-a61c-48bb83ee3cc1.png)
+
 
 ***
