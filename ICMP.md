@@ -29,6 +29,22 @@ Port unreachable - we could find the network, and get into the host but the host
 
 Fragmentation needed - this means the packet size exceeds the MTU but when the router tries to fragement it, router saws that the Don't Fragment bit is set so the router replies with the Destination unreachable with the Fragementation needed message.
 
+# PCAP
+
+## ICMP Echo-request
+
+- The **Identifier** is often used by operating systems to identify the process or daemon that originated the traffic. Suppose you and I were both logged into the client. Together we would each have our own shell process. So if we pinged the remote server at the same time, our identifers would be different. This is how the operating system differenciates the replies to their original requests at a process level. 
+
+- The **sequence number** serves a similar purpose as the identifier, except that it differenciates the replies to their original requests at a packet level once the identifier is matched. To specify the process that originated the Echo request, the sequence number measures which exact echo request, received the replies in which did not. Some networks may deliver packets out of order, which is why this field is important. 
+
+- I need to briefly mention what this **BE, LE** monkey business is all about. B. E and LE refer to the Indians of a machine be meaning **Big Indian** and LE, meaning **Little Indian**. Indian is the order in which bytes are stored in the CPU. 
+Big Indian stores more significant bytes first, that is to the left. Little Indian stores the most significant bytes last to the right. The Different CPU hardware uses different formats.
+
+![image](https://user-images.githubusercontent.com/69865283/196311446-abf59796-f30b-4262-acbf-7cd0af374d8c.png)
+
+
+
+
 If you are interested, here is a [full list with all ICMP codes and types](http://www.iana.org/assignments/icmp-parameters/icmp-parameters.xml).
 
 ***
