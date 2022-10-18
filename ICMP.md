@@ -4,11 +4,22 @@
 
 ![image](https://user-images.githubusercontent.com/69865283/195748965-f572c143-6d0b-4668-a1d7-6b99e5458306.png)
 
-![image](https://user-images.githubusercontent.com/69865283/196032532-57f04df7-1ec6-4a83-9a2d-af37a6e8b854.png)
+***
+
+# Types
 
 ![image](https://user-images.githubusercontent.com/69865283/196032624-620985eb-2442-4c8b-84e2-73c23a4325c2.png)
 
+
+
+# Codes
+
 ![image](https://user-images.githubusercontent.com/69865283/196032679-8bb396c5-623f-4120-8967-436e712f9f69.png)
+
+# Destination unreachable
+
+![image](https://user-images.githubusercontent.com/69865283/196032532-57f04df7-1ec6-4a83-9a2d-af37a6e8b854.png)
+
 
 Network unreachable means, there is no route to the target network itself. (ex: 10.10.10.0/24 network has no route)
 
@@ -20,13 +31,30 @@ Fragmentation needed - this means the packet size exceeds the MTU but when the r
 
 If you are interested, here is a [full list with all ICMP codes and types](http://www.iana.org/assignments/icmp-parameters/icmp-parameters.xml).
 
+***
+
+# Example
+
+## Echo request and reply
+
 ![image](https://user-images.githubusercontent.com/69865283/195749012-a190075d-4174-4865-a4b0-a9078414a3d5.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/195749037-9356fea7-cf94-4df4-96e9-0f3074814e33.png)
 
+**Echo request and reply type of ICMP has no codes**
+
+***
+
+## Destination Unreachable
+
 ![image](https://user-images.githubusercontent.com/69865283/195749083-11a79c61-53cf-4123-a6d3-fb3a0e756e00.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/195749104-b6be8e1c-987b-4929-8d06-1e60d96c9903.png)
+
+
+***
+
+## Traceroute
 
 ![image](https://user-images.githubusercontent.com/69865283/195749138-dbaa0a34-f826-4412-97ca-50beffdfc88c.png)
 
@@ -42,3 +70,5 @@ If you are interested, here is a [full list with all ICMP codes and types](http:
 
 ![image](https://user-images.githubusercontent.com/69865283/195749253-33731dd0-f017-4c9b-a45e-1751c8966585.png)
 
+
+***
