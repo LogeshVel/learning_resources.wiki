@@ -88,6 +88,8 @@ If you are interested, here is a [full list with all ICMP codes and types](http:
 
 ## Traceroute
 
+It traces the route from the source to the destination.
+
 **Traceroute works by using the IP TTL. Starting from 1 it increases the TTL to traverse the network. It uses the UDP port 33434 and also increaments this value by one for the next time**
 
 > Traceroute uses UDP port with no Application data (payload) and gets the ICMP message back(either TTL execeeded from the intermediate host or port unreachable from the target host - if target is reachable) and notes the host in the table
