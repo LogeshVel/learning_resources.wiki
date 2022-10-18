@@ -52,6 +52,10 @@ Little Endian - Starts placing the values from the LSB
 
 ![image](https://user-images.githubusercontent.com/69865283/196311446-abf59796-f30b-4262-acbf-7cd0af374d8c.png)
 
+## ICMP Echo reply
+
+![image](https://user-images.githubusercontent.com/69865283/196316023-41980243-fa1e-42aa-ae69-3d0b0affdbad.png)
+
 
 
 
