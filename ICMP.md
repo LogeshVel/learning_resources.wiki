@@ -89,7 +89,7 @@ If you are interested, here is a [full list with all ICMP codes and types](http:
 
 **Traceroute works by using the IP TTL. Starting from 1 it increases the TTL to traverse the network. It uses the UDP port 33434 and also increaments this value by one for the next time**
 
-> Traceroute uses UDP port and gets the ICMP message back and notes the host in the table
+> Traceroute uses UDP port with no Application data (payload) and gets the ICMP message back(either TTL execeeded from the intermediate host or port unreachable from the target host - if target is reachable) and notes the host in the table
 
 - First sends with the dest UDP port 33434 and TTL as 1. The Default gateway will drop that packet and sends the ICMP TTL exceeded msg. Now our machine makes the note of that 1st host from the rply packet.
 
