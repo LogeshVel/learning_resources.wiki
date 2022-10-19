@@ -152,7 +152,40 @@ Note: this client is Cisco IOS router
 
 ![image](https://user-images.githubusercontent.com/69865283/196578646-0d578cd3-e39c-4fa2-9213-0c38fc8ce2d6.png)
 
+- If a large packet with DF set to zero arrives at a router that has an egress link with an empty you smaller than the packet, the router will break the pack **it up into fragments**. Since each fragment is a new IP packet, the target host has to **reassemble **them once they're all received. The fragments have identifiers, known as **offsets **that specify their sequence for reassembly. 
+
+- Now imagine that same large packet arrives at the router with DF set to one. The router is no longer allowed to fragment this packet. The router will do one of two things. It could send a **packet to big unreachable** back to the sender, which is usually the preferred behavior. This packet indicates that the packet was too large and fragmentation was required but was disallowed because DF was set toe one in plain English. The packet says Look, I want to route this packet but I can't fit it over my link and you specifically told me not to break it up. The alternative behavior is for the router to silently discard the packet which happens when ICMP unreachable Sze are filtered from the network
 
 
+![image](https://user-images.githubusercontent.com/69865283/196579157-47e86ca3-9379-4921-81f4-10ad48eae63e.png)
+
+
+## ping with mtu(mtu discovery)
+
+we can use the below command to find whats the MTU size along the path to the destination. If we send large MTU size then it will timeout so we have to try different scenarios to find the exact MTU of the Path to the destination.
+
+This method is called ping bracketing. Try to guess the value from some value. If the ping success in that value then add some even value to the MTU if again sucess repeat the step. if the ping fails reduce the MTU to half from the added even value.
+
+Ex:
+1500 default MTU starting from here.
+
+If ping sucess with 1500 then i will add 100 to it. packet size is 1600 if ping failed, reduce the size to half of the added value now size is 1550. try to ping success? or not? repeat the step.
+
+![image](https://user-images.githubusercontent.com/69865283/196580359-041023a1-075b-4bd8-8212-347de5d64fce.png)
+
+## ping sweep(mtu discovery)
+
+![image](https://user-images.githubusercontent.com/69865283/196581207-8d3f270f-e83b-448f-a80c-47f80bbb1fda.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196581685-8059dca3-59c1-4880-8d1c-88622f33515e.png)
+
+
+Here in the sweep each time we have increased our size from min to max to find where the ping is failed. So we came to know that the the exact MTU size.
+
+- 1492 is the MTU size
+
+Cross verifying using the Ping bracketing
+
+![image](https://user-images.githubusercontent.com/69865283/196581808-ff0b2afc-95f3-47cd-a71d-36b872bf7a1d.png)
 
 
