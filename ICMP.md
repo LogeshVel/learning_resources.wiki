@@ -27,6 +27,8 @@
 
 ![image](https://user-images.githubusercontent.com/69865283/196582823-77a29e5c-c821-4a27-a8f7-49d04ffb81ed.png)
 
+![image](https://user-images.githubusercontent.com/69865283/196585479-18d2d3ec-87ed-479a-b971-3bcfd7514a2e.png)
+
 
 # Destination unreachable
 
@@ -191,5 +193,15 @@ Here in the sweep each time we have increased our size from min to max to find w
 Cross verifying using the Ping bracketing
 
 ![image](https://user-images.githubusercontent.com/69865283/196581808-ff0b2afc-95f3-47cd-a71d-36b872bf7a1d.png)
+
+
+# traceroute - admin prohibited
+
+If the firewall drops our UDP probe packet then we could see this. But if the firewall silently dropped our packet (without notifiying us) then we only see the * * * which is timeout.
+
+![image](https://user-images.githubusercontent.com/69865283/196584451-9b166086-7107-4c8e-9c75-a38b066cec07.png)
+
+
+
 
 
