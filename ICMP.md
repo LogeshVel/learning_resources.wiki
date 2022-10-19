@@ -222,6 +222,21 @@ We will get the reply as NA(Neighbor Advertisement)
 ![image](https://user-images.githubusercontent.com/69865283/196720922-e5f2e2f0-37c6-4f18-bbb2-eb9c65450752.png)
 
 
+## Non Link Local communication
+
+RS- Router Solicitation
+
+RA - Router Advertisement
+
+Now for the IPv6 clients to communicate to the Server that resides in another network, it needs to find whether its default gateway supports IPv6 commnication it will send the ICMPv6 RS that asks for the Routers that support the IPv6. 
+
+The Routers responds with the ICMPv6 RA.
+
+And the machine derives its IPv6 using SLAAC and then sends the data.
+
+> More about IPv6 in future i will have separate page for that
+
+![image](https://user-images.githubusercontent.com/69865283/196723815-2e4f0fe9-52ef-475e-9646-4c9dd3740a86.png)
 
 
 
