@@ -147,3 +147,12 @@ Note: this client is Cisco IOS router
 
 
 ***
+
+# Fragmentation
+
+![image](https://user-images.githubusercontent.com/69865283/196578646-0d578cd3-e39c-4fa2-9213-0c38fc8ce2d6.png)
+
+
+
+
+
