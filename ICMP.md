@@ -202,6 +202,31 @@ If the firewall drops our UDP probe packet then we could see this. But if the fi
 ![image](https://user-images.githubusercontent.com/69865283/196584451-9b166086-7107-4c8e-9c75-a38b066cec07.png)
 
 
+# ICMPv6
+
+## IPv6 Neighbour Discovery - ND
+
+NS - Neighbor Solicitation
+
+ND is just like IPv4 ARP. The Machine comesup and it assigns its own Link Local IPv6 address and checks for the duplicate in the network. It will ask the network anyone having this IPv6 Linklocal address.. if no one replies for that request then it assumes it is unique else if someone sends response then the machine will know its the duplicate it will comeup with another IP.
+
+**This process is known as Duplicate Address Detection (DAD)**
+
+![image](https://user-images.githubusercontent.com/69865283/196719413-0ea34371-2b87-4a10-860d-0cf0cf19d997.png)
+
+
+Now to know the MAC address of the client whose IP is know the exact ARP happens in the name of NS.
+
+We will get the reply as NA(Neighbor Advertisement)
+
+![image](https://user-images.githubusercontent.com/69865283/196720922-e5f2e2f0-37c6-4f18-bbb2-eb9c65450752.png)
+
+
+
+
+
+
+
 
 
 
