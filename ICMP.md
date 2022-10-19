@@ -82,6 +82,10 @@ If you are interested, here is a [full list with all ICMP codes and types](http:
 
 **Echo request and reply type of ICMP has no codes**
 
+![image](https://user-images.githubusercontent.com/69865283/196582823-77a29e5c-c821-4a27-a8f7-49d04ffb81ed.png)
+
+
+
 ***
 
 ## Destination Unreachable
