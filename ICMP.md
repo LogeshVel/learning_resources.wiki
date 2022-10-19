@@ -238,6 +238,22 @@ And the machine derives its IPv6 using SLAAC and then sends the data.
 
 ![image](https://user-images.githubusercontent.com/69865283/196723815-2e4f0fe9-52ef-475e-9646-4c9dd3740a86.png)
 
+# PCAP
+
+## NS - DAD
+
+![image](https://user-images.githubusercontent.com/69865283/196729120-a33da3af-ef9e-4a23-bb63-5c1da61ba555.png)
+
+## NS - ND
+
+![image](https://user-images.githubusercontent.com/69865283/196729425-2f779e06-d5ae-4a57-88ee-9bc53a66153c.png)
+
+## NA
+
+![image](https://user-images.githubusercontent.com/69865283/196729948-08e8c71c-ee8c-4e7f-8574-c62093f29641.png)
+
+
+
 
 
 
