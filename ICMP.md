@@ -25,6 +25,9 @@
 
 ![image](https://user-images.githubusercontent.com/69865283/196321263-3d4db988-ba86-4768-b9ed-e81775846953.png)
 
+![image](https://user-images.githubusercontent.com/69865283/196582823-77a29e5c-c821-4a27-a8f7-49d04ffb81ed.png)
+
+
 # Destination unreachable
 
 ![image](https://user-images.githubusercontent.com/69865283/196032532-57f04df7-1ec6-4a83-9a2d-af37a6e8b854.png)
@@ -81,9 +84,6 @@ If you are interested, here is a [full list with all ICMP codes and types](http:
 ![image](https://user-images.githubusercontent.com/69865283/195749037-9356fea7-cf94-4df4-96e9-0f3074814e33.png)
 
 **Echo request and reply type of ICMP has no codes**
-
-![image](https://user-images.githubusercontent.com/69865283/196582823-77a29e5c-c821-4a27-a8f7-49d04ffb81ed.png)
-
 
 
 ***
