@@ -307,6 +307,10 @@ The next ICMPv6 echo request has a total IPv6 packet size of 1401 which is sligh
 
 ![image](https://user-images.githubusercontent.com/69865283/196998640-376d0d52-6fec-474b-ba5b-1c02fd058cda.png)
 
+# ICMPv6 Admin prohibited
+
+![image](https://user-images.githubusercontent.com/69865283/197000713-9b6115f8-3e17-4870-9a00-ca40e538b3c8.png)
+
 
 
 
