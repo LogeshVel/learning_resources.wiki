@@ -254,6 +254,18 @@ And the machine derives its IPv6 using SLAAC and then sends the data.
 
 ![image](https://user-images.githubusercontent.com/69865283/196729948-08e8c71c-ee8c-4e7f-8574-c62093f29641.png)
 
+## RS
+
+ff02::2 is a router multicast group ip
+
+![image](https://user-images.githubusercontent.com/69865283/196994457-dacdf1bd-7f91-4356-9352-7fe324e315e8.png)
+
+## RA
+
+![image](https://user-images.githubusercontent.com/69865283/196995016-4646f374-3bb7-47d9-837e-f2ebca0e0033.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196995245-2552dda5-a46d-4d5c-a346-cc2d7267384d.png)
+
 
 
 
