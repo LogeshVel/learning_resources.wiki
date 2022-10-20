@@ -234,6 +234,8 @@ The Routers responds with the ICMPv6 RA.
 
 And the machine derives its IPv6 using SLAAC and then sends the data.
 
+**The RS is needed when hosts are trying to perform slack to dynamically determine their route.**
+
 > More about IPv6 in future i will have separate page for that
 
 ![image](https://user-images.githubusercontent.com/69865283/196723815-2e4f0fe9-52ef-475e-9646-4c9dd3740a86.png)
