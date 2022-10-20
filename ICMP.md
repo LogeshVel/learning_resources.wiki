@@ -292,6 +292,20 @@ Same process as the IPv4
 ![image](https://user-images.githubusercontent.com/69865283/196997537-9a095aed-310f-4682-a306-4f6d1d253103.png)
 
 
+# IPv6 Fragmentation
+
+![image](https://user-images.githubusercontent.com/69865283/196998021-5ce7bf35-cadb-4cb5-b6bb-14d7f6da9f68.png)
+
+a note on the wireshark column titled Payload Length. In IPv4 the length field of the packet measures the length of the whole IPv4 packet, including the I P header, which is typically 20 bytes.
+
+In IPv6 the length field only includes the payload size, so we need to add the typical 40 bytes IPv6 header size to see the actual IPv6 packets size.
+
+The first set of ICMPv6 ping packets haven't IPv6 packets size of 1400 which is 1360 plus 40.
+
+The next ICMPv6 echo request has a total IPv6 packet size of 1401 which is slightly too large to fit through this demo network.  
+
+
+![image](https://user-images.githubusercontent.com/69865283/196998640-376d0d52-6fec-474b-ba5b-1c02fd058cda.png)
 
 
 
