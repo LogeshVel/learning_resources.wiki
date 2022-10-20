@@ -267,6 +267,32 @@ ff02::2 is a router multicast group ip
 ![image](https://user-images.githubusercontent.com/69865283/196995245-2552dda5-a46d-4d5c-a346-cc2d7267384d.png)
 
 
+## IPv6 Ping
+
+same process as IPv4
+
+![image](https://user-images.githubusercontent.com/69865283/196996578-87ce6f5c-1639-4fce-bb04-d1d047009f2f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196996666-6743f4eb-6b0b-4ec5-981c-b32ba70ad2e6.png)
+
+## IPv6 Traceroute
+
+Same process as the IPv4
+
+### UDP Probe
+
+![image](https://user-images.githubusercontent.com/69865283/196997138-bd85c12c-41f6-47ee-81fc-1cdd8fba0d92.png)
+
+### HOP Limit exceeded
+
+![image](https://user-images.githubusercontent.com/69865283/196997319-5eff2d4b-9ad6-4afd-8091-50306d8aae2d.png)
+
+### Port Unreachable
+
+![image](https://user-images.githubusercontent.com/69865283/196997537-9a095aed-310f-4682-a306-4f6d1d253103.png)
+
+
+
 
 
 
