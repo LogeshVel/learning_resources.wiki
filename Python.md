@@ -16,7 +16,7 @@
 ![image](https://user-images.githubusercontent.com/69865283/197093692-3ca4baf3-d5b7-44d9-91a1-d7ea075f392f.png)
 
 
-#### \_\_dict\_\_
+## \_\_dict\_\_
 
 # vars()
 
@@ -27,5 +27,10 @@
 ![image](https://user-images.githubusercontent.com/69865283/197206507-a3d63b30-2f1f-4841-836d-8b3280cbcbaf.png)
 
 
+# str() repr()
 
-#### \_\_repr\_\_
+## \_\_repr\_\_
+
+![image](https://user-images.githubusercontent.com/69865283/197209543-b2e1a8e1-49f1-4793-91a9-245bd4dd2c19.png)
+
+
