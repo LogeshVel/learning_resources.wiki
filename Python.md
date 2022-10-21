@@ -1,5 +1,17 @@
 # Else in try expect and for loop
 
+# Boolean type conversion
+
+## int(Boolean)
+![image](https://user-images.githubusercontent.com/69865283/197210603-6b51e622-5782-4919-9d5f-9545bf10cff1.png)
+
+## float(Boolean)
+
+![image](https://user-images.githubusercontent.com/69865283/197210793-59a96f8a-0d5b-4d6c-b608-9c25ad47db6b.png)
+
+## list(Boolean)
+![image](https://user-images.githubusercontent.com/69865283/197211220-13390936-90b6-411e-8d69-d4a387fd2952.png)
+
 
 
 # Class
