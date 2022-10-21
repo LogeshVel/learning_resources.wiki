@@ -28,13 +28,16 @@
 ![image](https://user-images.githubusercontent.com/69865283/197093692-3ca4baf3-d5b7-44d9-91a1-d7ea075f392f.png)
 
 
-## \_\_dict\_\_
+
 
 # vars()
 
 ![image](https://user-images.githubusercontent.com/69865283/197206212-608bd9e2-e83f-432a-af28-02cce92c28f9.png)
 
+
 ![image](https://user-images.githubusercontent.com/69865283/197206404-de6ccecb-e517-4017-bfcb-6f6aba93d642.png)
+
+## \_\_dict\_\_
 
 ![image](https://user-images.githubusercontent.com/69865283/197206507-a3d63b30-2f1f-4841-836d-8b3280cbcbaf.png)
 
