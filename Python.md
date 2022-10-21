@@ -18,4 +18,12 @@
 
 #### \_\_dict\_\_
 
+# vars()
+
+![image](https://user-images.githubusercontent.com/69865283/197206212-608bd9e2-e83f-432a-af28-02cce92c28f9.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197206404-de6ccecb-e517-4017-bfcb-6f6aba93d642.png)
+
+
+
 #### \_\_repr\_\_
