@@ -321,7 +321,12 @@ Class methods also used as the factory methods.
 
 > Factory method is a creational design pattern which solves the problem of creating product objects without specifying their concrete classes. The Factory Method defines a method, which should be used for creating objects instead of using a direct constructor call ( new operator).
 
- Able to create instances.
+## named constructor
+
+ Able to create instances. 
+
+> have a class method that returns the object of the class. (which means we use this class method to create an object that is the contructor.) 
+
 ![image](https://user-images.githubusercontent.com/69865283/197330288-e9a06b5b-cc49-4767-ba28-d1bde5e67ed6.png)
 
 
@@ -438,6 +443,9 @@ this raises the error in line 12. name 'person_age' is not defined
 
 ![image](https://user-images.githubusercontent.com/69865283/197342947-844030ca-114d-40e0-b737-38312453339d.png)
 
+# properties and class methods
+
+![image](https://user-images.githubusercontent.com/69865283/197343523-74f13958-2d56-4984-a287-90488d627dd0.png)
 
 
 
