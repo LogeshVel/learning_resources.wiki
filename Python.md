@@ -1,5 +1,3 @@
-# Else in try expect and for loop
-
 # Boolean type conversion
 
 ## int(Boolean)
@@ -47,5 +45,52 @@
 ## \_\_repr\_\_
 
 ![image](https://user-images.githubusercontent.com/69865283/197209543-b2e1a8e1-49f1-4793-91a9-245bd4dd2c19.png)
+
+# Modules and Packages
+
+A module typically corresponds to a single source file, and you load modules into programs by using the import keyword. When you import a module, it is represented by an object of type module, and you can interact with it like any other object. 
+
+A package in Python is just a special type of module.
+
+Packages are generally represented by **directories **in the file system, while modules are represented by **single files**. 
+
+Here fastapi is the Package. fastapi.middleware.cors is Module.
+
+![image](https://user-images.githubusercontent.com/69865283/197315331-c318bd30-7ade-485f-9e73-25316647e7da.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197315845-9edcbd3a-111f-4b12-b6a5-76073c3b1340.png)
+
+
+# sys.path
+
+The Python looks for the imported module in the system path variable.
+
+![image](https://user-images.githubusercontent.com/69865283/197315405-1f1435a5-fb1e-4034-89f1-d630772e71d4.png)
+
+# PYTHONPATH
+
+It is an environmental variable that has the system path from where the Python program will look for the modules.
+
+[docs](https://docs.python.org/3.10/using/cmdline.html#envvar-PYTHONPATH)
+
+# absolute imports
+
+Importing a module by giving the full path.
+
+![image](https://user-images.githubusercontent.com/69865283/197315884-f2a4688d-faa2-450a-9ee2-497013b2a883.png)
+
+# relative imports
+
+Importing a module by giving the relative path from the current file.
+
+![image](https://user-images.githubusercontent.com/69865283/197315952-dee8d0b1-c294-4b05-8b7c-95ad37cf9197.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197316059-517b05da-90b9-49c9-a69f-e12a023bb678.png)
+
+
+
+
+
 
 
