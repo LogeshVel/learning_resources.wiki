@@ -50,12 +50,6 @@ help gives the information about the python thing.
 ![image](https://user-images.githubusercontent.com/69865283/197206507-a3d63b30-2f1f-4841-836d-8b3280cbcbaf.png)
 
 
-# str() repr()
-
-## \_\_repr\_\_
-
-![image](https://user-images.githubusercontent.com/69865283/197209543-b2e1a8e1-49f1-4793-91a9-245bd4dd2c19.png)
-
 # Modules and Packages
 
 Packages and Modules are the way to organize the related code.
@@ -446,6 +440,82 @@ this raises the error in line 12. name 'person_age' is not defined
 # properties and class methods
 
 ![image](https://user-images.githubusercontent.com/69865283/197343523-74f13958-2d56-4984-a287-90488d627dd0.png)
+
+# String representation of Python objects
+
+str() and repr() functions for making string representations from Python objects which call the methods ```__str__() __repr__()```
+
+![image](https://user-images.githubusercontent.com/69865283/197209543-b2e1a8e1-49f1-4793-91a9-245bd4dd2c19.png)
+
+why do we need 2 methods?
+
+![image](https://user-images.githubusercontent.com/69865283/197344502-84571b0e-c607-4cff-8e49-d7eb1f3faea7.png)
+
+
+## repr()
+
+![image](https://user-images.githubusercontent.com/69865283/197344204-09554a11-b629-4ccf-a9e2-284c865fa86f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197344220-4503d757-0f20-4479-bcc3-870fa31473ab.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197344252-cea3fd8e-6330-425a-916d-8b8803de0b17.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197344374-f5cb0774-85c6-42d7-a7dc-d6c1753a8ed5.png)
+
+
+## str()
+
+![image](https://user-images.githubusercontent.com/69865283/197344453-55cb3b05-246a-4bde-9357-44f16da3a754.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197344277-8da03574-7df9-4286-b674-537abab4074f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197344580-c14b5057-2e3e-4a2f-86ea-678abd676a7f.png)
+
+**_Print(Obj) calls str() this calls repr()_**
+
+If str() is not defined then calling print(Obj) it calls repr(). If defined then it calls the corresponding method.
+
+![image](https://user-images.githubusercontent.com/69865283/197344588-77aa4359-4b83-428c-8b1c-b84e960bf593.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197344690-056b0b7c-abf5-46f5-b242-f4f850079bb9.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197344738-3305e250-c20b-40e2-9b3b-9159a6d2170b.png)
+
+## \_\_format\_\_
+
+![image](https://user-images.githubusercontent.com/69865283/197344893-4239f5b0-579c-4a99-b4f7-05d77dbaa406.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197344993-211c17cf-d0a3-44de-b539-a5a3175815c3.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197345133-89134b3c-4e72-4cbc-982f-879fefeb350c.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197345163-dab4c6b4-3ef9-46fe-9df3-1ad07585b21d.png)
+
+## ascii()
+
+![image](https://user-images.githubusercontent.com/69865283/197345317-25968f14-e404-4cf4-9460-fac62c173689.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197345345-36c5aae7-e969-49c4-b5bb-ccb367005efe.png)
+
+## ord()
+
+Python ord() and chr() are built-in functions. They are used to convert a character to an int and vice versa. Python ord() and chr() functions are exactly opposite of each other.
+
+![image](https://user-images.githubusercontent.com/69865283/197345372-5ed9e2e5-f5c1-473e-800a-e4505a04e7f9.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197345394-8c891369-ba86-42a9-a79b-ba6f757f9fb5.png)
+
+## chr()
+
+![image](https://user-images.githubusercontent.com/69865283/197345404-98bb239a-94dd-43bf-b3bd-175f44d5d85f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197345426-5d9e3e2c-39ba-4468-b567-8c2d32e306ce.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197345921-64b66a2d-7cf7-4e28-9620-e6c57902113c.png)
+
+
 
 
 
