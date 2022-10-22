@@ -379,5 +379,52 @@ here overriding of the static method works.
 
 ![image](https://user-images.githubusercontent.com/69865283/197330020-a7896571-3130-48f3-bf7f-6d57f254236c.png)
 
+# @property
+
+To make the method as an attribute to access the value of the variable.
+
+We can use the @property decorator on any method of a class and use the method as a property.
+
+The @property decorator also makes the usage of getters and setters much easier/
+
+- Lets say we have to make the some attribute to be protected and not modified directly, and only get and set by the getters and setters.
+
+![image](https://user-images.githubusercontent.com/69865283/197340159-52c70503-fdba-4f88-89f2-9ee251e9eb38.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197340392-4b9ea025-ceb4-4521-bead-488648578b4a.png)
+
+The property name should be always same (we can name anything but it should be same) in the highlighted places.
+
+![image](https://user-images.githubusercontent.com/69865283/197340692-ea5f27e4-cc4b-4a86-942a-a8f8273ee85d.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197340983-2f486758-bd35-4828-9690-1787ced46cbd.png)
+
+Specifically, you can define three methods for a property:
+
+- A getter - to access the value of the attribute.
+- A setter - to set the value of the attribute.
+- A deleter - to delete the instance attribute.
+
+![image](https://user-images.githubusercontent.com/69865283/197341437-8cc137c2-8770-4606-82db-c4c085d4a220.png)
+
+You don't necessarily have to define all three methods for every property. You can define read-only properties by only including a getter method. You could also choose to define a getter and setter without a deleter.
+
+> We could do this job without the @property decorator but using the @property is more Pythonic way of doing it. 
+
+
+## Providing Write-Only Attributes
+
+![image](https://user-images.githubusercontent.com/69865283/197341738-bb1a96fa-ddea-4974-aeee-3da20e56e990.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197341754-e6580da4-357d-46e2-8142-c253b744f0a4.png)
+
+Properties are the [Pythonic](https://realpython.com/learning-paths/writing-pythonic-code/) way to create managed attributes in your classes.
+
+**By using the @property decorator we could create new attribute to the class. But by convention it should give some meaning(should manage the attributes)**
+
+
+
+
 
 
