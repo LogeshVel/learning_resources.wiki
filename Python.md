@@ -215,6 +215,11 @@ nonlocal keyword introduces the enclosing namespace variable to the local functi
 
 modify or enhance functions without changing their definition
 
+**The Decorator takes callable as input and returns a callable.**
+
+The callable can be of - class, function..
+
+
 ![image](https://user-images.githubusercontent.com/69865283/197322968-010cddf0-6275-4d2d-9121-d092a54a1201.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/197322976-4cd544ec-676c-4917-9495-99d5e6c4b169.png)
@@ -224,6 +229,41 @@ modify or enhance functions without changing their definition
 The last function object result is compiled. 
 
 ![image](https://user-images.githubusercontent.com/69865283/197323037-8f40f2dd-095d-42e6-8b70-5a7f16be1384.png)
+
+## classes as decorators
+
+![image](https://user-images.githubusercontent.com/69865283/197323598-e41fa60f-5969-4945-b6b1-6ec3023e38c3.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197323627-eff98e5a-87bd-4d68-a863-6f0895b629ff.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197323672-2f1e7722-4bf3-4596-9692-dc235ad132dd.png)
+
+
+## instances as decorators
+
+![image](https://user-images.githubusercontent.com/69865283/197323703-55b0708f-c44b-4056-a9a2-6318675ef231.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197323717-0d739d9b-3707-40c5-9bec-f3d416a7b831.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197323784-9e8afd1e-7720-4c1d-873d-eabf9dc26b3a.png)
+
+## multiple decorators
+
+![image](https://user-images.githubusercontent.com/69865283/197323837-4473f333-cc3f-4532-999e-bd5e889f7c6a.png)
+
+First, nearby decorator is called and got the callable return and repeat the steps.
+
+![image](https://user-images.githubusercontent.com/69865283/197323846-66afa054-ba7e-4b22-92aa-a6be3fae2272.png)
+
+then, 
+
+![image](https://user-images.githubusercontent.com/69865283/197323880-a1612bd1-0509-4dba-ab78-7879d8793c6a.png)
+
+finally,
+
+![image](https://user-images.githubusercontent.com/69865283/197323891-17503f94-5883-46cb-b468-2293db6a23eb.png)
+
 
 
 
