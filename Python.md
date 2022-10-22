@@ -161,5 +161,57 @@ Zip does the transposition. Converting rows to colums colums to row
 
 ![image](https://user-images.githubusercontent.com/69865283/197320459-84e1e50f-a47e-4eb5-8a44-4f0ef1766bac.png)
 
+# inner(local) function
+
+The function defined inside another function is called inner function. That inner function is not an attribute of the outer function. The inner function is just an another function but that is defined inside a function.
+
+![image](https://user-images.githubusercontent.com/69865283/197321727-83ac8541-d71a-43d8-9244-33f6694ae8af.png)
+
+## first class function
+
+In Python, all fucntions are first class function. Meaning they are treated  like any other object type.
+
+![image](https://user-images.githubusercontent.com/69865283/197321798-f8db0f3e-586b-4ff9-91c6-a3a4b61d3b16.png)
+
+# Closures
+
+A Closure is a function object that remembers values in enclosing scopes even if they are not present in memory.
+
+**enclosing scope - the scope that encloses that**
+
+> Firstly, a Nested Function is a function defined inside another function. It's very important to note that the nested functions can access the variables of the enclosing scope. However, at least in python, they are only readonly. However, one can use the "nonlocal" keyword explicitly with these variables in order to modify them. [link](https://www.learnpython.org/en/Closures)
+
+
+Closures maintains the reference to objects from earlier scopes.
+
+Here the value of x is binded to the local fucntion but we haven't called that local function in its scope(inside the outer function). instead we have called that inner function from the global scope by making the outer fucntion to return the inner function. While doing so we need to remember the previous scope of that function to use the variable x while invoking that inner funtion outside of the outer function.
+
+![image](https://user-images.githubusercontent.com/69865283/197321887-717d5847-681f-4983-9d7f-9d1d4853c0c3.png)
+
+When the new binding happen it doesn't modifies the existing values of the different scopes
+
+![image](https://user-images.githubusercontent.com/69865283/197322053-8426e1e8-bc2a-4816-bd55-289e46eed44e.png)
+
+
+## global
+
+to modify the global variable values inside a function instead of creating new variable we could use the global keyword.
+
+![image](https://user-images.githubusercontent.com/69865283/197322108-9e287927-f69b-49af-b842-e4de24b11aaf.png)
+
+## nonlocal
+
+nonlocal keyword introduces the enclosing namespace variable to the local function (local namespace)
+
+(introduces names from enclosing namespaces into the local namespace). You will get an error (SyntaxError) if the name doesn't exists
+
+![image](https://user-images.githubusercontent.com/69865283/197322198-398ac37e-fbf3-4940-af78-a8abe9ee945d.png)
+
+
+
+
+
+
+
 
 
