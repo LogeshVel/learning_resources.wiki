@@ -225,7 +225,7 @@ nonlocal keyword introduces the enclosing namespace variable to the local functi
 
 modify or enhance functions without changing their definition
 
-**The Decorator takes callable as input and returns a callable.**
+**The Decorator takes callable object and returns a callable object.**
 
 The callable can be of - class, function..
 
