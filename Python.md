@@ -529,8 +529,47 @@ Python float types can fail at many times due to precisions.
 
 ![image](https://user-images.githubusercontent.com/69865283/197346333-96530703-4ddd-40ca-b693-0ca8c534c178.png)
 
+# decimal
+
+We can use decimal library to over come the issue faced by the Python float.
+
+![image](https://user-images.githubusercontent.com/69865283/197347938-7468c794-c97f-49e6-bbc6-a9e72055fa5e.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197348163-491fe9d9-9c1b-4b27-b457-691cd901c069.png)
+
+**The reason for the issue in Decimal(x)-Decimal(y) is that in Python the base 10, 0.8 value can't be exactly represented in base 2**
+
+So it is always recommended to use the quote literals to avoid this.
+
+![image](https://user-images.githubusercontent.com/69865283/197348264-66c26729-3dfb-4dab-8cc5-174915630588.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197348457-97014ce8-b486-4d6a-9c7d-e225b63f4f18.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197348511-b63511cc-91cf-422f-83f3-e4be0410cb08.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197348577-b57ba347-289e-4dd5-a9b4-f4835e3db20b.png)
 
 
+![image](https://user-images.githubusercontent.com/69865283/197348779-baa9a2c7-edb8-4730-bfe7-8b4d446a030e.png)
+
+# abs()
+
+The abs() function returns the absolute value of the specified number.
+
+![image](https://user-images.githubusercontent.com/69865283/197349008-17f8eb9a-b945-4dc6-8dd2-abe2cf9ff628.png)
+
+# round()
+
+![image](https://user-images.githubusercontent.com/69865283/197349026-feb92584-551c-4716-a927-884aa0ae7643.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197349069-907e00c5-8398-471c-a53c-06c938dd60a5.png)
+
+
+# bin() oct() int() hex()
+
+![image](https://user-images.githubusercontent.com/69865283/197349233-b10ebc1f-1005-42a6-95de-6aaf91874972.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197349376-31c99679-6a73-4598-a683-aed66d12e31f.png)
 
 
 
