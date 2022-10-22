@@ -515,6 +515,21 @@ Python ord() and chr() are built-in functions. They are used to convert a charac
 
 ![image](https://user-images.githubusercontent.com/69865283/197345921-64b66a2d-7cf7-4e28-9620-e6c57902113c.png)
 
+# float
+
+![image](https://user-images.githubusercontent.com/69865283/197346069-eb70e4d7-a8a1-491c-83a4-817510bb8e3a.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197346121-e48b3c44-0570-4b5b-b7dc-934a0cc0bc38.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197346142-8a4ddb7c-96d5-422f-917b-edac5e767a3b.png)
+
+Python float types can fail at many times due to precisions.
+
+![image](https://user-images.githubusercontent.com/69865283/197346320-17a580c1-249c-44bb-91c7-f885db28971a.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197346333-96530703-4ddd-40ca-b693-0ca8c534c178.png)
+
+
 
 
 
