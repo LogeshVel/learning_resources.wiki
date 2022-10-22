@@ -10,6 +10,16 @@
 ## list(Boolean)
 ![image](https://user-images.githubusercontent.com/69865283/197211220-13390936-90b6-411e-8d69-d4a387fd2952.png)
 
+# help()
+
+help gives the information about the python thing.
+
+![image](https://user-images.githubusercontent.com/69865283/197324666-c9c2ec5e-495d-4995-8cfe-842edb9a775a.png)
+
+## \_\_name\_\_ and \_\_doc\_\_
+
+![image](https://user-images.githubusercontent.com/69865283/197324774-81f549e9-175b-4f16-91a3-51284505fca6.png)
+
 
 
 # Class
