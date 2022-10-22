@@ -423,7 +423,20 @@ Properties are the [Pythonic](https://realpython.com/learning-paths/writing-pyth
 
 **By using the @property decorator we could create new attribute to the class. But by convention it should give some meaning(should manage the attributes)**
 
+Useful property method
 
+![image](https://user-images.githubusercontent.com/69865283/197342166-ffcd33d0-c40d-410d-ae23-df1f2599a6bd.png)
+
+## property in inheritance
+
+![image](https://user-images.githubusercontent.com/69865283/197342822-469049f5-5962-42b0-b0b1-fba1b664d346.png)
+
+
+this raises the error in line 12. name 'person_age' is not defined
+
+*The Property name is not inherited we need to explicitly specify that.
+
+![image](https://user-images.githubusercontent.com/69865283/197342947-844030ca-114d-40e0-b737-38312453339d.png)
 
 
 
