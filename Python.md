@@ -113,6 +113,42 @@ The callable() function returns True if the specified object is callable, otherw
 ![image](https://user-images.githubusercontent.com/69865283/197317239-cf22ae78-0881-457f-b5c5-e51b7291a47f.png)
 
 
+# *args **kwargs
+
+- *args and **kwargs are special Python keywords that are used to pass the variable length of arguments to a function
+
+- When using them together, *args should come before **kwargs
+
+- The words “args” and “kwargs” are only a convention, you can use any name of your choice
+
+![image](https://user-images.githubusercontent.com/69865283/197318218-3b647655-4f25-4e83-b719-cce9bce745a8.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197318268-f7d8850e-d587-46b5-8c8c-d7e4f466b5ed.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197318691-5f56d829-15f5-4687-9a3e-8bb8a63f30ed.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197318753-17f0b2a1-8ae7-4c76-bd11-0c13cff6e900.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197318814-cda3b260-ca84-4b72-bb4e-6cd87496baa5.png)
+
+
+arguments after the *args must be passed as the key word argument else it will raise an error.
+
+![image](https://user-images.githubusercontent.com/69865283/197318886-d7b8334b-d9c3-4c4d-b12a-da563407344d.png)
+
+Simply, in the function definition, the *args is the last parameter that is positional after this everything must be key word. **kwargs must be the last parameter in the function definition.
+
+![image](https://user-images.githubusercontent.com/69865283/197318964-ee7888bc-ced4-4a67-baa8-f5247004bd22.png)
+
+its all about packing and unpacking. * in the arguments is to say to unpack the iterable elements. if * is not specified at the time of calling the function with the iterables for the *args then it will take as the single positional arguments. Since we haven't specified to unpack the list or tuple that i sent as the individual positional arguments. Instead they are treated as the single positional argument.
+
+\* unpacks the iterables(list and tuple in our example) and calls the function and each element will be passed as the individual arguments.
+
+![image](https://user-images.githubusercontent.com/69865283/197319093-e2323ab6-0af0-4f5d-9423-d44a0b21141e.png)
+
+
+
 
 
 
