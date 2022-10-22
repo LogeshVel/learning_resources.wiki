@@ -354,6 +354,21 @@ trying to access and modify the class variables
 
 ![image](https://user-images.githubusercontent.com/69865283/197329663-b2722d14-64ca-4663-b6ef-dee8816703d5.png)
 
+
+## inheritance and overriding static method
+
+![image](https://user-images.githubusercontent.com/69865283/197330959-3558211d-ebf7-4c66-b77a-b65c6bc67c53.png)
+
+Now, due to the explicit mention of which static method to use we lose our inheritance ability.
+
+TO solve this,
+
+![image](https://user-images.githubusercontent.com/69865283/197331007-1a03ce2c-2859-4854-bcb6-fcd5ae98be22.png)
+
+here overriding of the static method works. 
+
+> If it is explicit its done. we can't do anything.
+
 ## static vs class vs instance methods
 
 - static method is the utility method inside the class and it doesnot modify the state of the class or instance.
