@@ -313,6 +313,18 @@ A class method receives the class as an implicit first argument, just like an in
 A class method can be called either on the class (such as ```C.f()```) or on an instance (such as ```C().f()```).
 
 
+> Class method is intended to access, modify and work with the class attributes.
+
+![image](https://user-images.githubusercontent.com/69865283/197329897-7d04b2ff-7c08-4ac2-9ded-afa72ab6d115.png)
+
+Class methods also used as the factory methods.
+
+> Factory method is a creational design pattern which solves the problem of creating product objects without specifying their concrete classes. The Factory Method defines a method, which should be used for creating objects instead of using a direct constructor call ( new operator).
+
+ Able to create instances.
+![image](https://user-images.githubusercontent.com/69865283/197330288-e9a06b5b-cc49-4767-ba28-d1bde5e67ed6.png)
+
+
 # static method (kindoff utility method)
 
 [Py Doc](https://docs.python.org/3/library/functions.html#staticmethod)
@@ -342,6 +354,15 @@ trying to access and modify the class variables
 
 ![image](https://user-images.githubusercontent.com/69865283/197329663-b2722d14-64ca-4663-b6ef-dee8816703d5.png)
 
+## static vs class vs instance methods
+
+- static method is the utility method inside the class and it doesnot modify the state of the class or instance.
+
+- class method deals with the class variables. and controls the state of the class across all the instances
+
+- instance method deals with the instance variables and stuffs. It doesnot intend to change the class state. only controls the instance state.
+
+![image](https://user-images.githubusercontent.com/69865283/197330020-a7896571-3130-48f3-bf7f-6d57f254236c.png)
 
 
 
