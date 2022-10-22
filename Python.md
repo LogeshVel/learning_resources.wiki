@@ -147,8 +147,19 @@ its all about packing and unpacking. * in the arguments is to say to unpack the 
 
 ![image](https://user-images.githubusercontent.com/69865283/197319093-e2323ab6-0af0-4f5d-9423-d44a0b21141e.png)
 
+The same goes for the **kwargs. we need to give ** while calling the function with the **kwargs paramater with the dict argument.
 
+# zip
 
+To loop through the two or more iterable at the same time.
+
+If one iterable contains more items, these items are ignored.
+
+![image](https://user-images.githubusercontent.com/69865283/197320044-968382e0-ab3e-441d-8e28-a409fca71ef7.png)
+
+Zip does the transposition. Converting rows to colums colums to row
+
+![image](https://user-images.githubusercontent.com/69865283/197320459-84e1e50f-a47e-4eb5-8a44-4f0ef1766bac.png)
 
 
 
