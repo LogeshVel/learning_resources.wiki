@@ -276,8 +276,71 @@ finally,
 
 
 
+# Attributes
+
+## class attributes
+
+class attributes are class variables that are inherited by every object of a class. 
+
+The value of class attributes remain the same for every new object.
+
+class attributes are defined outside the ```__init__()``` function.
 
 
+## instance attributes
+
+Instance attributes, which are defined in the ```__init__()``` function, are instance variables that allow us to define different values for each object of a class.
+
+![image](https://user-images.githubusercontent.com/69865283/197326481-69cec03f-a9f9-4cbb-8d31-83cf0eb3d092.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197326484-10512311-b065-4c34-9092-78126d703dbd.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197326531-0e8b4e91-dfed-4dfd-aa1e-fab96299a292.png)
+
+
+# class method
+
+**A class method is a method that is bound to the class and not the object of the class.**
+
+They have the access to the state of the class as it takes a class parameter that points to the class and not the object instance.
+
+It can modify a class state that would apply across all the instances of the class. 
+
+For example, it can modify a class variable that will be applicable to all the instances.
+
+A class method receives the class as an implicit first argument, just like an instance method receives the instance.
+
+A class method can be called either on the class (such as ```C.f()```) or on an instance (such as ```C().f()```).
+
+
+# static method (kindoff utility method)
+
+[Py Doc](https://docs.python.org/3/library/functions.html#staticmethod)
+
+**Static methods** in Python are extremely similar to **Python class level methods**, the difference being that a static method is also (like class method) bound to a class rather than the objects for that class. 
+
+This means that a **static method can be called without an object for that class**. 
+
+This also means that static methods cannot modify the state of an object as they are not bound to it.
+
+_**We generally use static methods to create utility functions**_. like finding cubes, like that stuffs...only utilities
+
+Static methods have a very clear use-case. When we need some functionality not with respect to an Object but with respect to the complete class, we make a method static. This is pretty much advantageous when we need to create Utility methods as they aren’t tied to an object lifecycle usually. Finally, note that in a static method, we don’t need the self to be passed as the first argument. 
+
+A static method can be called either on the class (such as ```C.f()```) or on an instance (such as ```C().f()```).
+
+> Simply, the Static method is a normal function inside the class. It has no self or cls parameter to be passed.
+
+
+![image](https://user-images.githubusercontent.com/69865283/197328707-447d4fc4-7c8c-4496-8698-d7a7ef2bb7bb.png)
+
+Trying to access the instance variable inside the static method
+
+![image](https://user-images.githubusercontent.com/69865283/197328816-ef389087-002c-4572-aaf8-6c10c3beab08.png)
+
+trying to access and modify the class variables
+
+![image](https://user-images.githubusercontent.com/69865283/197329663-b2722d14-64ca-4663-b6ef-dee8816703d5.png)
 
 
 
