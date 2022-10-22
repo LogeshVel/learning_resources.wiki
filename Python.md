@@ -48,6 +48,8 @@
 
 # Modules and Packages
 
+Packages and Modules are the way to organize the related code.
+
 A module typically corresponds to a single source file, and you load modules into programs by using the import keyword. When you import a module, it is represented by an object of type module, and you can interact with it like any other object. 
 
 A package in Python is just a special type of module.
@@ -79,6 +81,9 @@ Importing a module by giving the full path.
 
 ![image](https://user-images.githubusercontent.com/69865283/197315884-f2a4688d-faa2-450a-9ee2-497013b2a883.png)
 
+![image](https://user-images.githubusercontent.com/69865283/197316106-2fabc9c1-f4f8-453c-9412-3f233d3905dd.png)
+
+
 # relative imports
 
 Importing a module by giving the relative path from the current file.
@@ -88,7 +93,24 @@ Importing a module by giving the relative path from the current file.
 
 ![image](https://user-images.githubusercontent.com/69865283/197316059-517b05da-90b9-49c9-a69f-e12a023bb678.png)
 
+![image](https://user-images.githubusercontent.com/69865283/197316132-aeded936-dbdb-453a-96fe-eca41a4cd032.png)
 
+
+# Conditionals
+
+![image](https://user-images.githubusercontent.com/69865283/197316897-cd6b0bda-67e2-41ef-9e36-7211d2d6536d.png)
+
+[Conditional Expression](https://peps.python.org/pep-0308/)
+
+# lambda
+
+![image](https://user-images.githubusercontent.com/69865283/197317157-bf7ede21-1bb5-4b92-84af-1cef172421fa.png)
+
+# callable
+
+The callable() function returns True if the specified object is callable, otherwise it returns False.
+
+![image](https://user-images.githubusercontent.com/69865283/197317239-cf22ae78-0881-457f-b5c5-e51b7291a47f.png)
 
 
 
