@@ -179,6 +179,9 @@ A Closure is a function object that remembers values in enclosing scopes even if
 
 **enclosing scope - the scope that encloses that**
 
+**enclosing function - outer function**
+
+
 > Firstly, a Nested Function is a function defined inside another function. It's very important to note that the nested functions can access the variables of the enclosing scope. However, at least in python, they are only readonly. However, one can use the "nonlocal" keyword explicitly with these variables in order to modify them. [link](https://www.learnpython.org/en/Closures)
 
 
@@ -207,6 +210,20 @@ nonlocal keyword introduces the enclosing namespace variable to the local functi
 
 ![image](https://user-images.githubusercontent.com/69865283/197322198-398ac37e-fbf3-4940-af78-a8abe9ee945d.png)
 
+
+# decorators
+
+modify or enhance functions without changing their definition
+
+![image](https://user-images.githubusercontent.com/69865283/197322968-010cddf0-6275-4d2d-9121-d092a54a1201.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197322976-4cd544ec-676c-4917-9495-99d5e6c4b169.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197322993-1584352c-0d7f-45bd-a204-bcef7f50ac75.png)
+
+The last function object result is compiled. 
+
+![image](https://user-images.githubusercontent.com/69865283/197323037-8f40f2dd-095d-42e6-8b70-5a7f16be1384.png)
 
 
 
