@@ -10,6 +10,34 @@
 ## list(Boolean)
 ![image](https://user-images.githubusercontent.com/69865283/197211220-13390936-90b6-411e-8d69-d4a387fd2952.png)
 
+# int attributes
+
+## dir()
+
+![image](https://user-images.githubusercontent.com/69865283/197388911-b0f9066d-6487-4d82-9690-ca51ed6cd796.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197389107-94cd9b02-92df-442a-9693-d06bc21deafe.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197388889-5bb94982-3080-43d6-9416-eebfa76e8963.png)
+
+# globals()
+
+The globals() method returns a dictionary with all the global variables and symbols for the current program.
+
+The globals() method doesn't take any parameters.
+
+![image](https://user-images.githubusercontent.com/69865283/197389381-f6aa0f83-f966-49bb-b7f8-c8d77bd23b6c.png)
+
+# locals()
+
+The locals() method returns a dictionary with all the local variables and symbols for the current program.
+
+The locals() method doesn't take any parameters.
+
+![image](https://user-images.githubusercontent.com/69865283/197389482-d62a21eb-ea77-4129-9965-00b4fdd73ab9.png)
+
+
 # help()
 
 help gives the information about the python thing.
