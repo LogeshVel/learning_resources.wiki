@@ -748,9 +748,54 @@ A context manager usually takes care of setting up some resource, e.g. opening a
 
 > Simply, the Context manager does the setup and teardown parts.(enter and exit)
 
+[PEP](https://peps.python.org/pep-0343/)
+
+Backend code of the Context manager
+
+![image](https://user-images.githubusercontent.com/69865283/197387428-59ccbfe1-5736-46e9-9859-c83df3c6b60e.png)
+
+
 ![image](https://user-images.githubusercontent.com/69865283/197386020-105429e6-018b-49f5-990c-e4e8630954da.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/197386405-50a1a41f-59df-4c68-a8fb-b951093066f6.png)
+
+## context manager protocol
+
+![image](https://user-images.githubusercontent.com/69865283/197386475-06db75db-eac2-4dee-8bd1-e7c0ea4b58d5.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197386566-fec1edaa-afe2-4221-9225-dc655003e0f9.png)
+
+## custom Context manager class
+
+![image](https://user-images.githubusercontent.com/69865283/197386839-8ef0e22a-46b7-457d-909a-6252ec5fbb18.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197386871-9727a012-f90b-42fc-8e06-e76c13f88dc4.png)
+
+## enter()
+
+![image](https://user-images.githubusercontent.com/69865283/197386904-1a6c529c-39f8-4bb2-a2c7-1afa474feb07.png)
+
+## exit()
+
+![image](https://user-images.githubusercontent.com/69865283/197386944-1e35818a-6f7e-4ae0-a25e-8aff88e56ff7.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197386968-57c6f7d1-96ab-4c6e-a248-be49c3c3c2eb.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197387065-65aa376f-75a5-452a-8aa4-6ee1b87a4b86.png)
+
+The Exception is not propagated outside the with statement if the exit returns True.
+
+![image](https://user-images.githubusercontent.com/69865283/197387106-dd698e15-f81a-4532-917c-913811721d55.png)
+
+
+
+# contextlib
+
+![image](https://user-images.githubusercontent.com/69865283/197387571-2b570bc1-aef0-42ad-b4c5-6aea589141d0.png)
+
+
+
+
 
 
 
