@@ -1,3 +1,27 @@
+# format specifier
+
+[formatted-string-literals](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals)
+
+[format-examples](https://docs.python.org/3/library/string.html#format-examples)
+
+![image](https://user-images.githubusercontent.com/69865283/197389989-67baa12d-aa67-4c62-82df-a23b135af643.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197390686-3eac5a4b-eb09-4981-ab6b-9004513554c0.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197390246-6ce088c2-d1ee-41d7-9f2f-2cb1049a7521.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197390451-1a1cdd24-d0c7-4191-aeaf-444b420b68ea.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197390521-7b68406c-97bf-4a8e-9e3d-17bfb37c2417.png)
+
+## template string
+
+![image](https://user-images.githubusercontent.com/69865283/197390583-9965ef26-bf13-41ad-9e1b-f8a0d085f8a8.png)
+
+
+
+
 # Boolean type conversion
 
 ## int(Boolean)
