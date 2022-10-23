@@ -742,7 +742,15 @@ Custom Exception class with the overriding some methods.
 
 ![image](https://user-images.githubusercontent.com/69865283/197385388-1d2f0830-57cb-4c34-92e2-f20af5686281.png)
 
+# Context manager
 
+A context manager usually takes care of setting up some resource, e.g. opening a connection, and automatically handles the clean up when we are done with it.
+
+> Simply, the Context manager does the setup and teardown parts.(enter and exit)
+
+![image](https://user-images.githubusercontent.com/69865283/197386020-105429e6-018b-49f5-990c-e4e8630954da.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197386405-50a1a41f-59df-4c68-a8fb-b951093066f6.png)
 
 
 
