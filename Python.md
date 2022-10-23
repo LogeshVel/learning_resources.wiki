@@ -788,15 +788,18 @@ The Exception is not propagated outside the with statement if the exit returns T
 ![image](https://user-images.githubusercontent.com/69865283/197387106-dd698e15-f81a-4532-917c-913811721d55.png)
 
 
-
 # contextlib
 
 ![image](https://user-images.githubusercontent.com/69865283/197387571-2b570bc1-aef0-42ad-b4c5-6aea589141d0.png)
 
+contextlib.contextmanager a decorator you can use to create new context managers.
+
+The function shloud **yield** should not return
+
+![image](https://user-images.githubusercontent.com/69865283/197387720-b69ca1a9-4427-44cf-8a6c-ba2dbc1ded78.png)
 
 
-
-
+![image](https://user-images.githubusercontent.com/69865283/197388148-7a45cd46-0780-4b96-8b38-f32b21081561.png)
 
 
 
