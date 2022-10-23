@@ -702,6 +702,14 @@ then,
 
 ![image](https://user-images.githubusercontent.com/69865283/197377297-715ae215-44c7-4c76-a70e-404f336de1ec.png)
 
+# Collection Protocol
+
+![image](https://user-images.githubusercontent.com/69865283/197378794-6413ef2b-99a3-48ca-9473-1ab515695257.png)
+
+[Ref](https://docs.python.org/3/library/abc.html)
+
+[ABC](https://peps.python.org/pep-3119/)
+
 
 
 
