@@ -710,6 +710,39 @@ then,
 
 [ABC](https://peps.python.org/pep-3119/)
 
+# Exception
+
+[Exception Hierarchy](https://docs.python.org/3/library/exceptions.html#exception-hierarchy)
+
+To handle the KeyError and IndexError we could use LookupError. Becasue both the KeyError and IndexError inheirts the LookupError.
+
+![image](https://user-images.githubusercontent.com/69865283/197384402-2a7f718d-9b9e-43eb-8c69-6f7d202fff60.png)
+
+
+## e.args
+
+![image](https://user-images.githubusercontent.com/69865283/197384747-e453356e-04f1-498f-b502-b2eae6679619.png)
+
+## our custom Exception
+
+![image](https://user-images.githubusercontent.com/69865283/197384857-06424d94-235d-4acd-9e69-d400c607a007.png)
+
+Custom Exception class with the overriding some methods.
+
+![image](https://user-images.githubusercontent.com/69865283/197384935-535f5f2b-2ac9-4ac0-ab14-eefe14f0498e.png)
+
+## raise Error() from e
+
+![image](https://user-images.githubusercontent.com/69865283/197385187-f3dffa58-b7ab-4e26-ae9d-6df948393533.png)
+
+# Assertion
+
+![image](https://user-images.githubusercontent.com/69865283/197385370-57306bce-d7b5-48bb-9cd3-ef4ea59f0a5a.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197385388-1d2f0830-57cb-4c34-92e2-f20af5686281.png)
+
+
 
 
 
