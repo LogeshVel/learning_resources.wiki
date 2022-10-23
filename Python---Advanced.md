@@ -42,6 +42,23 @@ The else clause executes after the loop completes normally. This means that the 
 
 ![image](https://user-images.githubusercontent.com/69865283/197399517-03b573e9-b215-412d-9fcd-a5853de38e4e.png)
 
+# Single dispatch
+
+When the implementation is chosen based on the type of a single argument, this is known as single dispatch.
+
+[Single dispatch](https://peps.python.org/pep-0443/#user-api)
+
+![image](https://user-images.githubusercontent.com/69865283/197401455-fc328cbd-8ad5-4f09-9423-fcdc3fa1cd87.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197401473-688c9862-1ac2-40fe-bde7-455ac74070e4.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197401491-0629ea15-be11-4901-a58d-efb053ce5229.png)
+
+
+
+
+
+
 
 
 
