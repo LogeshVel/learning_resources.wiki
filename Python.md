@@ -20,6 +20,17 @@ help gives the information about the python thing.
 
 ![image](https://user-images.githubusercontent.com/69865283/197324774-81f549e9-175b-4f16-91a3-51284505fca6.png)
 
+# count words in doc
+
+![image](https://user-images.githubusercontent.com/69865283/197370630-2f2a2257-48cc-44ef-8981-ad1288d30091.png)
+
+# extended iter()
+
+![image](https://user-images.githubusercontent.com/69865283/197370844-cee6abf7-32b7-43ff-bbc2-3345ee6324de.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197370856-af2b0889-ffb7-42aa-93fe-5a03e619a789.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197371257-84398098-90b7-4501-bfc6-0ebb182f8579.png)
 
 
 # Class
@@ -570,6 +581,55 @@ The abs() function returns the absolute value of the specified number.
 ![image](https://user-images.githubusercontent.com/69865283/197349233-b10ebc1f-1005-42a6-95de-6aaf91874972.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/197349376-31c99679-6a73-4598-a683-aed66d12e31f.png)
+
+# map()
+
+The map() function executes a specified function for each item in an iterable. The item is sent to the function as a parameter.
+
+```map(function, iterables)```
+
+![image](https://user-images.githubusercontent.com/69865283/197369887-f379de3a-20a7-4cc7-8f27-3ce26deb369c.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197369995-93749057-fd86-4de5-97ae-a418df80c864.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197370034-082bedb2-1dd2-4b25-b0c3-d9727e8029e8.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197370056-9f938b7c-5649-43ba-a2cd-2100ea3cfb5f.png)
+
+Map sequence terminated when one of the given sequence ends. In other words, the output of the map is the sequence whose len is equal to the smallest len of the input sequence.
+
+
+# filter()
+
+The filter() function returns an iterator were the items are filtered through a function to test if the item is accepted or not.
+
+```filter(function, iterable)```
+
+![image](https://user-images.githubusercontent.com/69865283/197370148-b244900d-22d3-420a-9454-04e136ddf103.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197370176-713cfae3-11b6-456c-9616-bcaad5bb1d23.png)
+
+
+# reduce()
+
+```functools.reduce(function, iterable)```
+
+- The first argument in reduce() is a function. This function will be applied to all the elements in an iterable in a cumulative manner to compute the result.
+
+- The second argument is iterable. Iterables are those python objects that can be iterated/looped over, includes like lists, tuples, sets, dictionaries, generators, iterator, etc.
+
+![image](https://user-images.githubusercontent.com/69865283/197370216-bd0a7812-6ce3-4872-a66a-42dfe7adb1db.png)
+
+In other words, reduce will reduce to sequence to the single value. 
+
+Ex: if we have list of numbers and if we pass the list to the reduce function that maps it to another fucntion so in the end the list is reduced to the single value as the ouptu of reduce.
+
+
+
+
+
+
+
 
 
 
