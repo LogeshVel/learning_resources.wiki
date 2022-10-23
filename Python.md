@@ -24,13 +24,20 @@ help gives the information about the python thing.
 
 ![image](https://user-images.githubusercontent.com/69865283/197370630-2f2a2257-48cc-44ef-8981-ad1288d30091.png)
 
-# extended iter()
+# iter()
+
+![image](https://user-images.githubusercontent.com/69865283/197371429-cec3cf10-fa54-432b-8628-577f1f80c744.png)
+
+
+## extended iter()
 
 ![image](https://user-images.githubusercontent.com/69865283/197370844-cee6abf7-32b7-43ff-bbc2-3345ee6324de.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/197370856-af2b0889-ffb7-42aa-93fe-5a03e619a789.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/197371257-84398098-90b7-4501-bfc6-0ebb182f8579.png)
+
+**Extended iter and iter() are not the same. iter() takes iterable as the input whereas the extended iter(callable, end_match).**
 
 
 # Class
@@ -624,6 +631,7 @@ In other words, reduce will reduce to sequence to the single value.
 
 Ex: if we have list of numbers and if we pass the list to the reduce function that maps it to another fucntion so in the end the list is reduced to the single value as the ouptu of reduce.
 
+![image](https://user-images.githubusercontent.com/69865283/197371367-ac3c703e-14b3-4d95-b3ef-7c624e14e6a0.png)
 
 
 
