@@ -39,6 +39,23 @@ help gives the information about the python thing.
 
 **Extended iter and iter() are not the same. iter() takes iterable as the input whereas the extended iter(callable, end_match).**
 
+# isinstance()
+
+![image](https://user-images.githubusercontent.com/69865283/197375783-f3764011-28cb-44b1-b4ff-c84c8012b130.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197375799-1d01bf53-592b-455c-820f-48a772e5c1d5.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197375946-d0a6bd45-cf87-42b0-b4be-3de7b02a857d.png)
+
+# issubclass()
+
+```issubclass(ClassToChk, BaseClass))```
+
+![image](https://user-images.githubusercontent.com/69865283/197376023-4114e5e3-6043-459f-9c67-e68b3d3c4629.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197376064-d7140ed1-b2ab-4983-8860-fe90a9086c29.png)
+
+
 
 # Class
 
@@ -633,8 +650,57 @@ Ex: if we have list of numbers and if we pass the list to the reduce function th
 
 ![image](https://user-images.githubusercontent.com/69865283/197371367-ac3c703e-14b3-4d95-b3ef-7c624e14e6a0.png)
 
+# Multiple Inheritance
 
+![image](https://user-images.githubusercontent.com/69865283/197376099-9358bb8c-2021-4522-9659-768db4fcd118.png)
 
+Here Base1 class ```__init__``` is called since it was the first preference while inheriting.
+
+![image](https://user-images.githubusercontent.com/69865283/197376356-3ac5c3dd-bbd3-42a0-a1f5-fc1da0b37ef0.png)
+
+## Method Resolution Order
+
+![image](https://user-images.githubusercontent.com/69865283/197376421-c33846ed-a5e4-4d3d-8ab5-be8a87ec4de7.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197376679-12be7c08-3d38-48e9-8c43-02bdf1634eab.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197376773-5bcff204-2c95-4f47-84b5-99ca55da069b.png)
+
+MRO has some rules,
+
+Here since the Class B and C inherits A, A has to come first before B for the Class D.
+
+![image](https://user-images.githubusercontent.com/69865283/197376897-9cdfa8cf-a95a-47f3-8a17-0777be3f7bbc.png)
+
+# super()
+
+![image](https://user-images.githubusercontent.com/69865283/197376987-5418aff3-3889-4ee6-ba4b-657975785faa.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197377028-613019f4-0304-439a-8c9a-1922888505d5.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197377053-8865c6a6-1e65-4d30-8926-84a4612ad90a.png)
+
+## class bound proxy
+
+![image](https://user-images.githubusercontent.com/69865283/197377063-9078374d-b184-4cc8-81a8-d8c30d82ff42.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197377075-c7ec4f37-8919-4c13-8a5e-bb90be4c7d9e.png)
+
+## instance bound proxy
+
+![image](https://user-images.githubusercontent.com/69865283/197377119-36b57964-fce1-42dc-8c0f-14f73fcda113.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197377131-db1be636-8f52-4cf9-a148-9980aa4c275a.png)
+
+super() alone in the instance methods and class methods
+
+![image](https://user-images.githubusercontent.com/69865283/197377213-5ac08afe-127a-46ab-8104-1c14ab45beb3.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197377247-cfe62050-5fc0-4690-80b7-74024449d4c4.png)
+
+then,
+
+![image](https://user-images.githubusercontent.com/69865283/197377297-715ae215-44c7-4c76-a70e-404f336de1ec.png)
 
 
 
