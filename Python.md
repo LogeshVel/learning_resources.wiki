@@ -45,6 +45,11 @@
 
 ![image](https://user-images.githubusercontent.com/69865283/197388889-5bb94982-3080-43d6-9416-eebfa76e8963.png)
 
+
+![image](https://user-images.githubusercontent.com/69865283/197660085-4f59bd88-d760-4d0e-9875-7616dba9e012.png)
+
+
+
 # globals()
 
 The globals() method returns a dictionary with all the global variables and symbols for the current program.
