@@ -112,6 +112,29 @@ propperty = @property, @attr.setter,...
 
 ![image](https://user-images.githubusercontent.com/69865283/197663879-6f8d3392-3700-4d77-9b0d-c4a139058c18.png)
 
+## implementing descriptor
+
+![image](https://user-images.githubusercontent.com/69865283/197666565-a98f59c5-68b3-4e0e-bfe9-b8fe36167588.png)
+
+## ex
+
+![image](https://user-images.githubusercontent.com/69865283/197667460-b8a72a26-20b5-4ece-8cd3-276708f865cf.png)
+
+
+in the above example we could see that the in the init the values are assigned for the property and in the body of the class the descriptors is created for that property. Positive() class has the get, set and del methods. So here, **binding getter, setter (and deleter) functions into a separate class**
+
+Also, the body of the class is first executed and then the init will be executed. So binding happens and then init will happen.
+
+ex:
+
+![image](https://user-images.githubusercontent.com/69865283/197667789-7b5af8d4-b7d1-4e3f-bb67-b31d54016c1d.png)
+
+
+## backend of descriptor
+
+![image](https://user-images.githubusercontent.com/69865283/197667976-b93fb375-a384-4f12-b556-6bd839fa0509.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197668207-258ab151-f095-414a-86bc-fb05867f0ffe.png)
 
 
 
