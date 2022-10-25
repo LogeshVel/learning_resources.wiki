@@ -71,6 +71,45 @@ When the implementation is chosen based on the type of a single argument, this i
 ![image](https://user-images.githubusercontent.com/69865283/197661006-702c8d75-ca02-4d77-84fe-5d640ebccefa.png)
 
 
+# Descriptors
+
+## Property decorator
+
+![image](https://user-images.githubusercontent.com/69865283/197662655-897f3d82-3913-4bdc-85b0-91fefe59206a.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197663460-b951720a-0f36-4595-b974-3518917772ab.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197663588-0cb644c7-db3d-4d2d-8b93-7e862b6aad7e.png)
+
+## Descriptors
+
+Any object which defines the methods ```__get__(), __set__(), or __delete__()```.
+
+>  Property is a descriptor
+
+> property uses the decorator for the same result. But if we have 3 methods(get, set and del) and then give it to the proprty(fget, fset, fel, doc) then its the Descriptors.
+
+> descriptors are a low-level mechanism that lets you hook into an object's attributes being accessed. Properties are a high-level application of this; that is, properties are implemented using descriptors. Or, better yet, properties are descriptors that are already provided for you in the standard library.
+
+![image](https://user-images.githubusercontent.com/69865283/197664337-c3657763-93e7-4a5b-9b53-d5c3cb2f5929.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197664450-7e7ff883-9bd3-48c2-9e8f-a9118abe37a9.png)
+
+[descriptor-howto-guide](https://docs.python.org/3/howto/descriptor.html#descriptor-howto-guide)
+
+[Implementing Descriptors](https://docs.python.org/3/reference/datamodel.html#descriptors)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197665544-0a362f34-28df-40de-9be9-2bd22de6eeeb.png)
+
+Descriptors - property( fget, fset, fdel, doc)
+
+propperty = @property, @attr.setter,...
+
+
+![image](https://user-images.githubusercontent.com/69865283/197663879-6f8d3392-3700-4d77-9b0d-c4a139058c18.png)
+
 
 
 
