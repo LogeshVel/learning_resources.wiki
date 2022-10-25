@@ -54,7 +54,21 @@ When the implementation is chosen based on the type of a single argument, this i
 
 ![image](https://user-images.githubusercontent.com/69865283/197401491-0629ea15-be11-4901-a58d-efb053ce5229.png)
 
+# bytes
 
+## bytes to str, hex
+
+![image](https://user-images.githubusercontent.com/69865283/197660428-41899784-f56c-4cf5-999d-4a550e6f8400.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197660661-75d116ce-4b36-4e83-962d-31892dedd4fe.png)
+
+## bytearray
+
+![image](https://user-images.githubusercontent.com/69865283/197660732-99232c92-8a9a-4ff7-b6bd-62f34ac8041d.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197660864-f20c5f2f-6d75-4475-a977-c9669b438e03.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197661006-702c8d75-ca02-4d77-84fe-5d640ebccefa.png)
 
 
 
