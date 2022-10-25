@@ -103,6 +103,8 @@ Any object which defines the methods ```__get__(), __set__(), or __delete__()```
 
 ![image](https://user-images.githubusercontent.com/69865283/197665544-0a362f34-28df-40de-9be9-2bd22de6eeeb.png)
 
+*Note: Descriptors. We can bind getter, setter (and deleter) functions **into a separate class**, which denotes the property class 
+
 Descriptors - property( fget, fset, fdel, doc)
 
 propperty = @property, @attr.setter,...
