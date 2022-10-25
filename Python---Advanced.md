@@ -136,6 +136,15 @@ ex:
 
 ![image](https://user-images.githubusercontent.com/69865283/197668207-258ab151-f095-414a-86bc-fb05867f0ffe.png)
 
+# Data vs Non-Data descriptors
+
+![image](https://user-images.githubusercontent.com/69865283/197668871-ca7f2a6e-0516-4a6f-93b9-1301697b1f79.png)
+
+## Attributes Lookup precedence
+
+![image](https://user-images.githubusercontent.com/69865283/197669096-539e4a99-d95e-40a8-b269-00804d684758.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197669145-eb4288ed-1e5a-4f4d-9a3e-0993df3d189c.png)
 
 
 
