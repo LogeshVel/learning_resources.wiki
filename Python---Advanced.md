@@ -164,4 +164,15 @@ init - initialization
 
 ![image](https://user-images.githubusercontent.com/69865283/197914222-ff4834aa-cf89-4544-895f-f075e50d996a.png)
 
+# Metaclass
+
+> not much info i have provided
+
+![image](https://user-images.githubusercontent.com/69865283/197915213-c878567b-3d8e-4ea8-9d5a-cb918c1aba48.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197915298-c68c8816-6f20-4b08-99a4-cf301600bcfd.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197915467-15aacc0a-3ff3-4385-9e3d-0165e8d1d2cc.png)
+
 
