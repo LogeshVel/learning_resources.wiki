@@ -205,7 +205,9 @@ init - initialization
 
 ![image](https://user-images.githubusercontent.com/69865283/197918462-6fe8217f-ffe0-4e3e-b917-c7b58096ecd7.png)
 
+# Concrete class
 
+Opposite to the abstract class.. We can create object for the concrete class.
 
 
 
