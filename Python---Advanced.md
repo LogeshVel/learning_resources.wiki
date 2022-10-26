@@ -175,4 +175,40 @@ init - initialization
 
 ![image](https://user-images.githubusercontent.com/69865283/197915467-15aacc0a-3ff3-4385-9e3d-0165e8d1d2cc.png)
 
+# Abstract Class
+
+![image](https://user-images.githubusercontent.com/69865283/197917555-d2ebebdd-b872-4d62-b3bc-885170f8a63c.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197917658-288c1f1d-9830-40c6-992a-512b9963cf97.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197917785-47c6a231-ded7-4f67-a1cf-ec51d16b6552.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197917850-a3bd0625-65af-4795-9c45-37d8585afc86.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197917874-991a1be9-8883-4360-af3f-e2f66cf337a2.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197917914-81007fc6-b800-4b8d-acdd-2a3b52768fc7.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197917949-020b580d-1e3a-4c24-b49b-185d1bcee120.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197918109-2a629f6d-3fe7-4286-b614-8fedec4097e7.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197918131-e88a3f38-9a30-4016-a2da-9acc519a34e3.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/197918234-1758a6d9-45ca-472e-afb2-d70ebf7887fb.png)
+
+
+## ABC library helps to create the Abstract class 
+
+![image](https://user-images.githubusercontent.com/69865283/197918462-6fe8217f-ffe0-4e3e-b917-c7b58096ecd7.png)
+
+
+
+
+
+
+
 
