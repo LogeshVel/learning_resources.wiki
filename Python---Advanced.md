@@ -146,7 +146,22 @@ ex:
 
 ![image](https://user-images.githubusercontent.com/69865283/197669145-eb4288ed-1e5a-4f4d-9a3e-0993df3d189c.png)
 
+# \_\_new\_\_
 
+```__new__``` is a static method that returns the object for the class. 
 
+![image](https://user-images.githubusercontent.com/69865283/197914567-05dc1f8d-1091-4354-85c2-98ce029bf4eb.png)
+
+**The Object created by the new method is been used by the init to initialize the values for the create instance.**
+
+## \_\_new\_\_ vs \_\_init\_\_ 
+
+new - creation 
+
+init - initialization
+
+![image](https://user-images.githubusercontent.com/69865283/197914046-70089400-b8c0-4be7-9b90-4b62f1d5b5c8.png)
+
+![image](https://user-images.githubusercontent.com/69865283/197914222-ff4834aa-cf89-4544-895f-f075e50d996a.png)
 
 
