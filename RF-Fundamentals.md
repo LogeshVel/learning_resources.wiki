@@ -37,6 +37,88 @@
 
 ![image](https://user-images.githubusercontent.com/69865283/201124834-2679b427-caa6-463c-b083-c69a19177b30.png)
 
+![image](https://user-images.githubusercontent.com/69865283/201134483-fb6e142c-ebe5-456c-9d7d-532c4e37b36c.png)
+
+# Decible laws
+
+![image](https://user-images.githubusercontent.com/69865283/201134818-0db4eca7-e9d4-4409-aa61-16794bf36e44.png)
+
+## dBm
+
+![image](https://user-images.githubusercontent.com/69865283/201134858-5e1cd6db-15c9-49e1-9479-6176b7208ecf.png)
+
+
+## EIRP
+
+![image](https://user-images.githubusercontent.com/69865283/201135186-4b246772-0421-4f92-999f-3fa2eb352af3.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201135297-6c7c634d-43bd-40d9-a905-e1730af34937.png)
+
+# RSSI
+
+![image](https://user-images.githubusercontent.com/69865283/201135408-3dd0f3a4-0eb4-49e6-b329-855b535d9ba5.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201135799-c0c7d7b8-7adc-4944-b93d-8bf68055d5d7.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201136144-e9116f02-1b5d-44b7-a187-c43186038066.png)
+
+# SNR
+
+![image](https://user-images.githubusercontent.com/69865283/201136209-7fc42f81-bc36-4bab-a36a-159bbe472c28.png)
+
+# Carrier Signal
+
+![image](https://user-images.githubusercontent.com/69865283/201136469-7a94e8a2-ea24-443f-8737-d49aac6b83fc.png)
+
+# Modulation
+
+![image](https://user-images.githubusercontent.com/69865283/201136531-b0f37e37-9553-4faa-a45c-b900b1e5b728.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201136736-f0b0c23c-82e4-4f60-a7d1-279e39d5b5a3.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201137085-84ed5cc1-87d2-4b7e-882a-6f23dc80963c.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/201137137-f73bb5c4-15f8-4c0c-8bb4-477cc364c54f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201137408-a756f601-60fe-44a1-83ee-07bf2e5148e1.png)
+
+# Spread Spectrum
+
+![image](https://user-images.githubusercontent.com/69865283/201137486-657595b5-0169-4d37-99d2-ee4a0e988155.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201137707-8a37b624-5e9e-4e4d-bfd9-2d8aaa885be5.png)
+
+## FHSS
+
+![image](https://user-images.githubusercontent.com/69865283/201138240-0f02a84b-35bd-4751-9536-7866291ebdf2.png)
+
+## DSSS
+
+![image](https://user-images.githubusercontent.com/69865283/201138306-5fb5708a-39a7-4a1b-8752-74f80e3e42fd.png)
+
+
+## OFDM
+
+![image](https://user-images.githubusercontent.com/69865283/201138369-bfa37b2f-2806-493a-8604-6cabfd433c43.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
