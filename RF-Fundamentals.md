@@ -103,6 +103,123 @@
 ![image](https://user-images.githubusercontent.com/69865283/201138369-bfa37b2f-2806-493a-8604-6cabfd433c43.png)
 
 
+# Regulatory Bodies
+
+**Regulates the frequency, band, power, channel**
+
+![image](https://user-images.githubusercontent.com/69865283/201238657-def42189-2c49-4da7-8067-69b6bb4d4ce1.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201238789-8f88fbdf-9c82-4cc2-9889-b7d54fea2499.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201238990-473abf2b-58b6-4d31-bcbe-e4e0b62e15e1.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201239017-38183020-562e-4636-ab68-5af70f57b0e0.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201239148-c2cf184f-0cb4-4359-8c05-c6b29df4fb5e.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201239188-732d5323-76ff-4a69-9e71-09cd94b4fb49.png)
+
+
+# Standard bodies
+
+**Determines the technology we use within those bands**
+
+![image](https://user-images.githubusercontent.com/69865283/201239391-535b65d5-0e50-41a4-9160-bc91d71d6c3f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201239959-059079b5-457f-4272-b76f-e8021de5b9ad.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201240124-fdb01478-ec71-4fc1-a552-77f8a0ad537f.png)
+
+# 2.4
+
+![image](https://user-images.githubusercontent.com/69865283/201240524-4c8b59ef-6e74-4dae-88f9-8f551f69be21.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/201240383-bc0f002e-e502-45fb-a0f4-10319bdc3cbd.png)
+
+Based on the Modulation technique the CW and Channels would change.
+
+# 5GHz
+
+![image](https://user-images.githubusercontent.com/69865283/201240592-9158558f-bd01-46f0-a63e-b7fbe19d6deb.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201240750-6f8a37c9-99e8-4d01-b818-ea92c12a02c0.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201240778-f22ef591-3600-492c-a853-f13e4b5e944d.png)
+
+# 802.11
+
+![image](https://user-images.githubusercontent.com/69865283/201240906-0a58c3cb-1aff-4826-a8b6-e6371bb7038d.png)
+
+# 802.11b
+
+![image](https://user-images.githubusercontent.com/69865283/201241036-314cf0d0-ba7a-4dc3-b900-fd32cc024605.png)
+
+# 802.11a
+
+![image](https://user-images.githubusercontent.com/69865283/201241105-787c286a-1e6d-46a9-b0e4-8bf37c656e24.png)
+
+# 802.11g
+
+![image](https://user-images.githubusercontent.com/69865283/201241273-3d7f6f24-6714-4241-a42c-4ccf85c8ae05.png)
+
+# 802.11n
+
+![image](https://user-images.githubusercontent.com/69865283/201241731-52b9b19d-f9c0-4026-ab88-8f8c7f427df7.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201242259-48783eba-d251-4584-abba-ef0c860f0332.png)
+
+# Channel Aggregation
+
+![image](https://user-images.githubusercontent.com/69865283/201242519-c88b17d8-4389-4590-8140-b8545f305484.png)
+
+
+# Spatial Multiplexing
+
+![image](https://user-images.githubusercontent.com/69865283/201242718-65eed8e2-6886-45a4-a31f-0ca32c0bd22a.png)
+
+# MAC Layer Efficiency
+
+![image](https://user-images.githubusercontent.com/69865283/201242892-28af394d-274d-4493-9b7d-866a84c00f04.png)
+
+# Transmit Beamforming
+
+![image](https://user-images.githubusercontent.com/69865283/201242989-cef5edc4-80e1-472a-bd73-216e0f3fa107.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201243069-5a5f6d71-6d09-421b-b4bf-175cc5d12e39.png)
+
+
+# 802.11ac
+
+![image](https://user-images.githubusercontent.com/69865283/201243225-10418c7d-fced-4187-9dac-c19c0b8a1693.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201243489-7b4b7356-6ecc-426e-9f04-e96106dead65.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201243596-cfba10f3-de3d-493c-a885-b6776e2af1f8.png)
+
+
+## 802.11ac waves
+
+![image](https://user-images.githubusercontent.com/69865283/201243814-28ea2f4b-cf0c-42f4-b4f6-bb52a80bab8a.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
