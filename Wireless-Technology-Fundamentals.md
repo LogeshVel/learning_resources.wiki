@@ -33,6 +33,31 @@
 ![image](https://user-images.githubusercontent.com/69865283/201258320-d5589f4c-a9a4-4d0f-b998-155a3a757703.png)
 
 
+# Frame types
+
+![image](https://user-images.githubusercontent.com/69865283/201351680-058b90ab-39de-4a38-89e9-988a7580ecbb.png)
+
+## Management Frames
+
+![image](https://user-images.githubusercontent.com/69865283/201351836-535154ec-fc12-42f4-ae24-fe8e532169db.png)
+
+**Reassociation means associated to the same SSID but with the different BSSID**
+
+![image](https://user-images.githubusercontent.com/69865283/201352216-5848627e-1c36-4bed-8477-49f22242c084.png)
+
+## Control Frames
+
+![image](https://user-images.githubusercontent.com/69865283/201352400-4750f45b-9bc8-47bf-8b10-745b667daf56.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201352558-86339cb0-0e82-4e6a-aa5f-3dbe6b98ea52.png)
+
+
+# Client scanning
+
+![image](https://user-images.githubusercontent.com/69865283/201352738-8c612b73-e9d5-49a7-8e4c-d7d9429fa321.png)
+
+
+
 
 
 
