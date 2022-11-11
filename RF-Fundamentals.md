@@ -202,6 +202,53 @@ Based on the Modulation technique the CW and Channels would change.
 
 ![image](https://user-images.githubusercontent.com/69865283/201243814-28ea2f4b-cf0c-42f4-b4f6-bb52a80bab8a.png)
 
+# Co-Channel Interference
+
+![image](https://user-images.githubusercontent.com/69865283/201244642-f1def537-7f47-4821-aa21-cf3a0ca73753.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201245076-2239ba02-5239-45e0-8b42-d70bfc7d7dfc.png)
+
+# Neighboring channel interference
+
+![image](https://user-images.githubusercontent.com/69865283/201245027-3bf4000d-6e88-4661-b7ce-f6540ae3e931.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/201245916-83301a18-3b28-47d9-890c-92b3f88126b8.png)
+
+# Other Interference
+
+![image](https://user-images.githubusercontent.com/69865283/201246147-c3ec765a-46d3-47fd-aee1-a12821d13349.png)
+
+# Free space path loss
+
+![image](https://user-images.githubusercontent.com/69865283/201246194-54b51d0d-cafe-43f8-95f6-4046e776e94f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201246354-b74aa6d0-513d-44e8-b0c7-4aaad94e661d.png)
+
+# Dynamic Rate Shifting
+
+![image](https://user-images.githubusercontent.com/69865283/201246441-934dbe87-a7d3-487e-b8b4-1d6a72eb113e.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201246783-df224dbb-7952-4427-b187-ee8e32c10184.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201246830-6ec4b682-ab69-42cc-acc8-f7d5c5a586ba.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201247254-cc8580ac-d2c9-44e8-9616-da29675e8543.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201247309-d93d54fb-97dc-45e4-b532-d3bf598631a5.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201247377-006873e3-83b9-4ece-af0f-e164a538f82c.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201247473-32a8443a-5a3a-4ec7-843f-d35e3d00ad66.png)
+
+![image](https://user-images.githubusercontent.com/69865283/201247567-569522d8-2c63-4031-a9b4-0e6bb3e14869.png)
+
+
+
+
+
+
+
 
 
 
