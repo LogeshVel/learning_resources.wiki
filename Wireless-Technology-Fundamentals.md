@@ -1,3 +1,5 @@
+RSSI - 0dBm is very good, -90 dBm is weak(poor)
+
 # 802.11 frame
 
 ![image](https://user-images.githubusercontent.com/69865283/201254116-d99baa99-6dcf-40d4-9644-3ab3995eceb0.png)
@@ -77,6 +79,20 @@ During that broadcast process of sending out the discovery requests and the resp
 
 ![image](https://user-images.githubusercontent.com/69865283/201356716-7b4340b9-5c5f-45c9-a04d-9faaba3a96ea.png)
 
+# RRM
 
+![image](https://user-images.githubusercontent.com/69865283/201368791-ac07ecba-23ae-462e-849b-521ab1bb0391.png)
+
+## TPC
+
+![image](https://user-images.githubusercontent.com/69865283/201369036-c862e219-5cce-4f39-92b6-b61d97c84533.png)
+
+## DCA
+
+![image](https://user-images.githubusercontent.com/69865283/201369261-d7cb72c3-d4a3-411d-a02d-70de17b1149a.png)
+
+## CHD
+
+![image](https://user-images.githubusercontent.com/69865283/201369613-dc64184d-4a8a-4ede-8784-117392f5dfba.png)
 
 
