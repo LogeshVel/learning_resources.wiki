@@ -1,6 +1,6 @@
 # Basics
 
-[Basic wireless concepts](https://github.com/LogeshVel/networking_resources/blob/main/Cisco_Wireless_Basics_Slides.pdf)
+[Basic wireless concepts - Important](https://drive.google.com/file/d/1fnG9KinYLeXdUsK7Lew78Sq0ybCsx6Sj/view?usp=sharing)
 
 
 # WiFi
