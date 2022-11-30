@@ -1,3 +1,5 @@
+[IPv6 – notes](https://lostintransit.se/2010/12/08/ipv6-notes/)
+
 ![image](https://user-images.githubusercontent.com/69865283/196033221-fea77d58-559a-4405-9b6d-0e177a8dce40.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/196033320-219147fe-95ec-42b9-a652-f0402701c185.png)
