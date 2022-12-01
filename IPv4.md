@@ -18,6 +18,11 @@ Among these first four fields, the one you'll probably be using the most to trou
 This is where markings for packet priority are made. 
 
 
+DSCP takes 6 bits of the IP Priority remaining 2 bits are used for the ECN
+
+![image](https://user-images.githubusercontent.com/69865283/205085673-18253c56-da39-45a9-a775-57fa69bd078f.png)
+
+
 - Total Length is another important header value. This shows you how much data is encapsulated in this packet, including the header itself. This value is useful when we're troubleshooting issues with MTU on the network, which can affect us when a packet is too large to be transmitted across a network segment. 
 
 After this, we have 
