@@ -27,17 +27,43 @@ DSCP takes 6 bits of the IP Priority remaining 2 bits are used for the ECN
 
 - Total Length is another important header value. This shows you how much data is encapsulated in this packet, including the header itself. This value is useful when we're troubleshooting issues with MTU on the network, which can affect us when a packet is too large to be transmitted across a network segment. 
 
+![image](https://user-images.githubusercontent.com/69865283/205447274-2d6359f5-67bd-4f26-ad9e-e26fb2251a7d.png)
+
+
 After this, we have 
 
 - the ID number of the packet. This number is either randomized, or it will increment sequentially. The point of this header value is to be able to uniquely identify a specific packet from a station. This helps when tracking down whether a packet is duplicated or not, and it can help the fingerprint application traffic behind load balancers. 
+
+![image](https://user-images.githubusercontent.com/69865283/205447337-3593f627-b3d3-4426-b7f7-a2db4fa9956a.png)
 
 Next, 
 
 - the Flags field, and this is used to indicate if fragmentation is allowed or not for this packet. Now, some applications may mark a packet so that it won't be broken up by the network under any circumstances. This could cause an issue if the packet has to traverse a network connection with a lower MTU than the packet size. 
 
+![image](https://user-images.githubusercontent.com/69865283/205447440-4e50c853-718d-4b54-bdc8-78d0a5227bd3.png)
+
+- Fragment offset
+
+![image](https://user-images.githubusercontent.com/69865283/205447485-99ccbe81-9b42-43fe-b2d8-6a55da0450ec.png)
+
+
 - Time to Live field. With just a glance, we can determine how many routers or layer 3 switches a packet has hopped through on its way to its destination. 
 
+![image](https://user-images.githubusercontent.com/69865283/205447538-abc9bb4d-a10d-4d9e-874d-02ed29bb0d96.png)
+
+
 - The Protocol field tells us which protocol is coming up next in the data payload. This is where we can look to see if the ICMP, UDP, TCP, or some other header is next to be dissected. Wireshark uses this field to know which protocol dissector to bring up next
+
+
+![image](https://user-images.githubusercontent.com/69865283/205447611-5e009ae2-ba44-4bfb-a4df-1bbb1679b184.png)
+
+- Header Checksum
+
+![image](https://user-images.githubusercontent.com/69865283/205447635-f6c6987e-0790-40e4-939b-0250e4c595ce.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205447866-81dab971-2226-496d-a692-da6b139832b8.png)
+
+
 
 # IP Fragmentation
 
