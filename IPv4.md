@@ -7,9 +7,9 @@ We can see
 
 - the version of IP, which is almost always the value 4, 
 
-- the header length value, 
+- the Internet Header Length value, 
 
-- the DiffServ Code Point value, and 
+- the DiffServ Code Point value (Differentiated Services Code point)
 
 - the Explicit Congestion Notification fields. 
 
@@ -21,6 +21,8 @@ This is where markings for packet priority are made.
 DSCP takes 6 bits of the IP Priority remaining 2 bits are used for the ECN
 
 ![image](https://user-images.githubusercontent.com/69865283/205085673-18253c56-da39-45a9-a775-57fa69bd078f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205447177-531561f2-801b-4794-9cce-f857544d718b.png)
 
 
 - Total Length is another important header value. This shows you how much data is encapsulated in this packet, including the header itself. This value is useful when we're troubleshooting issues with MTU on the network, which can affect us when a packet is too large to be transmitted across a network segment. 
