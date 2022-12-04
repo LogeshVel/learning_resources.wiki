@@ -26,6 +26,26 @@ For Hexadecimal we need 4 bits to represent. (Each hexadecimal digit has four di
 
 ![image](https://user-images.githubusercontent.com/69865283/205492759-c3cad501-cd47-4a54-aec0-a1c851f86aa5.png)
 
+![image](https://user-images.githubusercontent.com/69865283/205499961-d02d640e-b6f5-42c6-8385-7806d2c712d5.png)
+
+## Prefix
+
+![image](https://user-images.githubusercontent.com/69865283/205500093-2eaa4d17-5159-43da-a93d-8f08f344044e.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205500177-77fb1c4e-b55d-4a09-9ed5-d62052c05d7f.png)
+
+If the prefix is the multiple of 4 then its easy to calculate the network address and the host address.
+
+But what if the prefix is not multiple of 4. Then we need to go for the binary calculation.
+
+![image](https://user-images.githubusercontent.com/69865283/205500297-831bd67c-47e3-4b40-8dd3-1361595300f6.png)
+
+
+
+
+
+
+
 
 
 ![image](https://user-images.githubusercontent.com/69865283/196033221-fea77d58-559a-4405-9b6d-0e177a8dce40.png)
