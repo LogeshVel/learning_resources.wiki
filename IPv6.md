@@ -46,11 +46,20 @@ But what if the prefix is not multiple of 4. Then we need to go for the binary c
 
 EUI is used to make the IPv6 host portion that will be attached to the provided IPv6 Prefix.
 
+**EUI is a method of anutomatically generating IPv6 address using a specific prefix and a MAC address**
+
 ![image](https://user-images.githubusercontent.com/69865283/205500946-ef16ee85-d1ff-4ba0-8168-eaac98fd119a.png)
 
 
 ![image](https://user-images.githubusercontent.com/69865283/205501187-dd86f2e6-ae64-4a8b-9199-cf9f1c233558.png)
 
+## IPv6 Address types
+
+### Global Unicast address
+
+![image](https://user-images.githubusercontent.com/69865283/205501751-3779a4bc-c927-442b-aa84-47f7d58b1f9e.png)
+
+### Unique Local address
 
 
 
