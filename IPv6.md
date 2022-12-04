@@ -1,3 +1,5 @@
+[IPv6 Cheatsheet](https://packetlife.net/media/library/8/IPv6.pdf)
+
 [IPv6 – notes](https://lostintransit.se/2010/12/08/ipv6-notes/)
 
 [IPv6 Basic Packet Header](https://www.juniper.net/documentation/en_US/junos/topics/concept/ipv6-flow-basic-header-oveview.html)
@@ -39,6 +41,15 @@ If the prefix is the multiple of 4 then its easy to calculate the network addres
 But what if the prefix is not multiple of 4. Then we need to go for the binary calculation.
 
 ![image](https://user-images.githubusercontent.com/69865283/205500297-831bd67c-47e3-4b40-8dd3-1361595300f6.png)
+
+## EUI
+
+EUI is used to make the IPv6 host portion that will be attached to the provided IPv6 Prefix.
+
+![image](https://user-images.githubusercontent.com/69865283/205500946-ef16ee85-d1ff-4ba0-8168-eaac98fd119a.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/205501187-dd86f2e6-ae64-4a8b-9199-cf9f1c233558.png)
 
 
 
