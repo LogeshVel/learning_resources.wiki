@@ -4,6 +4,30 @@
 
 [IPv6 Packet Format](http://www2.ic.uff.br/~michael/kr1999/4-network/4_07-IPv6.htm)
 
+# Hexadecimal
+
+For octal we need 3 bits to represent.
+
+For Hexadecimal we need 4 bits to represent. (Each hexadecimal digit has four digits of information)
+
+![image](https://user-images.githubusercontent.com/69865283/205491072-33cccf12-69dc-4f7e-8d11-55c754580371.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205491089-ef1ba0c9-83a4-4d36-87cd-ce3508097253.png)
+
+# Why IPv6?
+
+![image](https://user-images.githubusercontent.com/69865283/205491371-6340f600-a48e-4c12-9f67-3628c6a29123.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205491409-6c1b92bb-d4bf-4b7a-a2ec-22af4a861f7d.png)
+
+# IPv6
+
+![image](https://user-images.githubusercontent.com/69865283/205492686-4bed8c0b-7296-46b3-8ca4-260af96a6bf4.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205492759-c3cad501-cd47-4a54-aec0-a1c851f86aa5.png)
+
+
+
 ![image](https://user-images.githubusercontent.com/69865283/196033221-fea77d58-559a-4405-9b6d-0e177a8dce40.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/196033320-219147fe-95ec-42b9-a652-f0402701c185.png)
