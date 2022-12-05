@@ -30,6 +30,12 @@ For Hexadecimal we need 4 bits to represent. (Each hexadecimal digit has four di
 
 ![image](https://user-images.githubusercontent.com/69865283/205499961-d02d640e-b6f5-42c6-8385-7806d2c712d5.png)
 
+![image](https://user-images.githubusercontent.com/69865283/205668199-3a152a36-6276-4eec-a0d3-ad8662873daa.png)
+
+## Packet Format
+
+
+
 ## Prefix
 
 ![image](https://user-images.githubusercontent.com/69865283/205500093-2eaa4d17-5159-43da-a93d-8f08f344044e.png)
