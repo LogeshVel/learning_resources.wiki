@@ -6,6 +6,12 @@
 
 [IPv6 Packet Format](http://www2.ic.uff.br/~michael/kr1999/4-network/4_07-IPv6.htm)
 
+
+![image](https://user-images.githubusercontent.com/69865283/196033221-fea77d58-559a-4405-9b6d-0e177a8dce40.png)
+
+![image](https://user-images.githubusercontent.com/69865283/196033320-219147fe-95ec-42b9-a652-f0402701c185.png)
+
+
 # Hexadecimal
 
 For octal we need 3 bits to represent.
@@ -33,6 +39,21 @@ For Hexadecimal we need 4 bits to represent. (Each hexadecimal digit has four di
 ![image](https://user-images.githubusercontent.com/69865283/205668199-3a152a36-6276-4eec-a0d3-ad8662873daa.png)
 
 ## Packet Format
+
+![image](https://user-images.githubusercontent.com/69865283/196033397-cbcfeab6-2c7c-419e-8a70-f82982cf0e07.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205670660-4c5aa8b6-b862-4205-a9fb-ba93a50abf39.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205670958-4d8e5ff1-3ad7-4015-8aff-d9910c801119.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205671080-4d5fb441-e01d-4da7-9bc0-a157f52958ec.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205671222-2448d105-e13d-47b9-8b7e-6d1391ecdb23.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205671321-c560a897-2c1e-4d72-9e53-673b5efcc269.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205671387-86f0d8ab-ba2a-459f-8056-e41ab146831d.png)
+
 
 
 
@@ -92,11 +113,7 @@ EUI is used to make the IPv6 host portion that will be attached to the provided 
 
 
 
-![image](https://user-images.githubusercontent.com/69865283/196033221-fea77d58-559a-4405-9b6d-0e177a8dce40.png)
 
-![image](https://user-images.githubusercontent.com/69865283/196033320-219147fe-95ec-42b9-a652-f0402701c185.png)
-
-![image](https://user-images.githubusercontent.com/69865283/196033397-cbcfeab6-2c7c-419e-8a70-f82982cf0e07.png)
 
 # Pcap
 
