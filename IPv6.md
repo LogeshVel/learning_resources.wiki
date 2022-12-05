@@ -73,6 +73,14 @@ EUI is used to make the IPv6 host portion that will be attached to the provided 
 
 ![image](https://user-images.githubusercontent.com/69865283/205663263-81a19d16-0f61-4301-aac4-8413bcbd17e9.png)
 
+### Anycast
+
+![image](https://user-images.githubusercontent.com/69865283/205664504-7cecdd87-7317-4a74-93fc-7d8063f6917f.png)
+
+
+### Loopback address
+
+![image](https://user-images.githubusercontent.com/69865283/205664650-e45aaf16-4e6d-423e-93f7-52229078a5ab.png)
 
 
 
