@@ -67,6 +67,11 @@ EUI is used to make the IPv6 host portion that will be attached to the provided 
 
 ![image](https://user-images.githubusercontent.com/69865283/205662194-aef7311e-7400-4150-b200-bfd6c608afa2.png)
 
+### Multicast address
+
+![image](https://user-images.githubusercontent.com/69865283/205663075-4e6072c5-157b-4b12-929a-5ea66ba1db13.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205663263-81a19d16-0f61-4301-aac4-8413bcbd17e9.png)
 
 
 
