@@ -61,6 +61,11 @@ EUI is used to make the IPv6 host portion that will be attached to the provided 
 
 ### Unique Local address
 
+![image](https://user-images.githubusercontent.com/69865283/205661784-2ce8bd86-839d-4d86-8736-d2d36bbd3bda.png)
+
+### Link Local address
+
+![image](https://user-images.githubusercontent.com/69865283/205662194-aef7311e-7400-4150-b200-bfd6c608afa2.png)
 
 
 
