@@ -50,6 +50,13 @@ For Hexadecimal we need 4 bits to represent. (Each hexadecimal digit has four di
 
 ![image](https://user-images.githubusercontent.com/69865283/205671080-4d5fb441-e01d-4da7-9bc0-a157f52958ec.png)
 
+![image](https://user-images.githubusercontent.com/69865283/205800500-85f18136-23c0-47ad-84f2-48bb333cb621.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205800619-7c8a8ffc-44a1-4781-8517-1a4e222b2de3.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205800700-2ee56047-1ec8-4a41-a78d-57fc0e6ffaa9.png)
+
+
 ![image](https://user-images.githubusercontent.com/69865283/205671222-2448d105-e13d-47b9-8b7e-6d1391ecdb23.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/205671321-c560a897-2c1e-4d72-9e53-673b5efcc269.png)
