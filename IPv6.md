@@ -109,13 +109,58 @@ EUI is used to make the IPv6 host portion that will be attached to the provided 
 
 ![image](https://user-images.githubusercontent.com/69865283/205664650-e45aaf16-4e6d-423e-93f7-52229078a5ab.png)
 
-
-
-
-
-
-
 # Pcap
 
 ![image](https://user-images.githubusercontent.com/69865283/196033429-251412b3-2a2b-4e78-bef6-66d0eec2e15b.png)
+
+# Solicited-Node Multicast Address
+
+![image](https://user-images.githubusercontent.com/69865283/205792101-51d2538f-1e83-4daf-a9bf-6843c98a9726.png)
+
+![image](https://user-images.githubusercontent.com/69865283/205792243-c33f1386-3c5f-43ee-a0c3-9a88371ed8c8.png)
+
+# Neighbor Discovery Protocol - NDP
+
+[ICMPv6 NDP messages](https://github.com/LogeshVel/learning_resources/wiki/ICMP#icmpv6)
+
+![image](https://user-images.githubusercontent.com/69865283/205792551-e792e8b2-6f0d-4e56-bcb4-cafc89d1918c.png)
+
+## Neighbor Solicitation - NS
+
+![image](https://user-images.githubusercontent.com/69865283/205792817-a021428d-4479-4535-bf3e-35419746616c.png)
+
+*In the Destination MAC it uses the Multicast MAC for the NS. Since IPv6 has no broadcast so NS uses the Multicast MAC address.
+
+## Neighbor Advertisement - NA
+
+![image](https://user-images.githubusercontent.com/69865283/205793288-7fd488a5-8c15-4577-b5d7-645bc90729e4.png)
+
+
+### IPv6 Neighbor Table
+
+![image](https://user-images.githubusercontent.com/69865283/205793490-7c5e2a78-cabb-4eea-ad3a-36ceec35863e.png)
+
+## RS and RA
+
+![image](https://user-images.githubusercontent.com/69865283/205793789-c99d6f06-f723-4b9b-b0eb-d6c2483dc00a.png)
+
+
+# SLAAC
+
+![image](https://user-images.githubusercontent.com/69865283/205794135-a760c744-5a8f-4655-91f1-7febd86fa04c.png)
+
+
+# Duplicate Address Detection - DAD
+
+![image](https://user-images.githubusercontent.com/69865283/205794369-47bbb7bc-baf3-4491-937a-58968203a343.png)
+
+
+
+
+
+
+
+
+
+
 
