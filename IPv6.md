@@ -50,7 +50,11 @@ For Hexadecimal we need 4 bits to represent. (Each hexadecimal digit has four di
 
 ![image](https://user-images.githubusercontent.com/69865283/205671080-4d5fb441-e01d-4da7-9bc0-a157f52958ec.png)
 
+![image](https://user-images.githubusercontent.com/69865283/205802212-acab657c-9c65-4d31-8996-610241a71b02.png)
+
+
 [ietf](https://www.ietf.org/rfc/rfc3697.txt)
+
 
 ![image](https://user-images.githubusercontent.com/69865283/205800500-85f18136-23c0-47ad-84f2-48bb333cb621.png)
 
