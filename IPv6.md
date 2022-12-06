@@ -1,6 +1,6 @@
 [IPv6 Cheatsheet](https://packetlife.net/media/library/8/IPv6.pdf)
 
-[IPv6 - Sacker Topics](https://www.scaler.com/topics/ipv6-header-format/)
+[IPv6 - Sacler Topics](https://www.scaler.com/topics/ipv6-header-format/)
 
 [IPv6 – notes](https://lostintransit.se/2010/12/08/ipv6-notes/)
 
