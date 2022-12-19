@@ -10,6 +10,9 @@ Only one request for one connection. If we want to send the second request we ne
 
 ![image](https://user-images.githubusercontent.com/69865283/208336861-ad779d39-4749-4690-b319-1b0f22aa5861.png)
 
+![image](https://user-images.githubusercontent.com/69865283/208342149-f6a78cb8-c8fb-46ba-b782-398296cbbc59.png)
+
+
 # HTTP1.1
 
 ![image](https://user-images.githubusercontent.com/69865283/208336944-9445c6c1-c474-4db4-8c1a-2ce5c5f0a802.png)
