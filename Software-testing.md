@@ -57,6 +57,15 @@
 
 ![image](https://user-images.githubusercontent.com/69865283/210318774-7b77daf5-e7a9-45d4-b471-058f3a637790.png)
 
+# Difference Between Retesting and Regression Testing
+
+Retesting is done to check that the initial bug which was found and fixed is working as it should, while regression testing is used to sweep the application for defects that may have arisen from the change or other unknown residual bugs.
+
+![image](https://user-images.githubusercontent.com/69865283/210319120-956b6734-dd6a-4e22-8a9d-beb31add3386.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210319294-3318b55a-a374-417e-8d5e-752fbcc0ed61.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210319330-cdc85a56-8835-4f5d-979d-2a884eb5b8c8.png)
 
 
 
