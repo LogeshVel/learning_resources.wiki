@@ -26,8 +26,36 @@
 
 ![image](https://user-images.githubusercontent.com/69865283/210301009-061672ae-6bea-4740-b932-a94e7ea1a7c4.png)
 
+# Types of testing
+
+[types-software-testing](https://www.geeksforgeeks.org/types-software-testing/)
+
+[atlassian - types-of-software-testing](https://www.atlassian.com/continuous-delivery/software-testing/types-of-software-testing)
+
+[smoke testing vs sanity test](https://www.guru99.com/smoke-sanity-testing.html)
+
+![image](https://user-images.githubusercontent.com/69865283/210317733-e3ac25eb-97c3-4076-a422-f581447664bd.png)
+
+# Deferred bug
+
+![image](https://user-images.githubusercontent.com/69865283/210317964-6bcdbc5d-71b5-43dd-8305-80b522d455b6.png)
+
+# Severity and Priority
+
+[Severity and Priority](https://artoftesting.com/priority-severity-bugs-defects)
+
+![image](https://user-images.githubusercontent.com/69865283/210318299-fbb79bc2-363f-4960-9152-78e4cb403d7f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210318264-3200f9e3-baeb-4265-a6f5-7e9fdbfda52a.png)
 
 
+![image](https://user-images.githubusercontent.com/69865283/210318326-2170b010-1a77-4629-90b9-6708b6285844.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210318342-85520f3e-0584-428f-a25c-95b0ae287f0f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210318358-2ab0eac8-23ff-4da8-97ac-5e390b234311.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210318774-7b77daf5-e7a9-45d4-b471-058f3a637790.png)
 
 
 
