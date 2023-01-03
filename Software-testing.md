@@ -67,6 +67,18 @@ Retesting is done to check that the initial bug which was found and fixed is wor
 
 ![image](https://user-images.githubusercontent.com/69865283/210319330-cdc85a56-8835-4f5d-979d-2a884eb5b8c8.png)
 
+# Functional and Non functional testing
+
+![image](https://user-images.githubusercontent.com/69865283/210319977-dab02714-9a56-4d57-a2a2-27dbb8e39bc7.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210320032-6ae243c4-b392-44ca-bcec-7032486c3323.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210320078-7c00d15b-7fdb-4ec4-94d4-1a2292a56eda.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/210319852-e1513a53-df28-4842-b0e4-deeac41945d3.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210319881-381ca014-e237-4bb0-9d77-b1e2cbc0f9a4.png)
 
 
 
