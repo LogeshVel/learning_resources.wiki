@@ -80,6 +80,41 @@ Retesting is done to check that the initial bug which was found and fixed is wor
 
 ![image](https://user-images.githubusercontent.com/69865283/210319881-381ca014-e237-4bb0-9d77-b1e2cbc0f9a4.png)
 
+# Agile Vs Waterfall
+
+## Agile methodology
+
+![image](https://user-images.githubusercontent.com/69865283/210469878-d55a9bd2-45a3-467c-80e5-ee6b9846158c.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210469900-c3ccdcd2-9032-4471-8326-7eb0e5dc392b.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210469927-c01f7b27-6498-4eeb-92b5-bcc7c6ded5b9.png)
+
+## Waterfall Methodology
+
+![image](https://user-images.githubusercontent.com/69865283/210469992-828e6903-488e-4818-8af6-64b4318ebf49.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210470028-89af3c8c-2d6a-4f23-888b-031ac639966b.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210470044-b42cf487-b8ca-4c35-b89a-35636a7b5cee.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210470077-8149db27-661f-493e-8405-e281853c2d86.png)
+
+
+![image](https://user-images.githubusercontent.com/69865283/210470108-8ed6f24e-ac82-4b4b-b2f3-d7bdd476f92e.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210470135-5593bff9-4027-443e-a126-06d5ad3a6287.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210470179-60b7d670-7d5e-41ab-bc61-23f86a1eb9cc.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210470379-5e59eb28-4ec7-47aa-ba10-0ebb37a27fb4.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210470399-26d1af7a-4357-4f9e-b19c-48a1cac40ba5.png)
+
+
+
+
+
 
 
 
