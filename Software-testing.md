@@ -1,3 +1,7 @@
+[Complete Testing documents](https://drive.google.com/file/d/1b4edLLsBhXMf-qNL-kz_BnQTjlpodOZn/view?usp=share_link)
+
+***
+
 [Defect/Bug Life Cycle](https://www.scaler.com/topics/bug-life-cycle-in-software-testing/)
 
 # Software Testing Life Cycle (STLC)
@@ -25,6 +29,23 @@
 ![image](https://user-images.githubusercontent.com/69865283/210300980-30ff9160-7564-4824-a33f-53f505547e5c.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/210301009-061672ae-6bea-4740-b932-a94e7ea1a7c4.png)
+
+# Levels of Testing
+
+![image](https://user-images.githubusercontent.com/69865283/210687563-ca8d59d6-6511-4cee-9f2f-d6dc16760fef.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210687609-3e81325b-7cd7-4a5b-8c96-b052d8767f45.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210687633-07fabdc1-6c82-42c6-bd0b-cf27e0ba8386.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210687673-f05e9b71-bc8d-4046-9302-9ead0597962f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210687702-da3b40a5-2496-4ce0-a29c-70e59df4a94f.png)
+
+![image](https://user-images.githubusercontent.com/69865283/210687803-46e96cbb-23c5-4956-873f-a0edc7b4913e.png)
+
+**White box testing** is done at the lower levels of testing such as **unit testing and integration testing**, whereas **black box testing** is done at a higher level testing such as **system testing, acceptance testing, security testing**,..
+
 
 # Types of testing
 
