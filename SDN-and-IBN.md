@@ -33,6 +33,16 @@
 ![image](https://user-images.githubusercontent.com/69865283/214199617-f2f7be60-8515-4162-ae29-c73144b1538d.png)
 
 
+# Northbound and Southbound APIs
+
+- Northbound interfaces go towards the core of the **data center or towards the Internet-facing egress** of the network.  
+
+- Southbound goes towards the **end-users/servers/VMs**.
+
+![image](https://user-images.githubusercontent.com/69865283/214200669-0d3e47fb-2c8e-4215-890f-d0c9b7d688b8.png)
+
+![image](https://user-images.githubusercontent.com/69865283/214200991-725fc083-d809-4935-9f1f-3cae929b0618.png)
+
 
 
 
