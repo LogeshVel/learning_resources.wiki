@@ -8,6 +8,32 @@
 
 > Management Plane - Methods of configuring the control plane (CLI, SNMP, etc.)
 
+# SDN
+
+## Traditional Networking
+
+![image](https://user-images.githubusercontent.com/69865283/214469825-63af631f-1821-43be-be74-ba42c4e1a93a.png)
+
+## SDN
+
+![image](https://user-images.githubusercontent.com/69865283/214470771-68361fb7-57b3-4f3a-95d5-513e35a9efad.png)
+
+## APIC - Cisco SDN solution for Data Centers
+
+![image](https://user-images.githubusercontent.com/69865283/214471052-d106d787-47ec-413b-b78a-e28089547eb7.png)
+
+## DNAC - Cisco SDN solution for Enterprise
+
+![image](https://user-images.githubusercontent.com/69865283/214471250-560545b5-5bfa-48d8-adda-0a9fc7c190d5.png)
+
+# SD-WAN
+
+
+
+
+
+
+
 # IBN
 
 [LinkedIn article](https://www.linkedin.com/pulse/sdn-growing-up-its-called-intent-based-networking-ibn-sandeep-sagwal/)
