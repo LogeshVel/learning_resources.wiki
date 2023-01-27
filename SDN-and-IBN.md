@@ -28,6 +28,26 @@
 
 # SD-WAN
 
+Underlay network is transparent
+
+![image](https://user-images.githubusercontent.com/69865283/214999911-04deaf33-a430-465a-b49f-d864224dc74c.png)
+
+![image](https://user-images.githubusercontent.com/69865283/215000057-14cc967e-cb05-459c-9d8d-8737065b06f9.png)
+
+![image](https://user-images.githubusercontent.com/69865283/215000374-cf2fe1cb-bebb-45f5-add0-46347108d591.png)
+
+![image](https://user-images.githubusercontent.com/69865283/215000586-d899357c-a3c0-48da-942a-2dc6a965911b.png)
+
+
+# SD-Access
+
+instead of manually configuring the ACLs we have our SGACLs via SD-Access solution
+
+![image](https://user-images.githubusercontent.com/69865283/215000993-522b761a-edbe-4f67-b336-3bd27facae63.png)
+
+![image](https://user-images.githubusercontent.com/69865283/215001238-0835cdfe-4845-4f10-9b64-e5c314671d2a.png)
+
+![image](https://user-images.githubusercontent.com/69865283/215001378-92c5b60f-a1a9-4e88-a97e-fd6ef68b1104.png)
 
 
 
