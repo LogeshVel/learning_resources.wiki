@@ -205,6 +205,9 @@ _Acknowledge number - number of bytes received by the host_
 
 The Receive Window size is always been sent in all packets, which is used to say that i have this much amount of bytes in buffer. If the buffer size (receive window size) sent by the endpoint decreases that means the buffer is filling up.
 
+![image](https://user-images.githubusercontent.com/69865283/229556228-eb546e02-f509-43e9-9018-5a500827e475.png)
+
+
 ![image](https://user-images.githubusercontent.com/69865283/195863907-cc54ec27-afc9-4f5f-b500-00e6b54d5b47.png)
 
 
