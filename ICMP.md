@@ -1,3 +1,5 @@
+[ICMP](https://cybersecuritynews-com.cdn.ampproject.org/c/s/cybersecuritynews.com/icmp-protocol/?amp)
+
 
 **The ICMP packet does not have source and destination port numbers because it was designed to communicate network-layer information between hosts and routers, not between application layer processes.**
 
