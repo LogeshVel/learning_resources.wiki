@@ -2,6 +2,12 @@
 [Single underscore and double underscore](https://stackoverflow.com/questions/1301346/what-is-the-meaning-of-single-and-double-underscore-before-an-object-name)
 ---------
 
+
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/bef4c529-70d6-42f5-bc1c-6f7544cfe099)
+
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/b098b560-01ff-461f-8c57-55140b1e7dbe)
+
+
 # format specifier
 
 [formatted-string-literals](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals)
