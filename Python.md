@@ -20,6 +20,17 @@
 
 ![image](https://github.com/LogeshVel/learning_resources/assets/69865283/f2d23a2d-7090-4089-a195-6c8570abe17a)
 
+# fabs
+
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/d0d8c180-ec43-4c69-916b-601d1961aa90)
+
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/8aa5cc30-b35c-4db8-80db-181c9bb81610)
+
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/90366101-64b0-4340-bb9b-1cf49f8312ca)
+
+
+abs (built in) - positive number
+fabs (provided by math module) - positive floating point number
 
 # format specifier
 
