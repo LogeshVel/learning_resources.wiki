@@ -16,6 +16,10 @@
 
 ![image](https://github.com/LogeshVel/learning_resources/assets/69865283/9badb062-2490-458f-bd9d-a2d78bd47de0)
 
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/d9fca801-1f74-4006-9d53-f71367953f48)
+
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/f2d23a2d-7090-4089-a195-6c8570abe17a)
+
 
 # format specifier
 
