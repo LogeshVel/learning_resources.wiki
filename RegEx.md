@@ -15,3 +15,16 @@ In Atomic groups the backtracking is disabled that means it checks for the first
 ![image](https://user-images.githubusercontent.com/69865283/226117133-5b51772d-e8c8-4f8e-a6f8-9473eac9884d.png)
 
 Here it matches ```foos``` but it also should match ```foots``` as per the basic regex understanding but due to the atomic group disabled the backtracking its not able to do that. so it failed to match **foots** once __foo__ match is failed in __foots__
+
+# Non Capturing group
+
+Basically _()_ in regex will group if the match is found. but using _(?:)_ even though the match is found it will not group.
+
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/88c3dffd-6854-43de-a467-6383d9ef9c2e)
+
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/445bcbc6-282c-471c-9093-b60c2733ad57)
+
+
+
+
+
