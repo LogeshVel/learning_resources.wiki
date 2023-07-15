@@ -7,6 +7,15 @@
 
 ![image](https://github.com/LogeshVel/learning_resources/assets/69865283/b098b560-01ff-461f-8c57-55140b1e7dbe)
 
+# list.sort() sorted(iterable)
+
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/80253f30-5355-4da5-8ee5-83d1d3bbacc1)
+
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/f74cf407-f864-4d96-a5d9-dea425ecfaff)
+
+
+![image](https://github.com/LogeshVel/learning_resources/assets/69865283/9badb062-2490-458f-bd9d-a2d78bd47de0)
+
 
 # format specifier
 
