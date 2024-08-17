@@ -8,6 +8,16 @@
 
 ![image](https://github.com/user-attachments/assets/d953964b-973b-4899-9cf8-848c888f0840)
 
+![image](https://github.com/user-attachments/assets/e5742e96-2de5-44be-a6b2-7a757f0864ac)
+
+![image](https://github.com/user-attachments/assets/4dbb9358-70e7-4168-917f-cc9ef60a8a31)
+
+![image](https://github.com/user-attachments/assets/3f5b62be-36cb-41d5-80b7-a32f5cc95766)
+
+
+[Refer link](https://realpython.com/python-asterisk-and-slash-special-parameters/#:~:text=your%20Python%20functions.-,In%20Short%3A%20The%20Python%20Asterisk%20and%20Slash%20Control%20How%20to,keyword%20arguments%20to%20your%20functions.&text=You%20can%20also%20use%20both%20symbols%20together.)
+
+[PEP 3102 – Keyword-Only Arguments](https://peps.python.org/pep-3102/) defines the use of the asterisk in terms of an argument, while [PEP 570 – Python Positional-Only Parameters](https://peps.python.org/pep-0570/) defines the slash in terms of a parameter, although symbol also shows up briefly. PEP 570 also uses the words parameter and argument interchangeably.
 
 **Positional argument, Default argument, Variable length arguments, Named arguments, Variable length keyword arguments**
 
