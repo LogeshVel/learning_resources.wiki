@@ -138,6 +138,18 @@ def get_student(name, grade='Five', *args, age, **kwargs):
 ---------
 [Single underscore and double underscore](https://stackoverflow.com/questions/1301346/what-is-the-meaning-of-single-and-double-underscore-before-an-object-name)
 ---------
+
+# Dict keys - why not list
+
+Because lists are mutable, dict keys need to be hashable, and hashing mutable objects is a bad idea because hash values should be computed on the basis of instance attributes.
+
+[Python doc](https://wiki.python.org/moin/DictionaryKeys)
+
+
+
+
+
+----------
 ![image](https://github.com/LogeshVel/learning_resources/assets/69865283/f5112008-b00e-4211-b04e-45c8b78ef659)
 
 
