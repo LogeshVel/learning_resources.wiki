@@ -1,3 +1,42 @@
+--------
+
+**Positional argument, Default argument, Variable length arguments, Named arguments, Variable length keyword arguments**
+
+If you want to call a function by passing one argument only with the name of the argument then u ca use the named argument.
+
+```python
+def printf(val):
+    print(val)
+
+printf("Positional")
+printf(val="Keyword argument")
+```
+What if you want to call the ```printf``` function with the keyword name, for this u can use named argument style.
+
+```python
+def printf(*, val):
+    print(val)
+```
+If you try to call this function like this ```printf("Positional")``` then you will get an error like this ```TypeError: printf() takes 0 positional arguments but 1 was given```
+
+Becoz we made this function to accept only keyword argument.
+
+only this ```printf(val="Keyword argument")``` and this will work
+
+```python
+def printf(*, val):
+    print(val)
+
+d = {"val": "Keyword argument"}
+printf(**d)
+```
+
+**Orders**
+```python
+def get_student(name, grade='Five', *, age, **kwargs):
+    print(name, age, grade)
+```
+
 ---------
 [Single underscore and double underscore](https://stackoverflow.com/questions/1301346/what-is-the-meaning-of-single-and-double-underscore-before-an-object-name)
 ---------
