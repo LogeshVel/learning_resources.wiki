@@ -1,5 +1,14 @@
 --------
 
+# Parameter kind
+
+[Official link](https://docs.python.org/3/library/inspect.html#inspect.Parameter.kind)
+
+![image](https://github.com/user-attachments/assets/eaf7defa-5958-4e6a-b659-e0cc4e355826)
+
+![image](https://github.com/user-attachments/assets/d953964b-973b-4899-9cf8-848c888f0840)
+
+
 **Positional argument, Default argument, Variable length arguments, Named arguments, Variable length keyword arguments**
 
 If you want to call a function by passing one argument only with the name of the argument then u ca use the named argument.
