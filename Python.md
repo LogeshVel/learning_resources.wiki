@@ -33,7 +33,7 @@ printf(**d)
 
 **Orders**
 ```python
-def get_student(name, grade='Five', *, age, **kwargs):
+def get_student(name, grade='Five', *args, age, **kwargs):
     print(name, age, grade)
 ```
 
