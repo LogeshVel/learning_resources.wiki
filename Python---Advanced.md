@@ -1,3 +1,10 @@
+
+# hash
+
+[Hash](https://docs.python.org/3.5/reference/datamodel.html#object.__hash__)
+
+--------
+
 [Awsome Pythontips](https://book.pythontips.com/en/latest/)
 
 ***
