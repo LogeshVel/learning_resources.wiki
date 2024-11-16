@@ -60,7 +60,18 @@ The reason for using the double underscore
 - Can be accessed using the mangled name
 
 
+# import *
 
+When you use the import * syntax, Python looks for an __all__ list in the module. This list specifies the names of objects that should be imported when the * is used. If __all__ is not defined, Python will import everything that doesn't start with an underscore (_), but will skip items that begin with a single underscore.
+
+Here's a breakdown:
+Without __all__ defined:
+
+Python will import all variables, functions, or classes that do not start with an underscore.
+It will skip variables or methods that start with a single underscore (e.g., _internal_var, _helper_function, etc.).
+With __all__ defined:
+
+Python will import only the names explicitly listed in the __all__ list, regardless of whether they start with an underscore or not.
 
 
 
