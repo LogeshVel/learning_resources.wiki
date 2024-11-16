@@ -42,6 +42,28 @@ The reason for using the double underscore
 ![image](https://github.com/user-attachments/assets/b7efeb08-39ff-45b7-98ab-5949d853ba8b)
 
 
+## Single and Double underscore
+
+### Single
+
+- To name it as protected.
+- Accessible inside the class, sub class, using objects and class
+- Just the hint to dev that its for internal purpose but not enforce.
+- import * won't import the var or func or class starts with _.
+
+
+### Double
+
+- Double underscore is for private
+- Accessible directly inside the class
+- Name mangling to prevent clash.
+- Can be accessed using the mangled name
+
+
+
+
+
+
 
 
 
