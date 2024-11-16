@@ -22,4 +22,20 @@ With the relative tolerance we say that this much percentage tolernce is allowed
 
 **The looping is based on the index so if any modification happens to the list while looping it will affect the loops.**
 
+# Private or Name mangling
+
+[Resource link](https://docs.python.org/3/reference/expressions.html#private-name-mangling)
+
+
+[Python Class - Doc](https://docs.python.org/3/tutorial/classes.html)
+
+![image](https://github.com/user-attachments/assets/b6e37b1a-3154-49f6-b5ae-59c82f991a2a)
+
+![image](https://github.com/user-attachments/assets/b7efeb08-39ff-45b7-98ab-5949d853ba8b)
+
+
+
+
+
+
 
