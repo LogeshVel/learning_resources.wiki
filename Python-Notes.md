@@ -26,8 +26,16 @@ With the relative tolerance we say that this much percentage tolernce is allowed
 
 [Resource link](https://docs.python.org/3/reference/expressions.html#private-name-mangling)
 
-
 [Python Class - Doc](https://docs.python.org/3/tutorial/classes.html)
+
+Variable named with ```__``` double underscore in the beginning is only accessbile with that name inside that class only. Not even the subclass or the class object can access them. The only other it can be accessed it via the manled name.
+
+```_ClassName__varname```
+
+The reason for using the double underscore
+
+- To make that variable only accessible inside the class alone
+- To avoid the name clashes while doing the multiple inheritances
 
 ![image](https://github.com/user-attachments/assets/b6e37b1a-3154-49f6-b5ae-59c82f991a2a)
 
