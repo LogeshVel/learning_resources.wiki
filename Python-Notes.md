@@ -983,6 +983,40 @@ Yes, dictionary lookups in Python can be **O(1 + k)**, where \( k \) is the numb
 - Python's design keeps \( k \) small by maintaining a low load factor and using a good hash function.
 - In practice, Python dictionaries are extremely efficient and perform close to \( O(1) \) in almost all cases.
 
+# “Banker's Rounding” or “round half to even”
+
+The outputs of the code:
+
+```python
+print(round(7.5))
+print(round(6.5))
+```
+
+are:
+
+```
+8
+6
+```
+
+### Explanation:
+Python's built-in `round()` function rounds numbers to the nearest integer. When the fractional part of a number is exactly 0.5, Python follows a specific rule to break the tie: **it rounds to the nearest even integer**. This rule is called **"round half to even"** or **"bankers' rounding"** and is used to reduce rounding bias in large datasets.
+
+1. **`round(7.5)`**:
+   - The fractional part is 0.5.
+   - The nearest integers are 7 and 8.
+   - Since 8 is even, Python rounds 7.5 to **8**.
+
+2. **`round(6.5)`**:
+   - The fractional part is 0.5.
+   - The nearest integers are 6 and 7.
+   - Since 6 is even, Python rounds 6.5 to **6**.
+
+This behavior ensures that rounding errors are distributed evenly rather than consistently rounding up or down.
+
+Instead of the traditional method, Python uses what's known as “Banker's Rounding” or “round half to even”. In this method, if a number is equidistant between two others, it rounds to the nearest even number
+
+
 
 # Dataclasses
 
