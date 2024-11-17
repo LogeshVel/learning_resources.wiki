@@ -256,6 +256,92 @@ print(message)  # Output: Hello, World!
 Both functions should be used cautiously and only when necessary, with a strong emphasis on security and input validation.
 
 
+# Default Behavior of Equality Comparison (==) Without __eq__
+
+When two instances of a class are compared using the equality operator (```==```) and the class does not implement the ```__eq__``` method, Python falls back to the default behavior inherited from the object class. Here's what happens:
+
+- Identity Comparison:
+
+By default, ```==``` checks whether the two instances are the same object in memory. This is equivalent to using the ```is``` operator.
+If the two instances have the same memory address (i.e., they are the same object), the comparison returns True. Otherwise, it returns False.
+
+- No Attribute-Based Comparison:
+
+Python does not compare the attributes of the instances unless ```__eq__``` is explicitly implemented.
+
+- Fallback to is:
+
+Essentially, without a custom ```__eq__```, ```a == b``` is the same as ```a is b```.
+
+```python
+class MyClass:
+    pass
+
+obj1 = MyClass()
+obj2 = MyClass()
+
+# Comparing two different instances
+print(obj1 == obj2)  # Output: False (default is identity comparison)
+
+# Assigning one reference to another
+obj3 = obj1
+print(obj1 == obj3)  # Output: True (same object in memory)
+```
+
+## How to Customize Equality Behavior
+
+To customize equality comparison, you can implement the __eq__ method in your class. This allows you to define specific rules for comparing instances based on their attributes or other logic.
+
+```python
+class MyClass:
+    def __init__(self, value):
+        self.value = value
+
+    def __eq__(self, other):
+        if isinstance(other, MyClass):
+            return self.value == other.value
+        return False
+
+obj1 = MyClass(10)
+obj2 = MyClass(10)
+obj3 = MyClass(20)
+
+print(obj1 == obj2)  # Output: True (values are equal)
+print(obj1 == obj3)  # Output: False (values are different)
+```
+
+### Key Points to Remember
+
+- Default Behavior:
+
+Without ```__eq__```, ```== ```checks for object identity (whether they are the same object in memory).
+This is equivalent to ```a is b```.
+
+- Customizing Comparison:
+
+Implementing ```__eq__``` allows you to define equality based on attributes or logic.
+
+- Implementation Best Practices:
+
+Ensure ```__eq__``` handles comparisons with objects of other types gracefully.
+Typically, you should implement ```__eq__``` alongside ```__hash__``` if instances of the class are to be used as dictionary keys or in sets. This ensures consistent behavior.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
