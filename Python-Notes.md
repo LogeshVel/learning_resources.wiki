@@ -76,6 +76,23 @@ Python will import only the names explicitly listed in the __all__ list, regardl
 # eval()
 
 The eval() function in Python evaluates a string as a Python expression and returns the result of that evaluation.
+```python
+(function) def eval(
+    source: str | ReadableBuffer | CodeType,
+    globals: dict[str, Any] | None = None,
+    locals: Mapping[str, object] | None = None,
+    /
+) -> Any
+```
+
+Evaluate the given source in the context of globals and locals.
+
+- The source may be a string representing a Python expression
+or a code object as returned by compile().
+- The globals must be a dictionary and locals can be any mapping,
+defaulting to the current globals and locals.
+- If only globals is given, locals defaults to it.
+
 
 ```python
 x = 10
@@ -126,7 +143,28 @@ result = ast.literal_eval("[1, 2, 3]")  # Safely evaluates a list literal.
 
 # exec()
 
-The exec() function in Python dynamically executes Python code. Unlike eval(), which evaluates a single expression, exec() can execute entire blocks of code, including statements, definitions, loops, and imports
+The exec() function in Python dynamically executes Python code. Unlike eval(), which evaluates a single expression, exec() can execute entire blocks of code, including statements, definitions, loops, and imports.
+
+```python
+(function) def exec(
+    source: str | ReadableBuffer | CodeType,
+    globals: dict[str, Any] | None = None,
+    locals: Mapping[str, object] | None = None,
+    /,
+    *,
+    closure: tuple[CellType, ...] | None = None
+) -> None
+```
+
+Execute the given source in the context of globals and locals.
+
+- The source may be a string representing one or more Python statements
+or a code object as returned by compile().
+- The globals must be a dictionary and locals can be any mapping,
+defaulting to the current globals and locals.
+- If only globals is given, locals defaults to it.
+- The closure must be a tuple of cellvars, and can only be used
+when source is a code object requiring exactly that many cellvars.
 
 ```python
 code = """
