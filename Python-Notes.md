@@ -124,5 +124,105 @@ import ast
 result = ast.literal_eval("[1, 2, 3]")  # Safely evaluates a list literal.
 ```
 
+# exec()
+
+The exec() function in Python dynamically executes Python code. Unlike eval(), which evaluates a single expression, exec() can execute entire blocks of code, including statements, definitions, loops, and imports
+
+```python
+code = """
+x = 10
+y = 20
+result = x + y
+"""
+exec(code)
+print(result)  # Output: 30
+```
+
+## Why Do We Need exec()?
+exec() is useful in situations where:
+
+- Dynamic Code Execution: You need to run dynamically generated or loaded Python code.
+Example: Executing a Python script stored in a database or user-provided script.
+- Flexible Program Design: It enables execution of Python code defined outside the program at runtime.
+Example: Plugins or runtime scripting for applications.
+- Prototyping and Testing: Allows for quick testing of dynamically generated Python code.
+
+## Best Practices for Using exec()
+
+- Avoid Untrusted Input: Never pass unvalidated user input to ```exec()```.
+- Use a Restricted Environment: Limit access to sensitive resources using controlled ```globals``` and ```locals```. Disable built-in functions by passing ```{"__builtins__": None}```.
+
+## Limitations of exec()
+
+- Lack of Isolation: Code executed with exec() runs in the same interpreter, affecting or being affected by global and local states.
+
+- Complexity in Debugging: Tracing errors and bugs in dynamically executed code can be challenging.
+
+- Performance: exec() incurs runtime overhead and is generally slower than pre-compiled or static code. 
+
+- No Return Value: Unlike ```eval()```, which returns the result of the expression, ```exec()``` returns ```None```. Any results must be extracted via the ```locals``` or ```globals``` dictionaries.
+
+## How to Overcome the Limitations
+
+- Restricted Execution Environment: Use restricted globals and locals to control variable and resource access.
+
+- Compile for Validation: Use compile() to pre-compile code for syntax validation before executing.
+
+```python
+code = """
+x = 10
+y = 20
+result = x + y
+"""
+compiled_code = compile(code, '<string>', 'exec')
+exec(compiled_code)
+print(result)  # Output: 30
+```
+
+## Safe Example of exec() Usage
+
+```python
+safe_globals = {"__builtins__": None}
+safe_locals = {"x": 10, "y": 20}
+
+code = """
+result = x + y
+"""
+try:
+    exec(code, safe_globals, safe_locals)
+    print(safe_locals["result"])  # Output: 30
+except Exception as e:
+    print(f"Error: {e}")
+```
+
+## When to Use exec() vs eval()
+
+### Use eval() when:
+
+You need to evaluate a single Python expression and return its value.
+Example: ```result = eval("x + y", {"x": 10, "y": 20})```
+
+### Use exec() when:
+
+You need to execute more complex or multi-line Python code, such as loops, function definitions, or imports.
+
+```python
+code = """
+def greet():
+    return "Hello, World!"
+message = greet()
+"""
+exec(code)
+print(message)  # Output: Hello, World!
+```
+Both functions should be used cautiously and only when necessary, with a strong emphasis on security and input validation.
+
+
+
+
+
+
+
+
 
 
