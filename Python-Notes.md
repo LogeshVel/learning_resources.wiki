@@ -1037,3 +1037,14 @@ p1 = Person("Logesh", 24, 6, 70, True, ['all', 'in', 'all'])
 
 print(p1)
 ```
+
+## post_init
+
+Ex: we have calculate the value of the var by using the vars of that data class then we can use the ```__post_init__``` method to access the value and calculate
+
+![image](https://github.com/user-attachments/assets/52b1b02a-7220-49d7-97e4-e4e809c313c2)
+
+**The ```__post_init__``` run only once after the ```__init__```.
+
+
+
