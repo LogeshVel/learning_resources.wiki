@@ -331,75 +331,656 @@ Typically, you should implement ```__eq__``` alongside ```__hash__``` if instanc
 
 # Dict storing and lookup
 
-<div class="markdown prose w-full break-words dark:prose-invert light"><p>Lookups in Python's <code>dict</code> are incredibly fast because of its underlying <strong>hash table</strong> implementation. Here’s a step-by-step detailed explanation of how lookups work under the hood in a Python dictionary.</p><hr><h3><strong>1. Hash Table Basics</strong></h3><p>A <strong>hash table</strong> is the data structure behind Python’s <code>dict</code>. It:</p><ul><li>Maps keys to values using <strong>hashing</strong>.</li><li>Organizes data in an array-like structure where each index is a "bucket."</li><li>Uses a <strong>hash function</strong> to calculate an index based on the key.</li></ul><h4>Key Terms:</h4><ul><li><strong>Hash Function</strong>: Computes a hash value for a key. Python uses the built-in <code>hash()</code> function for this.</li><li><strong>Bucket</strong>: A slot in the hash table where key-value pairs are stored.</li><li><strong>Collision</strong>: When two different keys produce the same hash value, requiring additional logic to distinguish them.</li></ul><hr><h3><strong>2. Anatomy of a Python Dictionary</strong></h3><ul><li>A <code>dict</code> is backed by a <strong>dynamic array</strong> of fixed-size slots.</li><li>Each slot holds:<ol><li>The hash of the key.</li><li>The key itself.</li><li>The associated value.</li></ol></li><li>This combination ensures that even in cases of hash collisions, Python can check for equality (<code>__eq__</code>) to find the right key.</li></ul><hr><h3><strong>3. The Lookup Process</strong></h3><p>Let’s break down how Python finds the value for a given key in a <code>dict</code>:</p><h4><strong>Step 1: Compute the Hash</strong></h4><ul><li>Python calls the <code>hash()</code> function on the key to compute its hash value.</li><li>Example:<pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">key = <span class="hljs-string">"example"</span>
-hash_value = <span class="hljs-built_in">hash</span>(key)  <span class="hljs-comment"># Example output: 123456789</span>
-</code></div></div></pre></li></ul><h4><strong>Step 2: Map the Hash to a Bucket Index</strong></h4><ul><li>The hash value is converted to a bucket index using the <strong>modulo operation</strong>:<pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">index = hash_value % <span class="hljs-built_in">len</span>(hash_table)
-</code></div></div></pre></li><li>This ensures the hash value fits within the size of the hash table.</li></ul><h4><strong>Step 3: Probe the Bucket</strong></h4><ul><li>Python looks at the computed index in the hash table.</li><li>If the bucket contains the hash, key, and value, and the key matches, the lookup succeeds.</li></ul><h4><strong>Step 4: Handle Collisions</strong></h4><ul><li>If there’s a collision (two keys hash to the same index), Python resolves it:<ul><li>Python uses <strong>open addressing with probing</strong>:<ul><li>It probes subsequent buckets (linear, quadratic, or another strategy) to find an empty or matching slot.</li></ul></li><li>During probing, Python compares the hash and key (<code>__eq__</code>) to ensure it matches the desired key.</li></ul></li></ul><h4><strong>Step 5: Return the Value</strong></h4><ul><li>Once the correct key is found, Python retrieves the associated value.</li></ul><hr><h3><strong>4. Example Walkthrough</strong></h3><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python"><span class="hljs-comment"># Create a dictionary</span>
-my_dict = {<span class="hljs-string">"name"</span>: <span class="hljs-string">"Alice"</span>, <span class="hljs-string">"age"</span>: <span class="hljs-number">25</span>}
+Lookups in Python's `dict` are incredibly fast because of its underlying **hash table** implementation. Here’s a step-by-step detailed explanation of how lookups work under the hood in a Python dictionary.
 
-<span class="hljs-comment"># Lookup: my_dict["name"]</span>
-key = <span class="hljs-string">"name"</span>
-</code></div></div></pre><ol><li><p><strong>Compute the Hash</strong>:</p><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python"><span class="hljs-built_in">hash</span>(<span class="hljs-string">"name"</span>)  <span class="hljs-comment"># Example hash value: 452398476</span>
-</code></div></div></pre></li><li><p><strong>Map to a Bucket</strong>:
-Suppose the hash table size is 8:</p><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">index = <span class="hljs-number">452398476</span> % <span class="hljs-number">8</span>  <span class="hljs-comment"># Example index: 4</span>
-</code></div></div></pre></li><li><p><strong>Probe the Bucket</strong>:</p><ul><li>Python checks the bucket at index <code>4</code>:<ul><li>If it finds <code>("name", hash("name"), "Alice")</code>, the lookup succeeds.</li></ul></li></ul></li><li><p><strong>Resolve Collisions (if necessary)</strong>:</p><ul><li>If there’s a collision at index <code>4</code>:<ul><li>Python probes nearby buckets (e.g., index <code>5</code>, <code>6</code>, etc.) until it finds the matching key or an empty slot.</li></ul></li></ul></li><li><p><strong>Return the Value</strong>:</p><ul><li>Once the correct key is found, Python retrieves <code>"Alice"</code>.</li></ul></li></ol><hr><h3><strong>5. Handling Key Errors</strong></h3><p>If the key doesn’t exist:</p><ul><li>Python probes the hash table as described but doesn’t find the key.</li><li>A <code>KeyError</code> is raised.</li></ul><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">my_dict = {<span class="hljs-string">"name"</span>: <span class="hljs-string">"Alice"</span>}
-my_dict[<span class="hljs-string">"age"</span>]  <span class="hljs-comment"># Raises KeyError</span>
-</code></div></div></pre><hr><h3><strong>6. Hash Collisions and Probing</strong></h3><h4><strong>What is a Collision?</strong></h4><ul><li>Two distinct keys may produce the same hash value.</li><li>Example:<pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">key1 = <span class="hljs-string">"abc"</span>
-key2 = <span class="hljs-string">"xyz"</span>
-<span class="hljs-built_in">hash</span>(key1) == <span class="hljs-built_in">hash</span>(key2)  <span class="hljs-comment"># Possible, though rare</span>
-</code></div></div></pre></li></ul><h4><strong>Collision Resolution in Python</strong></h4><ul><li>Python resolves collisions using <strong>open addressing</strong>:<ul><li>It searches for the next available bucket when a collision occurs.</li></ul></li></ul><hr><h3><strong>7. Hash Table Resizing</strong></h3><p>When the dictionary grows too full, Python resizes the hash table to maintain efficiency.</p><h4><strong>Resizing Process</strong>:</h4><ol><li>A new, larger hash table is allocated (typically double the size).</li><li>All existing key-value pairs are rehashed and moved to the new table.</li><li>This ensures lookups remain fast.</li></ol><h4><strong>Load Factor</strong>:</h4><ul><li>Python resizes the hash table when the load factor (ratio of items to table size) exceeds a threshold (usually ~2/3 full).</li></ul><hr><h3><strong>8. Efficiency</strong></h3><ul><li><strong>Best Case</strong>:<ul><li>Lookup, insertion, and deletion are <code>O(1)</code> on average.</li></ul></li><li><strong>Worst Case</strong>:<ul><li>In the rare event of many collisions, lookup can degrade to <code>O(n)</code>, but this is mitigated by good hash functions and resizing.</li></ul></li></ul><hr><h3><strong>9. Advantages of Python's Dict Implementation</strong></h3><ol><li><strong>Speed</strong>:<ul><li>Lookups, insertions, and deletions are incredibly fast on average (<code>O(1)</code>).</li></ul></li><li><strong>Dynamic Resizing</strong>:<ul><li>Ensures performance is maintained even as the dictionary grows.</li></ul></li><li><strong>Collision Handling</strong>:<ul><li>Efficiently manages hash collisions with open addressing and probing.</li></ul></li><li><strong>Memory Efficiency</strong>:<ul><li>Combines hash values, keys, and values in a compact structure.</li></ul></li></ol><hr><h3><strong>Summary of Lookup Workflow</strong></h3><ol><li>Compute the hash of the key using <code>hash()</code>.</li><li>Map the hash to a bucket index using <code>hash % table_size</code>.</li><li>Probe the bucket for the matching key and value.</li><li>Resolve collisions if needed.</li><li>Return the value if found or raise a <code>KeyError</code> if not.</li></ol><p>This design makes Python's <code>dict</code> one of the most efficient and versatile data structures for key-value storage.</p></div>
+---
 
-## Why Use hash % table_size to Map to a Bucket Index?
+### **1. Hash Table Basics**
 
-<div class="flex w-full flex-col gap-1 empty:hidden first:pt-[3px]"><div class="markdown prose w-full break-words dark:prose-invert light"><h3><strong>Why Use <code>hash % table_size</code> to Map to a Bucket Index?</strong></h3><p>The <code>%</code> operator (modulo) is used in hash table implementations to ensure that a hash value is mapped to a valid index within the bounds of the hash table. This approach, known as <strong>modulo hashing</strong>, is both simple and effective for distributing keys across buckets. Let’s break it down in detail:</p><hr><h3><strong>1. Why Do We Need to Map Hash Values to Buckets?</strong></h3><p>The <code>hash()</code> function in Python generates a large integer (possibly negative) based on the key. However:</p><ul><li>The hash table (an array-like structure) has a finite size, typically much smaller than the range of possible hash values.</li><li>To place the key-value pair into the hash table, the large hash value must be reduced to fit within the table's size (e.g., an array of size <code>n</code>).</li></ul><p>The challenge:</p><ul><li>We need to map the potentially huge range of hash values to the limited range <code>[0, table_size - 1]</code>.</li></ul><hr><h3><strong>2. How Modulo Operation Helps</strong></h3><p>The modulo operator <code>%</code> computes the remainder of a division. When applied to a hash value:</p><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">index = hash_value % table_size
-</code></div></div></pre><ul><li>This operation guarantees that the resulting index is always between <code>0</code> and <code>table_size - 1</code>, ensuring it fits within the array bounds.</li><li>For example:<ul><li>If <code>hash_value = 12345</code> and <code>table_size = 8</code>, then <code>index = 12345 % 8 = 1</code>.</li><li>If <code>hash_value = -12345</code> and <code>table_size = 8</code>, then Python adjusts the result to keep the index positive (e.g., <code>index = 3</code>).</li></ul></li></ul><hr><h3><strong>3. Why Modulo Specifically?</strong></h3><h4><strong>Uniform Distribution</strong></h4><ul><li>Modulo distributes hash values uniformly across the available buckets, minimizing clustering.</li><li>Even if the hash values are large or arbitrary, <code>% table_size</code> ensures a fair spread of keys.</li></ul><h4><strong>Efficiency</strong></h4><ul><li>The modulo operation is computationally inexpensive, making it ideal for real-time lookups.</li><li>It avoids more complex or slower methods of mapping hash values to indices.</li></ul><h4><strong>Wrap-Around Behavior</strong></h4><ul><li>Modulo inherently "wraps around" the range of possible indices. For example:<ul><li>If <code>table_size = 8</code>, valid indices are <code>[0, 1, 2, 3, 4, 5, 6, 7]</code>. Any hash value is reduced into this range.</li></ul></li></ul><hr><h3><strong>4. An Example Walkthrough</strong></h3><p>Let’s consider a hash table with 8 buckets (<code>table_size = 8</code>):</p><h4>Keys and Their Hash Values</h4><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">keys = [<span class="hljs-string">"apple"</span>, <span class="hljs-string">"banana"</span>, <span class="hljs-string">"cherry"</span>]
-hash_values = [<span class="hljs-built_in">hash</span>(<span class="hljs-string">"apple"</span>), <span class="hljs-built_in">hash</span>(<span class="hljs-string">"banana"</span>), <span class="hljs-built_in">hash</span>(<span class="hljs-string">"cherry"</span>)]
-</code></div></div></pre><h4>Calculating Bucket Indexes</h4><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">bucket_indices = [<span class="hljs-built_in">hash</span>(key) % <span class="hljs-number">8</span> <span class="hljs-keyword">for</span> key <span class="hljs-keyword">in</span> keys]
-</code></div></div></pre><p>Suppose the hash values are:</p><ul><li><code>hash("apple") = 12345</code></li><li><code>hash("banana") = 67890</code></li><li><code>hash("cherry") = 13579</code></li></ul><p>The modulo operation maps these to indices:</p><ul><li><code>12345 % 8 = 1</code> → "apple" is placed in bucket 1.</li><li><code>67890 % 8 = 2</code> → "banana" is placed in bucket 2.</li><li><code>13579 % 8 = 7</code> → "cherry" is placed in bucket 7.</li></ul><hr><h3><strong>5. Why Not Use Other Methods Instead of Modulo?</strong></h3><h4><strong>Direct Hash Value</strong></h4><p>Using the raw hash value as the index would not work because:</p><ul><li>Hash values can be arbitrarily large (or negative), so they would exceed the bounds of the table.</li><li>It would lead to excessive memory usage if the table had to accommodate all possible hash values.</li></ul><h4><strong>Multiplication or Bitwise Operations</strong></h4><p>While alternatives like multiplication or bitwise masking are also used in some hash table implementations (e.g., power-of-2 sizes), modulo is straightforward and versatile. However:</p><ul><li><strong>Bitwise AND (<code>&amp;</code>)</strong> can replace <code>%</code> if the table size is a power of 2 (e.g., <code>table_size = 8</code>):<pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">index = hash_value &amp; (table_size - <span class="hljs-number">1</span>)
-</code></div></div></pre>This is faster than modulo but less flexible because it requires a power-of-2 table size.</li></ul><hr><h3><strong>6. Limitations of Modulo Hashing</strong></h3><ol><li><p><strong>Clustering</strong></p><ul><li>If <code>table_size</code> is poorly chosen (e.g., not a prime number), certain patterns in hash values can cause uneven bucket distribution (e.g., many keys end up in the same bucket).</li><li>To mitigate this, many hash table implementations choose a table size that is a prime number.</li></ul></li><li><p><strong>Performance on Resize</strong></p><ul><li>When the table grows or shrinks, all hash values need to be re-mapped to new bucket indices.</li></ul></li></ol><hr><h3><strong>7. A Deeper Dive into Python’s Implementation</strong></h3><p>Python’s dictionary implementation is slightly more sophisticated:</p><ul><li>Instead of directly using <code>hash % table_size</code>, Python uses additional techniques (like a mask for power-of-2 table sizes) to improve performance and minimize clustering.</li><li>The hash table size is dynamically adjusted as the dictionary grows, maintaining a <strong>load factor</strong> below a threshold (e.g., ~2/3 full).</li></ul><hr><h3><strong>8. Summary</strong></h3><p>Using <code>hash % table_size</code> ensures:</p><ol><li><strong>Index Validity</strong>: The resulting index is always within the bounds of the hash table.</li><li><strong>Uniformity</strong>: It spreads keys evenly across buckets, minimizing collisions.</li><li><strong>Simplicity</strong>: The modulo operation is efficient and easy to implement.</li></ol><p>Without <code>%</code>, the hash value would either:</p><ul><li>Be too large to fit in the hash table.</li><li>Cause indexing errors or memory wastage.</li></ul><p>By using <code>% table_size</code>, Python ensures that its dictionaries remain fast, efficient, and reliable for key lookups.</p></div></div>
+A **hash table** is the data structure behind Python’s `dict`. It:
+- Maps keys to values using **hashing**.
+- Organizes data in an array-like structure where each index is a "bucket."
+- Uses a **hash function** to calculate an index based on the key.
 
+#### Key Terms:
+- **Hash Function**: Computes a hash value for a key. Python uses the built-in `hash()` function for this.
+- **Bucket**: A slot in the hash table where key-value pairs are stored.
+- **Collision**: When two different keys produce the same hash value, requiring additional logic to distinguish them.
 
-<div class="markdown prose w-full break-words dark:prose-invert light"><p>Yes, exactly! When storing a key-value pair in a Python dictionary, the same <strong>hashing and modulo calculation</strong> is performed to determine the index (bucket) where the pair will be stored. Let’s break this process down step by step:</p><hr><h3><strong>1. Storing a Key-Value Pair in a Python Dictionary</strong></h3><p>Suppose you want to store a key-value pair like this:</p><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">my_dict[<span class="hljs-string">"name"</span>] = <span class="hljs-string">"Alice"</span>
-</code></div></div></pre><h4><strong>Step-by-Step Process</strong></h4><ol><li><p><strong>Compute the Hash of the Key</strong></p><ul><li>Python computes the hash of the key using the <code>hash()</code> function.</li><li>For example:<pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">key = <span class="hljs-string">"name"</span>
-hash_value = <span class="hljs-built_in">hash</span>(key)  <span class="hljs-comment"># Example output: 123456789</span>
-</code></div></div></pre></li></ul></li><li><p><strong>Calculate the Bucket Index</strong></p><ul><li>Using the modulo operation, the hash value is mapped to a bucket index in the hash table:<pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">index = hash_value % table_size
-</code></div></div></pre></li><li>If the hash table has 8 buckets (<code>table_size = 8</code>), the calculation might look like this:<pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">index = <span class="hljs-number">123456789</span> % <span class="hljs-number">8</span>  <span class="hljs-comment"># Example output: 5</span>
-</code></div></div></pre></li></ul></li><li><p><strong>Store the Key-Value Pair in the Bucket</strong></p><ul><li>Python checks the bucket at the calculated index (<code>index = 5</code>).</li><li>If the bucket is empty:<ul><li>The key-value pair is stored directly in the bucket.</li></ul></li><li>If the bucket is already occupied (due to a hash collision):<ul><li>Python uses <strong>probing</strong> (e.g., linear probing or quadratic probing) to find the next available slot.</li><li>The key and its hash are stored along with the value to allow proper collision resolution later.</li></ul></li></ul></li></ol><hr><h3><strong>2. Example Walkthrough</strong></h3><p>Let’s store multiple key-value pairs in a dictionary:</p><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">my_dict = {}
-my_dict[<span class="hljs-string">"name"</span>] = <span class="hljs-string">"Alice"</span>
-my_dict[<span class="hljs-string">"age"</span>] = <span class="hljs-number">25</span>
-my_dict[<span class="hljs-string">"city"</span>] = <span class="hljs-string">"New York"</span>
-</code></div></div></pre><h4>Key-Value Pair: <code>"name": "Alice"</code></h4><ol><li><p><strong>Compute the Hash</strong>:</p><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python"><span class="hljs-built_in">hash</span>(<span class="hljs-string">"name"</span>) = <span class="hljs-number">123456789</span>
-</code></div></div></pre></li><li><p><strong>Calculate the Index</strong>:</p><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">index = <span class="hljs-number">123456789</span> % <span class="hljs-number">8</span>  <span class="hljs-comment"># Example table_size = 8</span>
-index = <span class="hljs-number">5</span>
-</code></div></div></pre></li><li><p><strong>Store in Bucket</strong>:</p><ul><li>The pair <code>("name", hash("name"), "Alice")</code> is stored in bucket <code>5</code>.</li></ul></li></ol><hr><h4>Key-Value Pair: <code>"age": 25</code></h4><ol><li><p><strong>Compute the Hash</strong>:</p><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python"><span class="hljs-built_in">hash</span>(<span class="hljs-string">"age"</span>) = <span class="hljs-number">987654321</span>
-</code></div></div></pre></li><li><p><strong>Calculate the Index</strong>:</p><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">index = <span class="hljs-number">987654321</span> % <span class="hljs-number">8</span>
-index = <span class="hljs-number">1</span>
-</code></div></div></pre></li><li><p><strong>Store in Bucket</strong>:</p><ul><li>The pair <code>("age", hash("age"), 25)</code> is stored in bucket <code>1</code>.</li></ul></li></ol><hr><h4>Key-Value Pair: <code>"city": "New York"</code></h4><ol><li><p><strong>Compute the Hash</strong>:</p><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python"><span class="hljs-built_in">hash</span>(<span class="hljs-string">"city"</span>) = <span class="hljs-number">567890123</span>
-</code></div></div></pre></li><li><p><strong>Calculate the Index</strong>:</p><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">index = <span class="hljs-number">567890123</span> % <span class="hljs-number">8</span>
-index = <span class="hljs-number">7</span>
-</code></div></div></pre></li><li><p><strong>Store in Bucket</strong>:</p><ul><li>The pair <code>("city", hash("city"), "New York")</code> is stored in bucket <code>7</code>.</li></ul></li></ol><hr><h3><strong>3. Handling Collisions While Storing</strong></h3><p>When two keys produce the same hash value or map to the same index, Python uses <strong>collision resolution techniques</strong> to ensure that both key-value pairs can coexist.</p><h4><strong>Collision Example</strong></h4><p>If we add a new key <code>"job"</code> with <code>hash("job") = 123456789</code>, it would map to the same index as <code>"name"</code> (<code>index = 5</code>).</p><p><strong>Steps to Handle the Collision</strong>:</p><ol><li>Python detects that bucket <code>5</code> is already occupied.</li><li>It compares the new key's hash (<code>hash("job")</code>) with the existing hash in the bucket.</li><li>If the hashes differ, Python probes (checks nearby buckets) to find the next available slot.</li><li>The new pair <code>("job", hash("job"), "Engineer")</code> is stored in a different bucket.</li></ol><hr><h3><strong>4. Why Hash Calculation Happens Both During Storage and Lookup</strong></h3><p>The same hashing and modulo operation are used for <strong>both storage and lookup</strong> to ensure consistency:</p><ul><li><strong>During Storage</strong>: The hash and modulo calculation determine the bucket where the key-value pair is stored.</li><li><strong>During Lookup</strong>: The hash and modulo calculation are repeated to find the same bucket and locate the value.</li></ul><p>This consistency is key to the efficiency of hash tables.</p><hr><h3><strong>5. Dynamic Resizing of the Hash Table</strong></h3><p>When the dictionary becomes too full:</p><ol><li>Python allocates a larger hash table (usually doubling its size).</li><li>All existing key-value pairs are rehashed and redistributed into the new table.</li></ol><p>This resizing ensures that:</p><ul><li>Collisions remain rare.</li><li>Performance remains efficient (<code>O(1)</code> average time complexity for operations).</li></ul><hr><h3><strong>6. Summary</strong></h3><ul><li><p><strong>During Storage</strong>:</p><ol><li>Compute the hash of the key.</li><li>Map the hash to a bucket index using <code>% table_size</code>.</li><li>Store the key, its hash, and the value in the bucket.</li><li>Resolve collisions if needed.</li></ol></li><li><p><strong>During Lookup</strong>:</p><ul><li>The same hash and index calculations are repeated to locate the correct bucket.</li></ul></li></ul><p>This approach ensures fast and reliable storage and retrieval of key-value pairs in Python dictionaries.</p></div>
+---
 
+### **2. Anatomy of a Python Dictionary**
 
-<div class="markdown prose w-full break-words dark:prose-invert light"><p>When two keys hash to the same index due to a <strong>hash collision</strong> (i.e., different hash values but the same bucket index from <code>hash % table_size</code>), Python uses a strategy called <strong>open addressing with probing</strong> to resolve the collision. Let’s break down how this works during <strong>storage</strong> and <strong>retrieval</strong>:</p><hr><h3><strong>1. Storing Key-Value Pairs with Collisions</strong></h3><h4>Example Scenario:</h4><ul><li>Hash table size (<code>table_size</code>) = 8.</li><li>Key <code>1</code>:<ul><li><code>hash(1) = 12345</code></li><li><code>index = hash(1) % 8 = 3</code></li><li>Stored in bucket <code>3</code>.</li></ul></li><li>Key <code>2</code>:<ul><li><code>hash(2) = 23456</code></li><li><code>index = hash(2) % 8 = 3</code> (collision with key <code>1</code>).</li></ul></li></ul><hr><h4><strong>How Python Resolves the Collision During Storage:</strong></h4><ol><li><p><strong>Detect the Collision:</strong></p><ul><li>When trying to store <code>key 2</code>, Python finds bucket <code>3</code> already occupied (by <code>key 1</code>).</li></ul></li><li><p><strong>Probe for the Next Free Bucket:</strong></p><ul><li>Python probes the next bucket (index <code>4</code>, then <code>5</code>, etc.) until it finds an empty bucket.</li><li>The probing strategy is typically <strong>linear probing</strong> (incrementing the index) or <strong>quadratic probing</strong> (skipping more buckets as the probing progresses).</li><li>Let’s assume Python finds bucket <code>5</code> is free.</li></ul></li><li><p><strong>Store the Key-Value Pair in the Free Bucket:</strong></p><ul><li>Python stores <code>("key 2", hash(2), value_2)</code> in bucket <code>5</code>.</li></ul></li></ol><hr><h3><strong>2. Retrieving Key-Value Pairs After a Collision</strong></h3><p>Now, when retrieving <code>key 2</code>, Python must locate it despite the collision. The process involves <strong>probing again</strong> to find the correct key.</p><hr><h4><strong>How Python Resolves Collisions During Retrieval:</strong></h4><ol><li><p><strong>Start at the Calculated Index:</strong></p><ul><li>Python computes the hash and initial index for <code>key 2</code>:<pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none">python</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-python">index = <span class="hljs-built_in">hash</span>(<span class="hljs-number">2</span>) % <span class="hljs-number">8</span> = <span class="hljs-number">3</span>
-</code></div></div></pre></li><li>Python checks bucket <code>3</code>.</li></ul></li><li><p><strong>Check the Key in the Bucket:</strong></p><ul><li>Bucket <code>3</code> contains <code>("key 1", hash(1), value_1)</code>.</li><li>Python compares <code>key 2</code> with the key stored in bucket <code>3</code>:<ul><li>The hash (<code>hash(2)</code>) does not match the stored hash (<code>hash(1)</code>), or</li><li>The keys are not equal (<code>key 2 != key 1</code>).</li></ul></li></ul></li><li><p><strong>Probe the Next Bucket:</strong></p><ul><li>Python continues probing to the next bucket (<code>index 4</code>, <code>index 5</code>, etc.).</li><li>At bucket <code>5</code>, Python finds:<ul><li>The hash matches (<code>hash(2)</code>) and the keys are equal (<code>key 2 == key 2</code>).</li></ul></li></ul></li><li><p><strong>Return the Value:</strong></p><ul><li>Python retrieves the value associated with <code>key 2</code>.</li></ul></li></ol><hr><h3><strong>3. Why This Works:</strong></h3><ul><li><p>During both <strong>storage</strong> and <strong>retrieval</strong>, Python uses the same <strong>probing sequence</strong>:</p><ul><li>The initial index is always calculated as <code>hash % table_size</code>.</li><li>If a collision occurs, Python probes the table in a predictable order.</li></ul></li><li><p>This ensures consistency:</p><ul><li>The same key always maps to the same index and follows the same probing path.</li></ul></li></ul><hr><h3><strong>4. Handling Multiple Collisions</strong></h3><p>If there are multiple collisions (e.g., keys <code>1</code>, <code>2</code>, and <code>3</code> all hash to index <code>3</code>):</p><ul><li>Python probes further to find empty buckets for storage.</li><li>During retrieval, it probes until the correct key is found or an empty bucket is encountered (indicating the key does not exist).</li></ul><hr><h3><strong>5. Efficiency of Probing</strong></h3><ul><li><strong>Average Case</strong>: Probing is efficient when the hash table is sparsely populated. Most lookups resolve in a few probes (<code>O(1)</code> on average).</li><li><strong>Worst Case</strong>: If the table is densely populated, multiple collisions can lead to longer probing chains (<code>O(n)</code> in the worst case). To mitigate this:<ul><li>Python resizes the table when it gets too full, ensuring a low <strong>load factor</strong> (typically ≤ 2/3).</li></ul></li></ul><hr><h3><strong>6. Summary</strong></h3><ul><li>When a collision occurs during storage:<ul><li>Python detects it and probes for the next available bucket to store the new key-value pair.</li></ul></li><li>During retrieval:<ul><li>Python starts at the calculated index and probes in the same sequence until the correct key is found or an empty bucket is reached.</li></ul></li><li>This method ensures that all keys are retrievable even when collisions occur, while maintaining consistent performance through resizing and efficient probing strategies.</li></ul></div>
+- A `dict` is backed by a **dynamic array** of fixed-size slots.
+- Each slot holds:
+  1. The hash of the key.
+  2. The key itself.
+  3. The associated value.
+  
+- This combination ensures that even in cases of hash collisions, Python can check for equality (`__eq__`) to find the right key.
 
-<div class="markdown prose w-full break-words dark:prose-invert light"><p>You're absolutely correct! While Python dictionaries are designed to achieve <strong>O(1)</strong> average time complexity for lookups, their actual performance depends on how densely the hash table is populated and the presence of collisions. This means that:</p><ul><li><strong>Lookups are average-case O(1)</strong> when collisions are rare or minimal.</li><li><strong>Lookups can degrade to O(1 + k)</strong> where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> is the number of probes required to find the desired key in the case of collisions.</li></ul><p>Let’s explain this in more detail:</p><hr><h3><strong>1. How Probing Affects Lookup Time</strong></h3><p>When a collision occurs during key lookup:</p><ol><li>The hash value of the key is used to calculate the initial index with <code>hash % table_size</code>.</li><li>If the key is not in the bucket at that index, Python probes (checks other buckets) to locate the key.</li><li>The number of probes required is determined by the collision resolution strategy (e.g., <strong>linear probing</strong>, <strong>quadratic probing</strong>).</li></ol><h4><strong>Key Insight:</strong></h4><p>The lookup time becomes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1 + k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal" style="margin-right: 0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span><span class="mclose">)</span></span></span></span>, where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> is the number of probes required to find the key. The value of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> depends on:</p><ul><li>The number of collisions.</li><li>The load factor of the hash table.</li></ul><hr><h3><strong>2. Factors Affecting <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span>:</strong></h3><h4><strong>a. Load Factor</strong></h4><p>The <strong>load factor</strong> is the ratio of the number of entries in the dictionary to the total number of buckets in the hash table:</p><span class="katex-display" style=""><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Load&nbsp;Factor</mtext><mo>=</mo><mfrac><mtext>Number&nbsp;of&nbsp;Entries</mtext><mtext>Table&nbsp;Size</mtext></mfrac></mrow><annotation encoding="application/x-tex">\text{Load Factor} = \frac{\text{Number of Entries}}{\text{Table Size}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord text"><span class="mord">Load&nbsp;Factor</span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 2.0574em; vertical-align: -0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.3714em;"><span style="top: -2.314em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord text"><span class="mord">Table&nbsp;Size</span></span></span></span><span style="top: -3.23em;"><span class="pstrut" style="height: 3em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span style="top: -3.677em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord text"><span class="mord">Number&nbsp;of&nbsp;Entries</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><ul><li><strong>Low Load Factor</strong>: Fewer collisions, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> is small, performance is close to O(1).</li><li><strong>High Load Factor</strong>: More collisions, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> increases, performance degrades.</li></ul><p>Python resizes the hash table when the load factor exceeds a certain threshold (typically <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\sim2/3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.3669em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord">2/3</span></span></span></span>), keeping <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> small.</p><hr><h4><strong>b. Quality of the Hash Function</strong></h4><ul><li>A good hash function ensures an even distribution of keys across the table, reducing clustering and minimizing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span>.</li><li>Poor hash functions may produce many collisions, increasing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span>.</li></ul><hr><h4><strong>c. Probing Strategy</strong></h4><ul><li><strong>Linear Probing</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> grows linearly with the number of collisions.<ul><li>For example: If index 3 is full, check 4, then 5, etc.</li></ul></li><li><strong>Quadratic Probing</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> grows quadratically, spreading probes out to reduce clustering.<ul><li>For example: If index 3 is full, check <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo separator="true">,</mo><mn>3</mn><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo separator="true">,</mo><mn>3</mn><mo>+</mo><msup><mn>3</mn><mn>2</mn></msup><mo separator="true">,</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">3+1^2, 3+2^2, 3+3^2, \ldots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.7278em; vertical-align: -0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 1.0085em; vertical-align: -0.1944em;"></span><span class="mord"><span class="mord">1</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8141em;"><span style="top: -3.063em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord">3</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 1.0085em; vertical-align: -0.1944em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8141em;"><span style="top: -3.063em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord">3</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 1.0085em; vertical-align: -0.1944em;"></span><span class="mord"><span class="mord">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8141em;"><span style="top: -3.063em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="minner">…</span></span></span></span>.</li></ul></li><li><strong>Double Hashing</strong>: Uses a second hash function to determine the probing step size, reducing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span>.</li></ul><hr><h3><strong>3. Best Case vs. Worst Case Lookup Time</strong></h3><h4><strong>Best Case (O(1)):</strong></h4><ul><li>The key maps directly to a bucket with no collisions.</li><li>The value is retrieved immediately.</li></ul><h4><strong>Worst Case (O(1 + n)):</strong></h4><ul><li>Every key hashes to the same index, causing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> collisions.</li><li>Probing traverses all buckets in the table.</li><li>Python mitigates this by resizing the hash table when the load factor becomes too high.</li></ul><hr><h3><strong>4. Python's Optimizations to Keep <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> Small</strong></h3><p>Python dictionaries are highly optimized to keep <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> low:</p><ol><li><p><strong>Dynamic Resizing</strong>:</p><ul><li>When the table gets too full, it is resized (typically doubled in size), and all keys are rehashed and redistributed.</li><li>This keeps the load factor low, reducing collisions.</li></ul></li><li><p><strong>Sparse Tables</strong>:</p><ul><li>Python deliberately leaves the table sparsely populated (load factor <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\leq 2/3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.7719em; vertical-align: -0.136em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord">2/3</span></span></span></span>) to minimize collisions and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span>.</li></ul></li><li><p><strong>Hash Function Design</strong>:</p><ul><li>Python's <code>hash()</code> function ensures good key distribution to reduce clustering.</li></ul></li><li><p><strong>Efficient Probing</strong>:</p><ul><li>Python uses a combination of techniques (including linear and secondary probing) to efficiently resolve collisions.</li></ul></li></ol><hr><h3><strong>5. Practical Implications</strong></h3><p>While theoretical performance can degrade to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal" style="margin-right: 0.02778em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> in the worst case (e.g., extremely poor hash function or high load factor), Python's dictionary implementation ensures that:</p><ul><li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> remains very small in most practical scenarios.</li><li>Lookup performance stays close to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal" style="margin-right: 0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> for well-designed use cases.</li></ul><hr><h3><strong>6. Summary</strong></h3><p>Yes, dictionary lookups in Python can be <strong>O(1 + k)</strong>, where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> is the number of probes required in case of collisions. However:</p><ul><li>Python's design keeps <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6944em;"></span><span class="mord mathnormal" style="margin-right: 0.03148em;">k</span></span></span></span> small by maintaining a low load factor and using a good hash function.</li><li>In practice, Python dictionaries are extremely efficient and perform close to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal" style="margin-right: 0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> in almost all cases.</li></ul></div>
+---
 
+### **3. The Lookup Process**
 
+Let’s break down how Python finds the value for a given key in a `dict`:
 
+#### **Step 1: Compute the Hash**
+- Python calls the `hash()` function on the key to compute its hash value.
+- Example:
+  ```python
+  key = "example"
+  hash_value = hash(key)  # Example output: 123456789
+  ```
 
+#### **Step 2: Map the Hash to a Bucket Index**
+- The hash value is converted to a bucket index using the **modulo operation**:
+  ```python
+  index = hash_value % len(hash_table)
+  ```
+- This ensures the hash value fits within the size of the hash table.
 
+#### **Step 3: Probe the Bucket**
+- Python looks at the computed index in the hash table.
+- If the bucket contains the hash, key, and value, and the key matches, the lookup succeeds.
 
+#### **Step 4: Handle Collisions**
+- If there’s a collision (two keys hash to the same index), Python resolves it:
+  - Python uses **open addressing with probing**:
+    - It probes subsequent buckets (linear, quadratic, or another strategy) to find an empty or matching slot.
+  - During probing, Python compares the hash and key (`__eq__`) to ensure it matches the desired key.
 
+#### **Step 5: Return the Value**
+- Once the correct key is found, Python retrieves the associated value.
 
+---
 
+### **4. Example Walkthrough**
 
+```python
+# Create a dictionary
+my_dict = {"name": "Alice", "age": 25}
 
+# Lookup: my_dict["name"]
+key = "name"
+```
 
+1. **Compute the Hash**:
+   ```python
+   hash("name")  # Example hash value: 452398476
+   ```
 
+2. **Map to a Bucket**:
+   Suppose the hash table size is 8:
+   ```python
+   index = 452398476 % 8  # Example index: 4
+   ```
 
+3. **Probe the Bucket**:
+   - Python checks the bucket at index `4`:
+     - If it finds `("name", hash("name"), "Alice")`, the lookup succeeds.
 
+4. **Resolve Collisions (if necessary)**:
+   - If there’s a collision at index `4`:
+     - Python probes nearby buckets (e.g., index `5`, `6`, etc.) until it finds the matching key or an empty slot.
 
+5. **Return the Value**:
+   - Once the correct key is found, Python retrieves `"Alice"`.
 
+---
+
+### **5. Handling Key Errors**
+
+If the key doesn’t exist:
+- Python probes the hash table as described but doesn’t find the key.
+- A `KeyError` is raised.
+
+```python
+my_dict = {"name": "Alice"}
+my_dict["age"]  # Raises KeyError
+```
+
+---
+
+### **6. Hash Collisions and Probing**
+
+#### **What is a Collision?**
+- Two distinct keys may produce the same hash value.
+- Example:
+  ```python
+  key1 = "abc"
+  key2 = "xyz"
+  hash(key1) == hash(key2)  # Possible, though rare
+  ```
+
+#### **Collision Resolution in Python**
+- Python resolves collisions using **open addressing**:
+  - It searches for the next available bucket when a collision occurs.
+
+---
+
+### **7. Hash Table Resizing**
+
+When the dictionary grows too full, Python resizes the hash table to maintain efficiency.
+
+#### **Resizing Process**:
+1. A new, larger hash table is allocated (typically double the size).
+2. All existing key-value pairs are rehashed and moved to the new table.
+3. This ensures lookups remain fast.
+
+#### **Load Factor**:
+- Python resizes the hash table when the load factor (ratio of items to table size) exceeds a threshold (usually ~2/3 full).
+
+---
+
+### **8. Efficiency**
+
+- **Best Case**:
+  - Lookup, insertion, and deletion are `O(1)` on average.
+- **Worst Case**:
+  - In the rare event of many collisions, lookup can degrade to `O(n)`, but this is mitigated by good hash functions and resizing.
+
+---
+
+### **9. Advantages of Python's Dict Implementation**
+
+1. **Speed**:
+   - Lookups, insertions, and deletions are incredibly fast on average (`O(1)`).
+2. **Dynamic Resizing**:
+   - Ensures performance is maintained even as the dictionary grows.
+3. **Collision Handling**:
+   - Efficiently manages hash collisions with open addressing and probing.
+4. **Memory Efficiency**:
+   - Combines hash values, keys, and values in a compact structure.
+
+---
+
+### **Summary of Lookup Workflow**
+
+1. Compute the hash of the key using `hash()`.
+2. Map the hash to a bucket index using `hash % table_size`.
+3. Probe the bucket for the matching key and value.
+4. Resolve collisions if needed.
+5. Return the value if found or raise a `KeyError` if not.
+
+This design makes Python's `dict` one of the most efficient and versatile data structures for key-value storage.
+
+### **Why Use `hash % table_size` to Map to a Bucket Index?**
+
+The `%` operator (modulo) is used in hash table implementations to ensure that a hash value is mapped to a valid index within the bounds of the hash table. This approach, known as **modulo hashing**, is both simple and effective for distributing keys across buckets. Let’s break it down in detail:
+
+---
+
+### **1. Why Do We Need to Map Hash Values to Buckets?**
+
+The `hash()` function in Python generates a large integer (possibly negative) based on the key. However:
+- The hash table (an array-like structure) has a finite size, typically much smaller than the range of possible hash values.
+- To place the key-value pair into the hash table, the large hash value must be reduced to fit within the table's size (e.g., an array of size `n`).
+
+The challenge:
+- We need to map the potentially huge range of hash values to the limited range `[0, table_size - 1]`.
+
+---
+
+### **2. How Modulo Operation Helps**
+
+The modulo operator `%` computes the remainder of a division. When applied to a hash value:
+
+```python
+index = hash_value % table_size
+```
+
+- This operation guarantees that the resulting index is always between `0` and `table_size - 1`, ensuring it fits within the array bounds.
+- For example:
+  - If `hash_value = 12345` and `table_size = 8`, then `index = 12345 % 8 = 1`.
+  - If `hash_value = -12345` and `table_size = 8`, then Python adjusts the result to keep the index positive (e.g., `index = 3`).
+
+---
+
+### **3. Why Modulo Specifically?**
+
+#### **Uniform Distribution**
+- Modulo distributes hash values uniformly across the available buckets, minimizing clustering.
+- Even if the hash values are large or arbitrary, `% table_size` ensures a fair spread of keys.
+
+#### **Efficiency**
+- The modulo operation is computationally inexpensive, making it ideal for real-time lookups.
+- It avoids more complex or slower methods of mapping hash values to indices.
+
+#### **Wrap-Around Behavior**
+- Modulo inherently "wraps around" the range of possible indices. For example:
+  - If `table_size = 8`, valid indices are `[0, 1, 2, 3, 4, 5, 6, 7]`. Any hash value is reduced into this range.
+
+---
+
+### **4. An Example Walkthrough**
+
+Let’s consider a hash table with 8 buckets (`table_size = 8`):
+
+#### Keys and Their Hash Values
+```python
+keys = ["apple", "banana", "cherry"]
+hash_values = [hash("apple"), hash("banana"), hash("cherry")]
+```
+
+#### Calculating Bucket Indexes
+```python
+bucket_indices = [hash(key) % 8 for key in keys]
+```
+
+Suppose the hash values are:
+- `hash("apple") = 12345`
+- `hash("banana") = 67890`
+- `hash("cherry") = 13579`
+
+The modulo operation maps these to indices:
+- `12345 % 8 = 1` → "apple" is placed in bucket 1.
+- `67890 % 8 = 2` → "banana" is placed in bucket 2.
+- `13579 % 8 = 7` → "cherry" is placed in bucket 7.
+
+---
+
+### **5. Why Not Use Other Methods Instead of Modulo?**
+
+#### **Direct Hash Value**
+Using the raw hash value as the index would not work because:
+- Hash values can be arbitrarily large (or negative), so they would exceed the bounds of the table.
+- It would lead to excessive memory usage if the table had to accommodate all possible hash values.
+
+#### **Multiplication or Bitwise Operations**
+While alternatives like multiplication or bitwise masking are also used in some hash table implementations (e.g., power-of-2 sizes), modulo is straightforward and versatile. However:
+- **Bitwise AND (`&`)** can replace `%` if the table size is a power of 2 (e.g., `table_size = 8`):
+  ```python
+  index = hash_value & (table_size - 1)
+  ```
+  This is faster than modulo but less flexible because it requires a power-of-2 table size.
+
+---
+
+### **6. Limitations of Modulo Hashing**
+
+1. **Clustering**
+   - If `table_size` is poorly chosen (e.g., not a prime number), certain patterns in hash values can cause uneven bucket distribution (e.g., many keys end up in the same bucket).
+   - To mitigate this, many hash table implementations choose a table size that is a prime number.
+
+2. **Performance on Resize**
+   - When the table grows or shrinks, all hash values need to be re-mapped to new bucket indices.
+
+---
+
+### **7. A Deeper Dive into Python’s Implementation**
+
+Python’s dictionary implementation is slightly more sophisticated:
+- Instead of directly using `hash % table_size`, Python uses additional techniques (like a mask for power-of-2 table sizes) to improve performance and minimize clustering.
+- The hash table size is dynamically adjusted as the dictionary grows, maintaining a **load factor** below a threshold (e.g., ~2/3 full).
+
+---
+
+### **8. Summary**
+
+Using `hash % table_size` ensures:
+1. **Index Validity**: The resulting index is always within the bounds of the hash table.
+2. **Uniformity**: It spreads keys evenly across buckets, minimizing collisions.
+3. **Simplicity**: The modulo operation is efficient and easy to implement.
+
+Without `%`, the hash value would either:
+- Be too large to fit in the hash table.
+- Cause indexing errors or memory wastage.
+
+By using `% table_size`, Python ensures that its dictionaries remain fast, efficient, and reliable for key lookups.
+
+Yes, exactly! When storing a key-value pair in a Python dictionary, the same **hashing and modulo calculation** is performed to determine the index (bucket) where the pair will be stored. Let’s break this process down step by step:
+
+---
+
+### **1. Storing a Key-Value Pair in a Python Dictionary**
+
+Suppose you want to store a key-value pair like this:
+
+```python
+my_dict["name"] = "Alice"
+```
+
+#### **Step-by-Step Process**
+
+1. **Compute the Hash of the Key**
+   - Python computes the hash of the key using the `hash()` function.
+   - For example:
+     ```python
+     key = "name"
+     hash_value = hash(key)  # Example output: 123456789
+     ```
+
+2. **Calculate the Bucket Index**
+   - Using the modulo operation, the hash value is mapped to a bucket index in the hash table:
+     ```python
+     index = hash_value % table_size
+     ```
+   - If the hash table has 8 buckets (`table_size = 8`), the calculation might look like this:
+     ```python
+     index = 123456789 % 8  # Example output: 5
+     ```
+
+3. **Store the Key-Value Pair in the Bucket**
+   - Python checks the bucket at the calculated index (`index = 5`).
+   - If the bucket is empty:
+     - The key-value pair is stored directly in the bucket.
+   - If the bucket is already occupied (due to a hash collision):
+     - Python uses **probing** (e.g., linear probing or quadratic probing) to find the next available slot.
+     - The key and its hash are stored along with the value to allow proper collision resolution later.
+
+---
+
+### **2. Example Walkthrough**
+
+Let’s store multiple key-value pairs in a dictionary:
+
+```python
+my_dict = {}
+my_dict["name"] = "Alice"
+my_dict["age"] = 25
+my_dict["city"] = "New York"
+```
+
+#### Key-Value Pair: `"name": "Alice"`
+
+1. **Compute the Hash**:
+   ```python
+   hash("name") = 123456789
+   ```
+
+2. **Calculate the Index**:
+   ```python
+   index = 123456789 % 8  # Example table_size = 8
+   index = 5
+   ```
+
+3. **Store in Bucket**:
+   - The pair `("name", hash("name"), "Alice")` is stored in bucket `5`.
+
+---
+
+#### Key-Value Pair: `"age": 25`
+
+1. **Compute the Hash**:
+   ```python
+   hash("age") = 987654321
+   ```
+
+2. **Calculate the Index**:
+   ```python
+   index = 987654321 % 8
+   index = 1
+   ```
+
+3. **Store in Bucket**:
+   - The pair `("age", hash("age"), 25)` is stored in bucket `1`.
+
+---
+
+#### Key-Value Pair: `"city": "New York"`
+
+1. **Compute the Hash**:
+   ```python
+   hash("city") = 567890123
+   ```
+
+2. **Calculate the Index**:
+   ```python
+   index = 567890123 % 8
+   index = 7
+   ```
+
+3. **Store in Bucket**:
+   - The pair `("city", hash("city"), "New York")` is stored in bucket `7`.
+
+---
+
+### **3. Handling Collisions While Storing**
+
+When two keys produce the same hash value or map to the same index, Python uses **collision resolution techniques** to ensure that both key-value pairs can coexist.
+
+#### **Collision Example**
+
+If we add a new key `"job"` with `hash("job") = 123456789`, it would map to the same index as `"name"` (`index = 5`).
+
+**Steps to Handle the Collision**:
+1. Python detects that bucket `5` is already occupied.
+2. It compares the new key's hash (`hash("job")`) with the existing hash in the bucket.
+3. If the hashes differ, Python probes (checks nearby buckets) to find the next available slot.
+4. The new pair `("job", hash("job"), "Engineer")` is stored in a different bucket.
+
+---
+
+### **4. Why Hash Calculation Happens Both During Storage and Lookup**
+
+The same hashing and modulo operation are used for **both storage and lookup** to ensure consistency:
+- **During Storage**: The hash and modulo calculation determine the bucket where the key-value pair is stored.
+- **During Lookup**: The hash and modulo calculation are repeated to find the same bucket and locate the value.
+
+This consistency is key to the efficiency of hash tables.
+
+---
+
+### **5. Dynamic Resizing of the Hash Table**
+
+When the dictionary becomes too full:
+1. Python allocates a larger hash table (usually doubling its size).
+2. All existing key-value pairs are rehashed and redistributed into the new table.
+
+This resizing ensures that:
+- Collisions remain rare.
+- Performance remains efficient (`O(1)` average time complexity for operations).
+
+---
+
+### **6. Summary**
+
+- **During Storage**:
+  1. Compute the hash of the key.
+  2. Map the hash to a bucket index using `% table_size`.
+  3. Store the key, its hash, and the value in the bucket.
+  4. Resolve collisions if needed.
+
+- **During Lookup**:
+  - The same hash and index calculations are repeated to locate the correct bucket.
+
+This approach ensures fast and reliable storage and retrieval of key-value pairs in Python dictionaries.
+
+When two keys hash to the same index due to a **hash collision** (i.e., different hash values but the same bucket index from `hash % table_size`), Python uses a strategy called **open addressing with probing** to resolve the collision. Let’s break down how this works during **storage** and **retrieval**:
+
+---
+
+### **1. Storing Key-Value Pairs with Collisions**
+
+#### Example Scenario:
+- Hash table size (`table_size`) = 8.
+- Key `1`:
+  - `hash(1) = 12345`
+  - `index = hash(1) % 8 = 3`
+  - Stored in bucket `3`.
+- Key `2`:
+  - `hash(2) = 23456`
+  - `index = hash(2) % 8 = 3` (collision with key `1`).
+
+---
+
+#### **How Python Resolves the Collision During Storage:**
+
+1. **Detect the Collision:**
+   - When trying to store `key 2`, Python finds bucket `3` already occupied (by `key 1`).
+
+2. **Probe for the Next Free Bucket:**
+   - Python probes the next bucket (index `4`, then `5`, etc.) until it finds an empty bucket.
+   - The probing strategy is typically **linear probing** (incrementing the index) or **quadratic probing** (skipping more buckets as the probing progresses).
+   - Let’s assume Python finds bucket `5` is free.
+
+3. **Store the Key-Value Pair in the Free Bucket:**
+   - Python stores `("key 2", hash(2), value_2)` in bucket `5`.
+
+---
+
+### **2. Retrieving Key-Value Pairs After a Collision**
+
+Now, when retrieving `key 2`, Python must locate it despite the collision. The process involves **probing again** to find the correct key.
+
+---
+
+#### **How Python Resolves Collisions During Retrieval:**
+
+1. **Start at the Calculated Index:**
+   - Python computes the hash and initial index for `key 2`:
+     ```python
+     index = hash(2) % 8 = 3
+     ```
+   - Python checks bucket `3`.
+
+2. **Check the Key in the Bucket:**
+   - Bucket `3` contains `("key 1", hash(1), value_1)`.
+   - Python compares `key 2` with the key stored in bucket `3`:
+     - The hash (`hash(2)`) does not match the stored hash (`hash(1)`), or
+     - The keys are not equal (`key 2 != key 1`).
+
+3. **Probe the Next Bucket:**
+   - Python continues probing to the next bucket (`index 4`, `index 5`, etc.).
+   - At bucket `5`, Python finds:
+     - The hash matches (`hash(2)`) and the keys are equal (`key 2 == key 2`).
+
+4. **Return the Value:**
+   - Python retrieves the value associated with `key 2`.
+
+---
+
+### **3. Why This Works:**
+
+- During both **storage** and **retrieval**, Python uses the same **probing sequence**:
+  - The initial index is always calculated as `hash % table_size`.
+  - If a collision occurs, Python probes the table in a predictable order.
+
+- This ensures consistency:
+  - The same key always maps to the same index and follows the same probing path.
+
+---
+
+### **4. Handling Multiple Collisions**
+
+If there are multiple collisions (e.g., keys `1`, `2`, and `3` all hash to index `3`):
+- Python probes further to find empty buckets for storage.
+- During retrieval, it probes until the correct key is found or an empty bucket is encountered (indicating the key does not exist).
+
+---
+
+### **5. Efficiency of Probing**
+
+- **Average Case**: Probing is efficient when the hash table is sparsely populated. Most lookups resolve in a few probes (`O(1)` on average).
+- **Worst Case**: If the table is densely populated, multiple collisions can lead to longer probing chains (`O(n)` in the worst case). To mitigate this:
+  - Python resizes the table when it gets too full, ensuring a low **load factor** (typically ≤ 2/3).
+
+---
+
+### **6. Summary**
+
+- When a collision occurs during storage:
+  - Python detects it and probes for the next available bucket to store the new key-value pair.
+- During retrieval:
+  - Python starts at the calculated index and probes in the same sequence until the correct key is found or an empty bucket is reached.
+- This method ensures that all keys are retrievable even when collisions occur, while maintaining consistent performance through resizing and efficient probing strategies.
+
+You're absolutely correct! While Python dictionaries are designed to achieve **O(1)** average time complexity for lookups, their actual performance depends on how densely the hash table is populated and the presence of collisions. This means that:
+
+- **Lookups are average-case O(1)** when collisions are rare or minimal.
+- **Lookups can degrade to O(1 + k)** where \( k \) is the number of probes required to find the desired key in the case of collisions.
+
+Let’s explain this in more detail:
+
+---
+
+### **1. How Probing Affects Lookup Time**
+
+When a collision occurs during key lookup:
+1. The hash value of the key is used to calculate the initial index with `hash % table_size`.
+2. If the key is not in the bucket at that index, Python probes (checks other buckets) to locate the key.
+3. The number of probes required is determined by the collision resolution strategy (e.g., **linear probing**, **quadratic probing**).
+
+#### **Key Insight:**
+The lookup time becomes \( O(1 + k) \), where \( k \) is the number of probes required to find the key. The value of \( k \) depends on:
+- The number of collisions.
+- The load factor of the hash table.
+
+---
+
+### **2. Factors Affecting \( k \):**
+
+#### **a. Load Factor**
+The **load factor** is the ratio of the number of entries in the dictionary to the total number of buckets in the hash table:
+\[
+\text{Load Factor} = \frac{\text{Number of Entries}}{\text{Table Size}}
+\]
+- **Low Load Factor**: Fewer collisions, \( k \) is small, performance is close to O(1).
+- **High Load Factor**: More collisions, \( k \) increases, performance degrades.
+
+Python resizes the hash table when the load factor exceeds a certain threshold (typically \( \sim2/3 \)), keeping \( k \) small.
+
+---
+
+#### **b. Quality of the Hash Function**
+- A good hash function ensures an even distribution of keys across the table, reducing clustering and minimizing \( k \).
+- Poor hash functions may produce many collisions, increasing \( k \).
+
+---
+
+#### **c. Probing Strategy**
+- **Linear Probing**: \( k \) grows linearly with the number of collisions.
+  - For example: If index 3 is full, check 4, then 5, etc.
+- **Quadratic Probing**: \( k \) grows quadratically, spreading probes out to reduce clustering.
+  - For example: If index 3 is full, check \( 3+1^2, 3+2^2, 3+3^2, \ldots \).
+- **Double Hashing**: Uses a second hash function to determine the probing step size, reducing \( k \).
+
+---
+
+### **3. Best Case vs. Worst Case Lookup Time**
+
+#### **Best Case (O(1)):**
+- The key maps directly to a bucket with no collisions.
+- The value is retrieved immediately.
+
+#### **Worst Case (O(1 + n)):**
+- Every key hashes to the same index, causing \( n \) collisions.
+- Probing traverses all buckets in the table.
+- Python mitigates this by resizing the hash table when the load factor becomes too high.
+
+---
+
+### **4. Python's Optimizations to Keep \( k \) Small**
+
+Python dictionaries are highly optimized to keep \( k \) low:
+1. **Dynamic Resizing**:
+   - When the table gets too full, it is resized (typically doubled in size), and all keys are rehashed and redistributed.
+   - This keeps the load factor low, reducing collisions.
+
+2. **Sparse Tables**:
+   - Python deliberately leaves the table sparsely populated (load factor \( \leq 2/3 \)) to minimize collisions and \( k \).
+
+3. **Hash Function Design**:
+   - Python's `hash()` function ensures good key distribution to reduce clustering.
+
+4. **Efficient Probing**:
+   - Python uses a combination of techniques (including linear and secondary probing) to efficiently resolve collisions.
+
+---
+
+### **5. Practical Implications**
+
+While theoretical performance can degrade to \( O(n) \) in the worst case (e.g., extremely poor hash function or high load factor), Python's dictionary implementation ensures that:
+- \( k \) remains very small in most practical scenarios.
+- Lookup performance stays close to \( O(1) \) for well-designed use cases.
+
+---
+
+### **6. Summary**
+
+Yes, dictionary lookups in Python can be **O(1 + k)**, where \( k \) is the number of probes required in case of collisions. However:
+- Python's design keeps \( k \) small by maintaining a low load factor and using a good hash function.
+- In practice, Python dictionaries are extremely efficient and perform close to \( O(1) \) in almost all cases.
 
 
