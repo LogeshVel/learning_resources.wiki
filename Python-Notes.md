@@ -1059,3 +1059,10 @@ If a field is an InitVar, it is considered a pseudo-field called an init-only fi
 
 **Initvar is meant to be only used for init not as attributes. Since is_rare is made as Initvar with the default value as 1 and created instance by passing the value as 1000 to is_rare. Getting the value from the instance is still the default value that we assign, not the value that we passed.**
 
+## property
+
+Like normal class we can also specify the property decorator in data class
+
+![image](https://github.com/user-attachments/assets/e244031e-cb9d-443a-a227-0bdd8f119e40)
+
+
