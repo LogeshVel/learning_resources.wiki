@@ -1040,11 +1040,22 @@ print(p1)
 
 ## post_init
 
-Ex: we have calculate the value of the var by using the vars of that data class then we can use the ```__post_init__``` method to access the value and calculate
+[Doc](https://docs.python.org/3/library/dataclasses.html#post-init-processing)
+
+Ex: this allows for initializing field values that depend on one or more other fields. 
+For example:
 
 ![image](https://github.com/user-attachments/assets/52b1b02a-7220-49d7-97e4-e4e809c313c2)
 
 **The ```__post_init__``` run only once after the ```__init__```.
 
+## Initvar
+Init-only variables
 
+If a field is an InitVar, it is considered a pseudo-field called an init-only field. As it is not a true field, it is not returned by the module-level [fields()](https://docs.python.org/3/library/dataclasses.html#dataclasses.fields) function. Init-only fields are added as parameters to the generated [__init__()](https://docs.python.org/3/reference/datamodel.html#object.__init__) method, and are passed to the optional [__post_init__()](https://docs.python.org/3/library/dataclasses.html#dataclasses.__post_init__) method. They are not otherwise used by dataclasses.
+
+![image](https://github.com/user-attachments/assets/cd7d75fc-ba98-48ab-a28d-33cefb84054f)
+
+
+**Initvar is meant to be only used for init not as attributes. Since is_rare is made as Initvar with the default value as 1 and created instance by passing the value as 1000 to is_rare. Getting the value from the instance is still the default value that we assign, not the value that we passed.**
 
