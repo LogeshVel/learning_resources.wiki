@@ -984,3 +984,22 @@ Yes, dictionary lookups in Python can be **O(1 + k)**, where \( k \) is the numb
 - In practice, Python dictionaries are extremely efficient and perform close to \( O(1) \) in almost all cases.
 
 
+# Dataclasses
+
+```python
+from dataclasses import dataclass, field
+
+@dataclass
+class Person:
+    name: str
+    age: int
+    height: float
+    weight: float
+    # vip: bool = False # default can be provided like this as well for the immutable data types
+    vip: bool = field(default=False)
+    friends_list: list[str] = field(default_factory=list) # default value for the mutable data types must be provided like this
+
+p1 = Person("Logesh", 24, 6, 70, True, ['all', 'in', 'all'])
+
+print(p1)
+```
