@@ -68,6 +68,20 @@ class Color(Enum):
        print(e)  # Output: 4 is not a valid Color
    ```
 
+5. **Some more**
+
+    ```python
+    red = Color.RED
+    green = Color(2)
+
+    print(f'{red=}')        # red=<Color.RED: 1>
+    print(f'{red.name=}')   # red.name='RED'
+    print(f'{red.value=}')  # red.value=1
+
+    print(f'{green=}')       # green=<Color.GREEN: 2>
+    print(f'{green.name=}')  # green.name='GREEN'
+    print(f'{green.value=}') # green.value=2
+    ```
 ---
 
 ### Example: Days of the Week
