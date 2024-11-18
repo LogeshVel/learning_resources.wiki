@@ -1206,9 +1206,10 @@ This makes `match` versatile and suitable for modern, pattern-matching-based pro
 
 ![image](https://github.com/user-attachments/assets/a5251791-8dbe-4855-8ee2-56a2fc3eb638)
 
-If the default case is matched then all the case variable before that will get assigned with that value regardless of the match success are not.
+If the default case is matched then all the case variable before that, will get assigned with that value regardless of the match is success or not.
 
-- If the first case is matched successfully then only that case variable get assigned with the value. The rest is not assigned since rest of the cases were not executed.
+- If the first case is matched successfully then only that case variable will get assigned with the value. The rest is not assigned, since rest of the cases were not executed.
+
 ![image](https://github.com/user-attachments/assets/c90b349f-d14d-410d-a83c-64e5d322c55a)
 
 
@@ -1217,7 +1218,8 @@ If the default case is matched then all the case variable before that will get a
 ![image](https://github.com/user-attachments/assets/2a0be623-d3a5-402e-b429-5c89874ed1a8)
 
 
-Its not always neccessary to use different var name for different case. But if we do so then those values will be assigned to those vars when they even tried to match (regardless of whether the match is success or not). If they were tried to match then the value will be assigned.
+> Its not always neccessary to use different var name for different case. But if we do so then the match value will be assigned to those vars when they even tried to match (regardless of whether the match is success or not). If they were tried to match then the value will be assigned.
+
 
 
 
