@@ -1075,5 +1075,43 @@ Like normal class we can also specify the property decorator in data class
 
 ![image](https://github.com/user-attachments/assets/b66c4bb4-19e9-4b9d-9704-ba69d9f92079)
 
+# Walrus Operator
+
+The walrus operator (:=), officially known as the assignment expression, was introduced in Python 3.8. It allows you to assign a value to a variable within an expression.
+
+```name := expression```
+
+Benefits:
+- Reduces code length: Combines assignment and evaluation into one step.
+- Improves readability: Keeps related expressions together.
+- Eliminates repetitive operations: Avoids calculating the same expression multiple times.
+
+without Walrus operator
+```python
+n = len(a)
+if n > 10:
+    print(f"List is too long ({n} elements, expected <= 10)")
+```
+with Walrus operator
+```python
+if (n := len(a)) > 10:
+    print(f"List is too long ({n} elements, expected <= 10)")
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
