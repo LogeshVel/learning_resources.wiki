@@ -2112,7 +2112,134 @@ print(datetime.datetime.now())  # Outputs the actual current date and time
 ### **Conclusion**
 Monkey patching is a powerful but potentially risky technique in Python. While it allows for dynamic changes to existing code, it's important to use it judiciously, document its use, and consider alternatives like mocking or proper subclassing to avoid unintended side effects.
 
+# timeit module
 
+The `timeit` module in Python is used for measuring the execution time of small code snippets. It is useful for benchmarking and performance tuning. The module provides two primary functions: `timeit()` and `repeat()`.
+
+---
+
+### **`timeit.timeit`**
+
+The `timeit.timeit()` function measures the time it takes to execute a code snippet repeatedly for a specified number of times. 
+
+#### **Syntax**
+```python
+timeit.timeit(stmt='pass', setup='pass', timer=<default_timer>, number=1000000, globals=None)
+```
+
+- **`stmt`**: The code snippet to time as a string. Defaults to `'pass'`.
+- **`setup`**: The setup code to run once before timing the main code. Defaults to `'pass'`.
+- **`timer`**: Timer function to use. Defaults to `time.perf_counter` for high precision.
+- **`number`**: The number of times to execute the code. Defaults to 1,000,000.
+- **`globals`**: A dictionary of global variables accessible to `stmt` and `setup`.
+
+#### **Example**
+```python
+import timeit
+
+# Measure the time to execute a simple statement
+execution_time = timeit.timeit('sum(range(100))', number=100000)
+print(f"Execution time: {execution_time} seconds")
+```
+
+---
+
+### **`timeit.repeat`**
+
+The `timeit.repeat()` function is similar to `timeit.timeit()`, but it runs the timing multiple times and returns a list of results. This is useful for understanding variability in execution time.
+
+#### **Syntax**
+```python
+timeit.repeat(stmt='pass', setup='pass', timer=<default_timer>, repeat=5, number=1000000, globals=None)
+```
+
+- **`repeat`**: The number of times the timing experiment is repeated.
+- Other arguments are the same as in `timeit.timeit()`.
+
+#### **Example**
+```python
+import timeit
+
+# Measure the execution time across multiple runs
+times = timeit.repeat('sum(range(100))', repeat=5, number=100000)
+print(f"Execution times: {times}")
+print(f"Best time: {min(times)} seconds")
+```
+
+---
+
+### **Difference Between `timeit` and `repeat`**
+| Feature             | `timeit.timeit`                  | `timeit.repeat`                     |
+|---------------------|-----------------------------------|--------------------------------------|
+| **Output**          | Single timing value (float)      | List of timing values (list of floats) |
+| **Use Case**        | Quick timing of a code snippet   | Measure timing variability over multiple runs |
+| **Customizability** | Number of executions (`number`)  | Multiple repetitions of timing experiments (`repeat`) |
+
+---
+
+### **Using `setup` for Imports**
+When benchmarking code that requires imported modules or setup code, use the `setup` parameter.
+
+#### Example:
+```python
+import timeit
+
+# Use setup to import a module
+execution_time = timeit.timeit('sqrt(100)', setup='from math import sqrt', number=100000)
+print(f"Execution time: {execution_time} seconds")
+```
+
+---
+
+### **Comparing Two Code Snippets**
+
+You can use `timeit` to compare the performance of two implementations.
+
+#### Example: Compare `sum()` and Loop
+```python
+import timeit
+
+# Using sum()
+time_sum = timeit.timeit('sum(range(1000))', number=100000)
+
+# Using a loop
+time_loop = timeit.timeit('total=0\nfor i in range(1000): total += i', number=100000)
+
+print(f"Using sum(): {time_sum} seconds")
+print(f"Using loop: {time_loop} seconds")
+```
+
+---
+
+### **Real-World Application**
+`timeit` is ideal for:
+1. **Benchmarking algorithms:** Compare performance between different algorithms.
+2. **Optimizing code:** Identify bottlenecks and replace slower code with faster alternatives.
+3. **Learning Python internals:** Understand how different Python constructs behave in terms of speed.
+
+---
+
+### **Using `timeit` as a CLI Tool**
+The `timeit` module can also be used directly from the command line.
+
+#### Example:
+```bash
+python -m timeit "sum(range(100))"
+```
+
+#### Sample Output:
+```
+1000000 loops, best of 5: 0.202 usec per loop
+```
+
+---
+
+### **Caveats**
+1. **Do not include I/O in timing tests:** File operations or print statements can skew results.
+2. **Warm-up time:** Ignore initial timing results due to interpreter warm-up effects.
+3. **System load:** Run tests in a low-load environment for consistent results.
+
+`timeit` and `repeat` are versatile tools for performance testing, and understanding them can help in writing more efficient Python code.
 
 
 
