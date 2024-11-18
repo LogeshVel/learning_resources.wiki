@@ -1,3 +1,292 @@
+# Enum
+
+Enums are the safe way of defining the fixed set of constant values.
+
+In Python, an **`enum`** (short for "enumeration") is a class that defines a set of symbolic names bound to unique, constant values. Enums are used to represent fixed sets of related constants in a readable and maintainable way.
+
+Enums are defined using the `Enum` class from the `enum` module, introduced in Python 3.4.
+
+---
+
+### Why Use Enums?
+- **Readability:** Replace magic numbers or strings with meaningful names.
+- **Immutability:** Enum members are constant and cannot be changed.
+- **Type Safety:** Prevents invalid values from being used.
+- **Namespace Control:** Groups related constants together.
+
+---
+
+### Syntax
+To create an enum, subclass the `Enum` class:
+```python
+from enum import Enum
+
+class Color(Enum):
+    RED = 1
+    GREEN = 2
+    BLUE = 3
+```
+
+---
+
+### Key Features
+
+1. **Accessing Enum Members**
+   Enum members can be accessed by name or value:
+   ```python
+   print(Color.RED)       # Output: Color.RED
+   print(Color.RED.name)  # Output: RED
+   print(Color.RED.value) # Output: 1
+   ```
+
+2. **Iteration**
+   You can iterate through all members of an enum:
+   ```python
+   for color in Color:
+       print(color)
+   # Output:
+   # Color.RED
+   # Color.GREEN
+   # Color.BLUE
+   ```
+
+3. **Comparisons**
+   Enum members are unique and can be compared:
+   ```python
+   if Color.RED == Color.RED:  # True
+       print("Same color")
+   if Color.RED != Color.GREEN:  # True
+       print("Different colors")
+   ```
+
+4. **Restricting Arbitrary Values**
+   Enums prevent assigning invalid values:
+   ```python
+   try:
+       invalid_color = Color(4)  # Raises ValueError
+   except ValueError as e:
+       print(e)  # Output: 4 is not a valid Color
+   ```
+
+---
+
+### Example: Days of the Week
+```python
+from enum import Enum
+
+class Weekday(Enum):
+    MONDAY = 1
+    TUESDAY = 2
+    WEDNESDAY = 3
+    THURSDAY = 4
+    FRIDAY = 5
+    SATURDAY = 6
+    SUNDAY = 7
+
+# Accessing members
+print(Weekday.MONDAY)       # Output: Weekday.MONDAY
+print(Weekday.MONDAY.value) # Output: 1
+
+# Iteration
+for day in Weekday:
+    print(day)
+```
+
+---
+
+### Advanced Features
+
+1. **Auto Value Generation**
+   Use `auto()` to automatically assign values:
+   ```python
+   from enum import Enum, auto
+
+   class Status(Enum):
+       NEW = auto()
+       IN_PROGRESS = auto()
+       COMPLETED = auto()
+
+   print(Status.NEW.value)  # Output: 1
+   print(Status.IN_PROGRESS.value)  # Output: 2
+   ```
+
+2. **Custom Methods**
+   Enums can have custom methods:
+   ```python
+   class Shape(Enum):
+       CIRCLE = 1
+       SQUARE = 2
+
+       def describe(self):
+           return f"This shape is a {self.name.lower()}."
+
+   print(Shape.CIRCLE.describe())  # Output: This shape is a circle.
+   ```
+
+3. **Multiple Enums**
+   Different enums are independent:
+   ```python
+   class Color(Enum):
+       RED = 1
+
+   class Size(Enum):
+       SMALL = 1
+
+   print(Color.RED == Size.SMALL)  # Output: False
+   ```
+
+4. **Iterating by Value**
+   Convert enum to a list for iteration or value-based access:
+   ```python
+   colors = list(Color)
+   print(colors)  # Output: [<Color.RED: 1>, <Color.GREEN: 2>, <Color.BLUE: 3>]
+   ```
+
+---
+
+### Practical Use Cases
+1. **State Machines:**
+   ```python
+   class TrafficLight(Enum):
+       RED = 1
+       YELLOW = 2
+       GREEN = 3
+   ```
+
+2. **Configuration Constants:**
+   ```python
+   class LogLevel(Enum):
+       DEBUG = 1
+       INFO = 2
+       WARNING = 3
+       ERROR = 4
+   ```
+
+3. **API Response Status:**
+   ```python
+   class ResponseStatus(Enum):
+       SUCCESS = 200
+       NOT_FOUND = 404
+       SERVER_ERROR = 500
+   ```
+
+---
+
+### Limitations
+- Enum members are immutable once defined.
+- Enums cannot have duplicate names, but duplicate values are allowed with a special decorator (`@unique`).
+
+Enums make code cleaner and less error-prone when dealing with fixed sets of values.
+
+In Python, enums can have **duplicate values**, but **duplicate names are not allowed**. However, we can enforce unique values using the `@unique` decorator from the `enum` module.
+
+---
+
+### Example 1: Duplicate Names Are Not Allowed
+If you define two members with the same name in an enum, Python will raise a `SyntaxError`.
+
+#### Code:
+```python
+from enum import Enum
+
+class Color(Enum):
+    RED = 1
+    GREEN = 2
+    RED = 3  # Duplicate name
+
+# This will raise an error:
+# SyntaxError: duplicate member 'RED' in <enum 'Color'>
+```
+
+#### Explanation:
+- Enum member names (like `RED`) must be unique. The enum cannot have two members with the same name, as this would cause ambiguity.
+
+---
+
+### Example 2: Duplicate Values Are Allowed
+By default, enums allow different members to share the **same value**. When this happens, only the first member with that value is considered the "canonical" name, and others become **aliases**.
+
+#### Code:
+```python
+from enum import Enum
+
+class Color(Enum):
+    RED = 1
+    GREEN = 2
+    BLUE = 1  # Duplicate value, alias for RED
+
+# Accessing members
+print(Color.RED)    # Output: Color.RED
+print(Color.BLUE)   # Output: Color.RED (alias)
+print(Color.BLUE is Color.RED)  # Output: True (aliases point to the same member)
+
+# Iterating members
+for color in Color:
+    print(color)
+# Output:
+# Color.RED
+# Color.GREEN
+```
+
+#### Explanation:
+- `Color.BLUE` is an alias for `Color.RED` because they share the same value (`1`).
+- When iterating over `Color`, only the first occurrence (`Color.RED`) is included.
+
+---
+
+### Enforcing Unique Values with `@unique`
+To prevent duplicate values in an enum, use the `@unique` decorator from the `enum` module. This decorator raises a `ValueError` if duplicate values are found.
+
+#### Code:
+```python
+from enum import Enum, unique
+
+@unique
+class Color(Enum):
+    RED = 1
+    GREEN = 2
+    BLUE = 1  # Duplicate value is not allowed
+
+# This will raise an error:
+# ValueError: duplicate values found in <enum 'Color'>: BLUE -> RED
+```
+
+#### Explanation:
+- The `@unique` decorator ensures that no two members of the enum have the same value.
+- If duplicate values are present, a `ValueError` is raised at runtime.
+
+---
+
+### When to Allow Duplicate Values
+Allowing duplicate values (aliases) is useful when you want multiple names for the same constant for backward compatibility or clarity.
+
+#### Example with Aliases:
+```python
+from enum import Enum
+
+class HttpStatus(Enum):
+    OK = 200
+    SUCCESS = 200  # Alias for OK
+    NOT_FOUND = 404
+
+print(HttpStatus.OK)       # Output: HttpStatus.OK
+print(HttpStatus.SUCCESS)  # Output: HttpStatus.OK
+print(HttpStatus.SUCCESS is HttpStatus.OK)  # Output: True
+```
+
+Here:
+- `SUCCESS` is an alias for `OK`, and both point to the value `200`.
+- This can be helpful when maintaining compatibility with older code that uses `SUCCESS` but allows the use of `OK` in new code.
+
+---
+
+### Summary
+- **Duplicate Names:** Not allowed; causes a `SyntaxError`.
+- **Duplicate Values:** Allowed by default; creates aliases.
+- **Enforcing Unique Values:** Use `@unique` to ensure no duplicate values exist in the enum.
+
+
+
 # To compare numbers
 
 ## isclose()
