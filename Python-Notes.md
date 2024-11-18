@@ -1867,7 +1867,115 @@ print(expensive_func.cache_info())
 # CacheInfo(hits=1, misses=2, maxsize=None, currsize=2)
 ```
 
+## @cached_property
 
+`@cached_property` is a decorator in Python, introduced in **Python 3.8**, that is used to cache the result of a property method the first time it is accessed. After the first computation, the cached value is returned for all subsequent accesses, without recomputing it. It is part of the `functools` module.
+
+---
+
+### How `@cached_property` Works
+- When the property is accessed for the first time, the decorated method runs, and its result is stored in the instance's dictionary (`__dict__`).
+- On subsequent accesses, the cached value is retrieved directly from the instance's dictionary, avoiding the overhead of recalculating the value.
+
+---
+
+### Use Case
+`@cached_property` is useful for:
+- **Expensive computations** that do not change during the object's lifetime.
+- **Lazily evaluated attributes** that you don't want to calculate until needed.
+
+---
+
+### Example: Basic Usage
+```python
+from functools import cached_property
+
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    @cached_property
+    def area(self):
+        print("Calculating area...")
+        return 3.14159 * self.radius ** 2
+
+circle = Circle(10)
+
+# First access computes and caches the area
+print(circle.area)  # Output: "Calculating area..." followed by 314.159
+
+# Subsequent access retrieves the cached value
+print(circle.area)  # Output: 314.159 (no "Calculating area..." message)
+```
+
+#### Explanation:
+- On the first access to `circle.area`, the method runs, and the result is stored in `circle.__dict__['area']`.
+- On subsequent accesses, the cached result is used.
+
+---
+
+### Advantages
+1. **Performance:** Reduces repeated computations for attributes accessed multiple times.
+2. **Convenience:** Makes it easy to implement lazily evaluated properties.
+3. **Simplifies Code:** Eliminates the need to manage manual caching logic.
+
+---
+
+### Clearing or Recomputing Cached Properties
+If you want to clear or recompute a cached property, you can delete the cached value from the instance's dictionary using `del`.
+
+#### Example:
+```python
+del circle.area  # Remove the cached value
+print(circle.area)  # Recomputes and caches again
+```
+
+---
+
+### Example with Mutable Objects
+**If the underlying data that the property depends on changes, you need to clear the cached value manually.**
+
+```python
+class Person:
+    def __init__(self, first_name, last_name):
+        self.first_name = first_name
+        self.last_name = last_name
+
+    @cached_property
+    def full_name(self):
+        return f"{self.first_name} {self.last_name}"
+
+person = Person("John", "Doe")
+print(person.full_name)  # Output: "John Doe"
+
+# Update first_name
+person.first_name = "Jane"
+
+# Cached value remains outdated
+print(person.full_name)  # Output: "John Doe"
+
+# Clear the cache
+del person.full_name
+print(person.full_name)  # Output: "Jane Doe"
+```
+
+---
+
+### Comparison with `@property`
+| Feature             | `@property`         | `@cached_property`            |
+|---------------------|---------------------|-------------------------------|
+| **Recomputed Every Time** | Yes             | No (cached after first access)|
+| **Performance**      | Slower for repeated access | Faster for expensive calculations |
+| **Cache Management** | Not applicable     | Cached in `__dict__`, can be cleared manually |
+
+---
+
+### Limitations
+1. **Immutable Usage:** It works best with attributes that do not change.
+2. **Instance-Specific:** The cache is stored per instance, not shared among instances.
+3. **Manual Cache Clearing:** If the dependent data changes, you need to manage the cache explicitly.
+
+---
 
 
 
