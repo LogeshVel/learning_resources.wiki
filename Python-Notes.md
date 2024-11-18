@@ -1679,10 +1679,193 @@ The default case or wildcard case should exists only one. here in the below `cas
 
 ![image](https://github.com/user-attachments/assets/723fb12b-648c-429e-8236-6a6f5ee6ca29)
 
+# Memoization 
+
+**Memoization** is an optimization technique used to speed up programs by storing the results of expensive function calls and reusing those results when the same inputs occur again. In Python, memoization can be implemented manually or by using built-in tools like `functools.lru_cache` or or `functools.cache`.
+
+---
+
+### How Memoization Works
+1. **Store Results:** When a function is called with specific arguments, the result is stored in a data structure (e.g., dictionary).
+2. **Reuse Results:** If the function is called again with the same arguments, the stored result is returned instead of recomputing it.
+
+This technique is particularly useful for recursive functions or functions with repeated computations.
+
+---
+
+### Manual Implementation of Memoization
+
+You can manually implement memoization using a dictionary to cache results.
+
+#### Example: Fibonacci with Manual Memoization
+```python
+def fib(n, memo={}):  # Default argument is a mutable dictionary
+    if n in memo:  # Check if the result is already in the cache
+        return memo[n]
+    if n <= 1:  # Base cases
+        return n
+    # Compute and store the result in the cache
+    memo[n] = fib(n - 1, memo) + fib(n - 2, memo)
+    return memo[n]
+
+print(fib(10))  # Output: 55
+print(fib(50))  # Output: 12586269025
+```
+
+- **`memo`** is a dictionary that stores results for specific `n`.
+- When `fib(10)` is called, results for smaller Fibonacci numbers (like `fib(9)`, `fib(8)`, etc.) are stored in `memo`.
+
+---
+
+### Using `functools.lru_cache`
+
+Python provides a built-in way to add memoization using the `functools.lru_cache` decorator. It automatically caches function results without requiring manual caching logic.
+
+#### Example: Fibonacci with `lru_cache`
+```python
+from functools import lru_cache
+
+@lru_cache(maxsize=None)  # Cache with unlimited size
+def fib(n):
+    if n <= 1:  # Base cases
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+print(fib(10))  # Output: 55
+print(fib(50))  # Output: 12586269025
+```
+
+- **`@lru_cache`**: Caches results of the decorated function.
+- **`maxsize`**: Limits the cache size. If `maxsize=None`, the cache can grow indefinitely.
+- **Efficient and Easy**: Eliminates the need to manage a manual cache.
+
+---
+
+### Comparison: Manual vs. `lru_cache`
+
+| Feature                | Manual Memoization              | `functools.lru_cache`           |
+|------------------------|----------------------------------|----------------------------------|
+| **Setup**              | Requires manual implementation  | Simple decorator syntax         |
+| **Flexibility**         | Fully customizable              | Limited to `lru_cache` features |
+| **Cache Size Control** | Unlimited or custom logic        | Controlled with `maxsize`       |
+| **Ease of Use**        | More effort                     | Easier, concise implementation  |
+
+---
+
+### Practical Use Cases for Memoization
+1. **Recursive Functions:** 
+   - Fibonacci numbers
+   - Factorials
+   - Dynamic programming problems (e.g., knapsack, longest common subsequence)
+
+2. **Expensive Calculations:**
+   - Complex mathematical computations
+   - Simulations with repeated input parameters
+
+3. **Caching in Web Applications:**
+   - Cache database or API query results to avoid redundant calls.
+
+---
+
+### Clearing the Cache
+If you need to clear the cache at runtime (e.g., when inputs change or memory needs to be freed), you can use the `.cache_clear()` method.
+
+### Cache Info
+
+The `@lru_cache` and `cache` decorator provides the **`.cache_info()`** method, which returns detailed statistics about the cache:
+
+- hits: Number of times a cached result was used.
+- misses: Number of times a result had to be computed.
+- maxsize: Maximum size of the cache.
+- currsize: Current number of items in the cache.
 
 
+---
+
+In Python 3.9 and later, `functools.cache` is introduced as an alternative to `functools.lru_cache` for memoization. It provides **simple, unlimited caching** without the additional features of `lru_cache`, such as limiting cache size.
+
+### How `cache` Works
+1. The `@cache` decorator automatically stores the results of function calls in an internal dictionary.
+2. If the function is called again with the same arguments, the stored result is returned directly, skipping the computation.
+
+---
+
+### Comparison: `cache` vs. `lru_cache`
+
+| Feature                  | `functools.cache`         | `functools.lru_cache` |
+|--------------------------|---------------------------|------------------------|
+| **Cache Size Limit**     | Unlimited                | Customizable (`maxsize`) |
+| **Eviction Policy**      | None                     | Least Recently Used (LRU) |
+| **Simplicity**           | Simpler, no parameters   | More flexible          |
+| **Python Version**       | Introduced in Python 3.9 | Available since Python 3.2 |
 
 
+### Advantages of `cache`
+- **Unlimited caching:** No need to worry about cache size.
+- **Simple usage:** No need to specify parameters like `maxsize`.
+- **Good for Static/Fixed Inputs:** Ideal when you know your inputs won't grow excessively.
+
+---
+
+**Example**
+
+```python
+import time
+from functools import lru_cache
+
+@lru_cache(maxsize=None)  # Cache with unlimited size
+def expensive_func(n):
+    print('Expensive operation started...')
+    time.sleep(5)
+    print('Ended')
+    return n*4
+
+print(expensive_func(4))
+print(expensive_func(4))
+print(expensive_func.cache_info())
+print(expensive_func(5))
+print(expensive_func.cache_info())
+
+# Output
+# Expensive operation started...
+# Ended
+# 16
+# 16
+# CacheInfo(hits=1, misses=1, maxsize=None, currsize=1)
+# Expensive operation started...
+# Ended
+# 20
+# CacheInfo(hits=1, misses=2, maxsize=None, currsize=2)
+```
+
+```python
+import time
+from functools import cache
+
+@cache
+def expensive_func(n):
+    print('Expensive operation started...')
+    time.sleep(5)
+    print('Ended')
+    return n*4
+
+print(expensive_func(4))
+print(expensive_func(4))
+print(expensive_func.cache_info())
+print(expensive_func(5))
+print(expensive_func.cache_info())
+
+# Output
+# Expensive operation started...
+# Ended
+# 16
+# 16
+# CacheInfo(hits=1, misses=1, maxsize=None, currsize=1)
+# Expensive operation started...
+# Ended
+# 20
+# CacheInfo(hits=1, misses=2, maxsize=None, currsize=2)
+```
 
 
 
