@@ -2242,6 +2242,12 @@ python -m timeit "sum(range(100))"
 `timeit` and `repeat` are versatile tools for performance testing, and understanding them can help in writing more efficient Python code.
 
 
+# File handling
+
+file reading is exhastive. Which means once the file.read() reads the file content we can't use file.read() again to read the content. (Like generator)
+
+![image](https://github.com/user-attachments/assets/159d3eee-b551-4074-8ff2-1ba65535f55f)
+
 
 
 
