@@ -1068,3 +1068,12 @@ Like normal class we can also specify the property decorator in data class
 # asyncio
 
 [Article](https://medium.com/@LogeshSakthivel/python-asyncio-5505827fb840)
+
+![image](https://github.com/user-attachments/assets/3f446b56-4463-4e8f-a016-4aa893c71286)
+
+![image](https://github.com/user-attachments/assets/48424279-ad41-41f0-b114-f016d976db2b)
+
+![image](https://github.com/user-attachments/assets/b66c4bb4-19e9-4b9d-9704-ba69d9f92079)
+
+
+
