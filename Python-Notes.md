@@ -1201,28 +1201,62 @@ print(describe_number(-5))  # Output: Negative number
 
 This makes `match` versatile and suitable for modern, pattern-matching-based programming paradigms.
 
+The success if the case statement is based on two things
 
-**The variable in the case is first assigned with the value from the match and then it is matched with the condition or pattern.**
+- Pattern matching to the case var
+- [Optional] If we have any condition (guard clause) then pattern matching should happen first and then guard clause is executed. if it success then only case statement get executed.
+
+
+**The variable in the case is first assigned with the value from the match if it macthes the pattern and then it checks the condition**
 
 ![image](https://github.com/user-attachments/assets/a5251791-8dbe-4855-8ee2-56a2fc3eb638)
 
-If the default case is matched then all the case variable before that, will get assigned with that value regardless of the match is success or not.
+If the default case is matched then all the case variable before that, will get assigned with that value regardless of the **condition** is success or not but it **should match the pattern**. 
+
+> Once the pattern is macthed then only the condition is evaluated (guard condition) if any provided. Else pattern match is enough to make the case execute. 
+
 
 - If the first case is matched successfully then only that case variable will get assigned with the value. The rest is not assigned, since rest of the cases were not executed.
 
 ![image](https://github.com/user-attachments/assets/c90b349f-d14d-410d-a83c-64e5d322c55a)
 
 
-- If the second case is matched successfully then first and second case var will get assigned with that match value.
+- If the second case condition is success, then first and second case var will get assigned with that match value if the first has matched the pattern but failes the gaurd clause.
 
 ![image](https://github.com/user-attachments/assets/2a0be623-d3a5-402e-b429-5c89874ed1a8)
 
 
-> Its not always neccessary to use different var name for different case. But if we do so then the match value will be assigned to those vars when they even tried to match (regardless of whether the match is success or not). If they were tried to match then the value will be assigned.
+> Its not always neccessary to use different var name for different case. But if we do so then the match value will be assigned to those vars when they match the pattern (regardless of whether the condition is success or not).
 
 
+***
+
+The default case or wildcard case should exists only one. here in the below `case default_case:` and `case _:` tries to catch the wildcard. So we encounter the error.
+
+> SyntaxError: name capture 'default_case' makes remaining patterns unreachable
+
+![image](https://github.com/user-attachments/assets/a56261e8-6d3e-4b4a-94fe-9f2c68dec16e)
+
+## Advanced matching
+
+- We can just play with the patterns
+
+![image](https://github.com/user-attachments/assets/150ed7ba-45e6-494c-be8d-e6f415e1f75e)
+
+---
+
+![image](https://github.com/user-attachments/assets/12ac23e7-8b20-4f76-822f-ed302ae627d6)
+
+---
+
+![image](https://github.com/user-attachments/assets/2b77717b-2277-48e4-b900-31bf44b565d4)
 
 
+---
+
+- **Here we can concluded that pattern matching should happen then only the value will be assigned to that case var**. Pattern match and then condition needs to satisfied if any(if statements we provided) inorder to execute that case.
+
+![image](https://github.com/user-attachments/assets/723fb12b-648c-429e-8236-6a6f5ee6ca29)
 
 
 
