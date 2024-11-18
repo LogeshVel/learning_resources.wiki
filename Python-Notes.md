@@ -1201,9 +1201,9 @@ print(describe_number(-5))  # Output: Negative number
 
 This makes `match` versatile and suitable for modern, pattern-matching-based programming paradigms.
 
-The success if the case statement is based on two things
+The success of the case statement is based on two things
 
-- Pattern matching to the case var
+- Pattern matching to the case
 - [Optional] If we have any condition (guard clause) then pattern matching should happen first and then guard clause is executed. if it success then only case statement get executed.
 
 
