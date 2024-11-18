@@ -1977,7 +1977,140 @@ print(person.full_name)  # Output: "Jane Doe"
 
 ---
 
+# Monkey patching
 
+### **Monkey Patching in Python**
+
+**Monkey patching** refers to the dynamic modification or extension of a class or module at runtime. It allows you to alter or replace methods, attributes, or behaviors of existing classes or modules without modifying their source code.
+
+While powerful, monkey patching can lead to unexpected behavior if not used carefully, as it changes the original implementation of a class or module globally.
+
+---
+
+### **How Monkey Patching Works**
+
+Monkey patching in Python is possible because of Python's dynamic nature, which allows you to:
+- Add new attributes or methods to existing classes.
+- Replace existing methods or functions with new implementations.
+
+---
+
+### **Example: Modifying a Class Method**
+
+#### Original Class
+```python
+class Animal:
+    def speak(self):
+        return "I make a sound"
+```
+
+#### Applying a Monkey Patch
+```python
+# Original behavior
+animal = Animal()
+print(animal.speak())  # Output: I make a sound
+
+# Monkey patching the `speak` method
+def new_speak(self):
+    return "I am patched!"
+
+Animal.speak = new_speak
+
+# Behavior after patching
+print(animal.speak())  # Output: I am patched!
+```
+
+Here, the `speak` method of the `Animal` class is replaced with the `new_speak` method.
+
+---
+
+### **Monkey Patching a Module**
+
+You can also modify or extend a module's behavior dynamically.
+
+#### Example: Monkey Patching the `math` Module
+```python
+import math
+
+# Add a new function to the math module
+def square(x):
+    return x * x
+
+math.square = square
+
+# Use the new function
+print(math.square(4))  # Output: 16
+```
+
+---
+
+### **Real-World Example: Patching a Library**
+
+#### Example: Patching `datetime` for Testing
+Suppose you want to simulate a specific date and time for testing purposes.
+
+```python
+import datetime
+
+# Original behavior
+print(datetime.datetime.now())  # Outputs current date and time
+
+# Monkey patch the `datetime.now` method
+class FixedDateTime(datetime.datetime):
+    @classmethod
+    def now(cls):
+        return cls(2020, 1, 1, 12, 0, 0)
+
+datetime.datetime = FixedDateTime
+
+# Behavior after patching
+print(datetime.datetime.now())  # Output: 2020-01-01 12:00:00
+```
+
+---
+
+### **Advantages of Monkey Patching**
+1. **Flexibility:** You can dynamically adapt or fix behavior without modifying the original source code.
+2. **Testing:** Useful for testing or simulating specific behaviors, such as fixed dates or mocked methods.
+3. **Prototyping:** Quick experimentation with changes or enhancements to a class or module.
+
+---
+
+### **Disadvantages of Monkey Patching**
+1. **Global Impact:** Changes apply globally and can lead to unintended side effects.
+2. **Readability:** It can make the code harder to understand and debug, as the behavior of the patched class or module differs from its source.
+3. **Fragility:** Updates to the original class or module might break the patch.
+
+---
+
+### **Best Practices**
+1. **Use Sparingly:** Avoid monkey patching unless absolutely necessary.
+2. **Scope Patching:** If possible, apply monkey patches only within the local scope where needed.
+3. **Document Changes:** Clearly document any monkey patches to avoid confusion for other developers.
+4. **Use Libraries:** Consider using libraries like `unittest.mock` for temporary patches during testing instead of permanent monkey patches.
+
+---
+
+### **Alternative to Monkey Patching: Mocking**
+For testing purposes, it's better to use the `unittest.mock` module to temporarily replace functionality.
+
+#### Example with `unittest.mock.patch`:
+```python
+from unittest.mock import patch
+import datetime
+
+# Temporarily patch `datetime.datetime.now`
+with patch('datetime.datetime.now', return_value=datetime.datetime(2020, 1, 1, 12, 0, 0)):
+    print(datetime.datetime.now())  # Output: 2020-01-01 12:00:00
+
+# Outside the patch context, the original behavior is restored
+print(datetime.datetime.now())  # Outputs the actual current date and time
+```
+
+---
+
+### **Conclusion**
+Monkey patching is a powerful but potentially risky technique in Python. While it allows for dynamic changes to existing code, it's important to use it judiciously, document its use, and consider alternatives like mocking or proper subclassing to avoid unintended side effects.
 
 
 
