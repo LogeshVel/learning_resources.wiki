@@ -1098,6 +1098,217 @@ if (n := len(a)) > 10:
     print(f"List is too long ({n} elements, expected <= 10)")
 ```
 
+# Generators
+
+[Stackoverflow](https://stackoverflow.com/questions/1756096/understanding-generators-in-python)
+
+[Python Wiki](https://wiki.python.org/moin/Generators)
+
+# Match-case
+
+In Python, the `match` case is a control flow statement introduced in Python 3.10, used for pattern matching. It's similar to `switch` statements in other languages but is much more powerful and flexible, enabling you to match against complex data structures and conditions.
+
+### Syntax
+```python
+match subject:
+    case pattern1:
+        # code block for pattern1
+    case pattern2:
+        # code block for pattern2
+    case _:
+        # code block for default case
+```
+
+### Key Points
+1. **`match subject`:** The `subject` is the value being tested.
+2. **`case pattern:`** Patterns are matched against the `subject`. If a pattern matches, the corresponding code block runs.
+3. **Wildcard `_`:** The `_` is a wildcard that matches anything (acts as a "default" case).
+
+---
+
+### Examples
+
+#### Basic Example
+```python
+def http_status(status):
+    match status:
+        case 200:
+            return "OK"
+        case 404:
+            return "Not Found"
+        case 500:
+            return "Internal Server Error"
+        case _:
+            return "Unknown Status"
+
+print(http_status(200))  # Output: OK
+print(http_status(403))  # Output: Unknown Status
+```
+
+#### Matching Data Structures
+```python
+def process_data(data):
+    match data:
+        case {"type": "error", "code": code}:
+            return f"Error with code {code}"
+        case {"type": "success", "value": value}:
+            return f"Success with value {value}"
+        case _:
+            return "Unknown data structure"
+
+print(process_data({"type": "error", "code": 404}))  # Output: Error with code 404
+print(process_data({"type": "success", "value": 42}))  # Output: Success with value 42
+```
+
+#### Nested Structures
+```python
+def analyze_point(point):
+    match point:
+        case (0, 0):
+            return "Origin"
+        case (x, 0):
+            return f"Point on the x-axis at {x}"
+        case (0, y):
+            return f"Point on the y-axis at {y}"
+        case (x, y):
+            return f"Point at ({x}, {y})"
+        case _:
+            return "Not a point"
+
+print(analyze_point((0, 0)))  # Output: Origin
+print(analyze_point((3, 0)))  # Output: Point on the x-axis at 3
+```
+
+#### Using Guards
+Guards allow conditional matching using `if`.
+```python
+def describe_number(num):
+    match num:
+        case x if x < 0:
+            return "Negative number"
+        case x if x == 0:
+            return "Zero"
+        case x if x > 0:
+            return "Positive number"
+
+print(describe_number(-5))  # Output: Negative number
+```
+
+### When to Use `match`
+- **For Structured Data:** Works great with dictionaries, tuples, lists, and custom objects.
+- **Cleaner Alternatives:** When many `if-elif` statements make the code less readable.
+- **Complex Matching:** When you need to test patterns or conditions beyond basic equality. 
+
+This makes `match` versatile and suitable for modern, pattern-matching-based programming paradigms.
+
+The variable in a `case` clause is used as part of the pattern to infer or "bind" its value from the **subject being matched**. However, this happens **only if the pattern matches the subject**. If the pattern doesn’t match, the case is skipped entirely, and the variable is not assigned.
+
+Here are the key points:
+
+---
+
+### 1. **Variable Binding Depends on Pattern Matching**
+The variable (like `x`) gets its value directly from the matched subject.
+
+#### Example:
+```python
+num = 42
+
+match num:
+    case x:  # Matches any value and binds it to x
+        print(f"x is {x}")  # Output: x is 42
+```
+
+Here:
+- The `case x` matches **any value**.
+- `x` is assigned the value of `num` (42).
+
+---
+
+### 2. **Patterns Define How Values Are Extracted**
+If you use a pattern that specifies a structure (e.g., a list, tuple, or dictionary), Python matches the structure first. If the structure matches, values within it are bound to variables.
+
+#### Example with Lists:
+```python
+data = [10, 20, 30]
+
+match data:
+    case [x, y, z]:  # Matches a list of exactly 3 elements
+        print(f"x = {x}, y = {y}, z = {z}")  # Output: x = 10, y = 20, z = 30
+    case _:  # Fallback for unmatched cases
+        print("No match")
+```
+
+---
+
+### 3. **Guard Conditions Filter Matches**
+When you add a **guard condition** (`if condition`), the pattern must match **and** the guard must evaluate to `True` for the case to execute.
+
+#### Example:
+```python
+num = 42
+
+match num:
+    case x if x > 50:  # Matches only if x > 50
+        print(f"x is greater than 50: {x}")
+    case x:  # Matches any value and binds it to x
+        print(f"x is {x}")  # Output: x is 42
+```
+- In this case:
+  - The first `case` is skipped because `42 > 50` is `False`.
+  - The second `case` matches and binds `x` to `42`.
+
+---
+
+### 4. **Only Matching Cases Bind Variables**
+If a case doesn’t match, the variable isn’t bound, and Python skips to the next case.
+
+#### Example:
+```python
+num = 42
+
+match num:
+    case x if x < 0:  # This guard fails
+        print(f"x is a negative number: {x}")
+    case y:  # This case matches
+        print(f"y is {y}")  # Output: y is 42
+```
+
+Here:
+- `x` from the first case is **not bound** because the guard condition (`x < 0`) failed.
+- The second case matches, so `y` is bound to `42`.
+
+---
+
+### 5. **Default Case (`_`)**
+The wildcard `_` matches anything but doesn’t bind a value to a variable.
+
+#### Example:
+```python
+num = 99
+
+match num:
+    case x if x < 50:
+        print(f"x is less than 50: {x}")
+    case _:
+        print("Default case matched")  # Output: Default case matched
+```
+
+---
+
+### Conclusion
+The variable in a `case` is inferred from the **match pattern**, and:
+1. It binds values only when the pattern matches successfully.
+2. Guards add extra conditions to filter matches.
+3. Every `case` must define its own pattern and logic for binding variables. If no match occurs, the `case` is skipped, and the variable remains unbound.
+
+
+
+
+
+
+
+
 
 
 
