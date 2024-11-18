@@ -1201,107 +1201,23 @@ print(describe_number(-5))  # Output: Negative number
 
 This makes `match` versatile and suitable for modern, pattern-matching-based programming paradigms.
 
-The variable in a `case` clause is used as part of the pattern to infer or "bind" its value from the **subject being matched**. However, this happens **only if the pattern matches the subject**. If the pattern doesn’t match, the case is skipped entirely, and the variable is not assigned.
 
-Here are the key points:
+**The variable in the case is first assigned with the value from the match and then it is matched with the condition or pattern.**
 
----
+![image](https://github.com/user-attachments/assets/a5251791-8dbe-4855-8ee2-56a2fc3eb638)
 
-### 1. **Variable Binding Depends on Pattern Matching**
-The variable (like `x`) gets its value directly from the matched subject.
+If the default case is matched then all the case variable before that will get assigned with that value regardless of the match success are not.
 
-#### Example:
-```python
-num = 42
+- If the first case is matched successfully then only that case variable get assigned with the value. The rest is not assigned since rest of the cases were not executed.
+![image](https://github.com/user-attachments/assets/c90b349f-d14d-410d-a83c-64e5d322c55a)
 
-match num:
-    case x:  # Matches any value and binds it to x
-        print(f"x is {x}")  # Output: x is 42
-```
 
-Here:
-- The `case x` matches **any value**.
-- `x` is assigned the value of `num` (42).
+- If the second case is matched successfully then first and second case var will get assigned with that match value.
 
----
+![image](https://github.com/user-attachments/assets/2a0be623-d3a5-402e-b429-5c89874ed1a8)
 
-### 2. **Patterns Define How Values Are Extracted**
-If you use a pattern that specifies a structure (e.g., a list, tuple, or dictionary), Python matches the structure first. If the structure matches, values within it are bound to variables.
 
-#### Example with Lists:
-```python
-data = [10, 20, 30]
-
-match data:
-    case [x, y, z]:  # Matches a list of exactly 3 elements
-        print(f"x = {x}, y = {y}, z = {z}")  # Output: x = 10, y = 20, z = 30
-    case _:  # Fallback for unmatched cases
-        print("No match")
-```
-
----
-
-### 3. **Guard Conditions Filter Matches**
-When you add a **guard condition** (`if condition`), the pattern must match **and** the guard must evaluate to `True` for the case to execute.
-
-#### Example:
-```python
-num = 42
-
-match num:
-    case x if x > 50:  # Matches only if x > 50
-        print(f"x is greater than 50: {x}")
-    case x:  # Matches any value and binds it to x
-        print(f"x is {x}")  # Output: x is 42
-```
-- In this case:
-  - The first `case` is skipped because `42 > 50` is `False`.
-  - The second `case` matches and binds `x` to `42`.
-
----
-
-### 4. **Only Matching Cases Bind Variables**
-If a case doesn’t match, the variable isn’t bound, and Python skips to the next case.
-
-#### Example:
-```python
-num = 42
-
-match num:
-    case x if x < 0:  # This guard fails
-        print(f"x is a negative number: {x}")
-    case y:  # This case matches
-        print(f"y is {y}")  # Output: y is 42
-```
-
-Here:
-- `x` from the first case is **not bound** because the guard condition (`x < 0`) failed.
-- The second case matches, so `y` is bound to `42`.
-
----
-
-### 5. **Default Case (`_`)**
-The wildcard `_` matches anything but doesn’t bind a value to a variable.
-
-#### Example:
-```python
-num = 99
-
-match num:
-    case x if x < 50:
-        print(f"x is less than 50: {x}")
-    case _:
-        print("Default case matched")  # Output: Default case matched
-```
-
----
-
-### Conclusion
-The variable in a `case` is inferred from the **match pattern**, and:
-1. It binds values only when the pattern matches successfully.
-2. Guards add extra conditions to filter matches.
-3. Every `case` must define its own pattern and logic for binding variables. If no match occurs, the `case` is skipped, and the variable remains unbound.
-
+Its not always neccessary to use different var name for different case. But if we do so then those values will be assigned to those vars when they even tried to match (regardless of whether the match is success or not). If they were tried to match then the value will be assigned.
 
 
 
