@@ -299,7 +299,125 @@ Here:
 - **Duplicate Values:** Allowed by default; creates aliases.
 - **Enforcing Unique Values:** Use `@unique` to ensure no duplicate values exist in the enum.
 
+The `auto()` function in Python's `enum` module is used to automatically assign values to members of an enumeration. While `auto()` by default assigns sequential integers starting from `1`, you can customize its behavior by defining a custom `Enum` class with a modified `_generate_next_value_` method.
 
+---
+
+### Default Behavior of `auto()`
+
+When used without customization, `auto()` generates values as follows:
+- The first member gets the value `1`.
+- Subsequent members are assigned incrementing integer values (`2`, `3`, and so on).
+
+#### Example:
+```python
+from enum import Enum, auto
+
+class Color(Enum):
+    RED = auto()
+    GREEN = auto()
+    BLUE = auto()
+
+print(Color.RED.value)    # Output: 1
+print(Color.GREEN.value)  # Output: 2
+print(Color.BLUE.value)   # Output: 3
+```
+
+---
+
+### How It Works Internally
+
+When `auto()` is used, the `Enum` class calls the `_generate_next_value_` method to compute the value for each member. The default implementation generates an incrementing integer starting from `1`.
+
+#### Default `_generate_next_value_`:
+```python
+def _generate_next_value_(name, start, count, last_values):
+    return count + start
+```
+
+- **`name`:** Name of the enum member (e.g., `RED`).
+- **`start`:** The starting value (default is `1`).
+- **`count`:** The number of members defined before this one (0 for the first, 1 for the second, etc.).
+- **`last_values`:** The list of previously assigned values.
+
+For the first member, `count = 0` and `start = 1`, so `1 + 0 = 1`.
+
+---
+
+### Customizing `auto()` Behavior
+
+You can override `_generate_next_value_` in your custom enum class to generate values other than sequential integers. This allows more flexibility, such as generating strings, tuples, or custom sequences.
+
+#### Example 1: Custom Sequential Values
+Generate multiples of `10`:
+```python
+from enum import Enum, auto
+
+class CustomEnum(Enum):
+    def _generate_next_value_(name, start, count, last_values):
+        return (count + 1) * 10
+
+class Scale(CustomEnum):
+    LOW = auto()
+    MEDIUM = auto()
+    HIGH = auto()
+
+print(Scale.LOW.value)     # Output: 10
+print(Scale.MEDIUM.value)  # Output: 20
+print(Scale.HIGH.value)    # Output: 30
+```
+
+---
+
+#### Example 2: Use Enum Member Names as Values
+Make `auto()` assign the enum member name as its value (as a string):
+```python
+from enum import Enum, auto
+
+class StringEnum(Enum):
+    def _generate_next_value_(name, start, count, last_values):
+        return name
+
+class Animal(StringEnum):
+    DOG = auto()
+    CAT = auto()
+    BIRD = auto()
+
+print(Animal.DOG.value)   # Output: DOG
+print(Animal.CAT.value)   # Output: CAT
+print(Animal.BIRD.value)  # Output: BIRD
+```
+
+---
+
+#### Example 3: Generate Tuples
+Assign tuples with a counter and the name:
+```python
+from enum import Enum, auto
+
+class TupleEnum(Enum):
+    def _generate_next_value_(name, start, count, last_values):
+        return (count + 1, name)
+
+class Status(TupleEnum):
+    NEW = auto()
+    IN_PROGRESS = auto()
+    COMPLETED = auto()
+
+print(Status.NEW.value)          # Output: (1, 'NEW')
+print(Status.IN_PROGRESS.value)  # Output: (2, 'IN_PROGRESS')
+print(Status.COMPLETED.value)    # Output: (3, 'COMPLETED')
+```
+
+---
+
+### Summary of `auto()`:
+1. **Default Behavior:** Sequential integers starting from `1`.
+2. **Custom Behavior:** You can override `_generate_next_value_` to define custom value generation logic.
+3. **Common Use Cases:** 
+   - Simple sequential numbering.
+   - Using member names as values.
+   - Generating custom data structures (e.g., strings, tuples, or calculated values).
 
 # To compare numbers
 
