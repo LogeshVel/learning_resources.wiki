@@ -1,3 +1,79 @@
+# **Strongly Typed vs. Weakly Typed**
+This distinction focuses on **how strictly a language enforces type rules** during execution.
+
+#### **Strongly Typed Languages**
+- Variables have a type, and you cannot perform operations that are not allowed for that type without explicit conversion.
+- Errors occur when you try to mix incompatible types.
+- Example: Python, Java, Ruby
+
+```python
+x = "10"
+y = 5
+z = x + y  # TypeError: can't add str and int in Python
+```
+
+- To make it work, you need explicit conversion:
+  ```python
+  z = int(x) + y  # Correct
+  ```
+
+#### **Weakly Typed Languages**
+- The language implicitly converts types when needed, even if it may lead to unexpected results.
+- Example: JavaScript, PHP
+
+```javascript
+x = "10";
+y = 5;
+z = x + y;  // Output: "105" because JavaScript concatenates strings and numbers
+```
+
+---
+
+# **Static Typing vs. Dynamic Typing**
+This distinction focuses on **when type checking happens** (compile time or runtime).
+
+#### **Statically Typed Languages**
+- Types of variables are determined **at compile time**.
+- You must declare variable types explicitly, or they are inferred by the compiler.
+- Example: C, C++, Java, Go, Rust
+
+```java
+int x = 10;    // Variable type explicitly declared
+x = "hello";   // Compile-time error: incompatible type
+```
+
+#### **Dynamically Typed Languages**
+- Types of variables are determined **at runtime**.
+- You don't declare types explicitly; the language figures them out.
+- Example: Python, JavaScript, Ruby
+
+```python
+x = 10    # x is an integer
+x = "hello"  # Now x is a string; no error
+```
+
+---
+
+## How They Relate
+- **Strong vs. Weak Typing**: Determines how strict type enforcement is during operations.
+- **Static vs. Dynamic Typing**: Determines when the type information is applied and checked.
+
+---
+
+### Examples of Combinations
+1. **Strongly Typed + Statically Typed**: Rust, Java
+   - Errors occur at compile time, and types are strictly enforced.
+   
+2. **Strongly Typed + Dynamically Typed**: Python, Ruby
+   - Types are checked at runtime, but type rules are enforced strictly.
+
+3. **Weakly Typed + Dynamically Typed**: JavaScript, PHP
+   - Types are flexible, and implicit conversions happen at runtime.
+
+4. **Weakly Typed + Statically Typed**: C (arguably)
+   - Types are declared and checked at compile time, but you can bypass them using casts.
+
+---
 
 # hash
 
