@@ -2319,6 +2319,270 @@ The `glob` module is efficient for pattern-based file searching, but if you need
 
 ---
 
+# Pickle
 
+[Serialization and deserialization](https://github.com/LogeshVel/learning_resources/wiki/Basic-Programming#serialization-and-deserialization)
 
+In Python, the `pickle` module is used for **serializing** (converting Python objects into a byte stream) and **deserializing** (converting byte streams back into Python objects). It is particularly useful for saving Python objects to files or transmitting them over a network.
+
+---
+
+**Key Features of `pickle`**
+- **Supports Python-specific objects:** Can serialize and deserialize complex Python objects, including custom classes, functions, and recursive structures.
+- **Binary format:** Encodes data in a compact binary format, making it faster than text-based formats like JSON.
+- **Python-specific:** Pickle is not cross-language; the serialized data can only be deserialized in Python.
+
+---
+
+## **Basic Usage of `pickle`**
+
+1. **Importing `pickle`**
+   ```python
+   import pickle
+   ```
+
+2. **Serialization (Pickling):**
+   - Converts a Python object into a byte stream.
+   - Use `pickle.dump()` to write the byte stream to a file or `pickle.dumps()` to get it as a bytes object.
+
+   **Example:**
+   ```python
+   data = {"name": "Alice", "age": 30}
+
+   # Serialize to a file
+   with open("data.pkl", "wb") as file:
+       pickle.dump(data, file)
+
+   # Serialize to a bytes object
+   byte_stream = pickle.dumps(data)
+   print(byte_stream)
+   ```
+
+3. **Deserialization (Unpickling):**
+   - Converts a byte stream back into a Python object.
+   - Use `pickle.load()` to read from a file or `pickle.loads()` to deserialize from a bytes object.
+
+   **Example:**
+   ```python
+   # Deserialize from a file
+   with open("data.pkl", "rb") as file:
+       loaded_data = pickle.load(file)
+   print(loaded_data)
+
+   # Deserialize from a bytes object
+   loaded_data = pickle.loads(byte_stream)
+   print(loaded_data)
+   ```
+
+---
+
+### **Pickle in Custom Classes**
+`pickle` can also serialize and deserialize instances of custom classes.
+
+**Example:**
+```python
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def __repr__(self):
+        return f"Person(name={self.name}, age={self.age})"
+
+# Create an instance
+person = Person("Alice", 30)
+
+# Serialize
+with open("person.pkl", "wb") as file:
+    pickle.dump(person, file)
+
+# Deserialize
+with open("person.pkl", "rb") as file:
+    loaded_person = pickle.load(file)
+print(loaded_person)  # Output: Person(name=Alice, age=30)
+```
+
+---
+
+**Advantages of `pickle`**
+1. **Python-native serialization:** Handles Python objects seamlessly, including those not supported by JSON (e.g., sets, tuples, and custom objects).
+2. **Compact binary format:** Makes it faster for serialization and deserialization compared to text-based formats.
+
+---
+
+**Disadvantages of `pickle`**
+1. **Security Risk:** Deserializing untrusted data can execute malicious code, leading to security vulnerabilities.
+   - **Avoid loading untrusted pickle files.**
+2. **Python-Specific:** Pickle files are not portable across languages.
+3. **Backward Compatibility:** Changes in class definitions or Python versions can make old pickled files unreadable.
+
+---
+
+**Best Practices**
+1. **Use for internal purposes:** Only use `pickle` for applications where data security and cross-language compatibility are not concerns.
+2. **Avoid untrusted sources:** Always validate the source of a pickle file before unpickling it.
+3. **Consider alternatives for safer serialization:** Use formats like **JSON** for interoperability and simplicity or **Protobuf** for efficiency and schema validation.
+
+## In-depth look
+
+The `pickle` module in Python provides several methods for working with serialization and deserialization beyond the basic `dump` and `load` methods. Here’s a detailed explanation of **all the important methods** in the `pickle` module:
+
+---
+
+**Primary Methods**
+
+1. **`pickle.dump(obj, file, protocol=None, *, fix_imports=True, buffer_callback=None)`**
+   - Serializes a Python object `obj` and writes it to a binary file-like object `file`.
+   - **Parameters:**
+     - `obj`: The Python object to serialize.
+     - `file`: A writable binary file-like object (e.g., a file opened in `'wb'` mode).
+     - `protocol`: Optional. The serialization protocol to use (see protocols below).
+       - Default is `HIGHEST_PROTOCOL` (currently 5 in Python 3.8+).
+     - `fix_imports`: Handles compatibility for Python 2 pickles (default: `True`).
+     - `buffer_callback`: Used for out-of-band buffers with `pickle5` (advanced usage).
+   - **Example:**
+     ```python
+     import pickle
+     data = {"name": "Alice", "age": 30}
+     with open("data.pkl", "wb") as f:
+         pickle.dump(data, f)
+     ```
+
+2. **`pickle.dumps(obj, protocol=None, *, fix_imports=True, buffer_callback=None)`**
+   - Serializes a Python object `obj` and returns it as a byte stream (in-memory).
+   - Same parameters as `dump`.
+   - **Example:**
+     ```python
+     byte_stream = pickle.dumps({"name": "Alice", "age": 30})
+     print(byte_stream)
+     ```
+
+3. **`pickle.load(file, *, fix_imports=True, encoding="ASCII", errors="strict", buffers=None)`**
+   - Deserializes a pickled object from a binary file-like object `file`.
+   - **Parameters:**
+     - `file`: A readable binary file-like object (e.g., a file opened in `'rb'` mode).
+     - `encoding`: Used for decoding `str` objects (default: `"ASCII"`).
+     - `fix_imports`: Same as in `dump`.
+     - `errors`: Error handling during decoding (default: `"strict"`).
+   - **Example:**
+     ```python
+     with open("data.pkl", "rb") as f:
+         data = pickle.load(f)
+     print(data)
+     ```
+
+4. **`pickle.loads(data, *, fix_imports=True, encoding="ASCII", errors="strict", buffers=None)`**
+   - Deserializes a pickled object from a bytes-like object `data`.
+   - Same parameters as `load`.
+   - **Example:**
+     ```python
+     byte_stream = b'\x80\x05\x95...\x94.'
+     data = pickle.loads(byte_stream)
+     print(data)
+     ```
+
+---
+
+**Advanced and Specialized Methods**
+
+5. **`pickle.HIGHEST_PROTOCOL`**
+   - The highest protocol version available. It is more efficient and supports the latest features.
+   - Use this for optimal performance.
+   - **Example:**
+     ```python
+     pickle.dumps(data, protocol=pickle.HIGHEST_PROTOCOL)
+     ```
+
+6. **`pickle.DEFAULT_PROTOCOL`**
+   - The default protocol version used by `pickle` (currently 4 in Python 3.4+).
+   - Lower than `HIGHEST_PROTOCOL` to maintain some backward compatibility.
+   - **Example:**
+     ```python
+     pickle.dumps(data, protocol=pickle.DEFAULT_PROTOCOL)
+     ```
+
+7. **`pickle.Pickler`**
+   - A class that allows more control over the pickling process.
+   - **Usage:** Create a `Pickler` object for advanced serialization.
+   - **Example:**
+     ```python
+     with open("data.pkl", "wb") as f:
+         pickler = pickle.Pickler(f)
+         pickler.dump({"name": "Alice", "age": 30})
+     ```
+
+8. **`pickle.Unpickler`**
+   - A class that allows more control over the unpickling process.
+   - **Usage:** Create an `Unpickler` object for advanced deserialization.
+   - **Example:**
+     ```python
+     with open("data.pkl", "rb") as f:
+         unpickler = pickle.Unpickler(f)
+         data = unpickler.load()
+         print(data)
+     ```
+
+---
+
+### **Customizing Serialization with `__reduce__` and `__setstate__`**
+For custom classes, you can define how they should be pickled and unpickled by implementing special methods.
+
+1. **`__reduce__`**
+   - Defines how an object is reduced to a serializable form.
+   - Returns a tuple containing:
+     1. A callable to recreate the object.
+     2. Arguments to pass to that callable.
+   - **Example:**
+     ```python
+     class CustomClass:
+         def __init__(self, name):
+             self.name = name
+
+         def __reduce__(self):
+             return (CustomClass, (self.name,))
+
+     obj = CustomClass("Alice")
+     serialized = pickle.dumps(obj)
+     deserialized = pickle.loads(serialized)
+     print(deserialized.name)  # Output: Alice
+     ```
+
+2. **`__setstate__` and `__getstate__`**
+   - `__getstate__`: Defines what data should be serialized.
+   - `__setstate__`: Defines how to restore the state during deserialization.
+   - **Example:**
+     ```python
+     class CustomClass:
+         def __init__(self, name):
+             self.name = name
+
+         def __getstate__(self):
+             return {"name": self.name.upper()}
+
+         def __setstate__(self, state):
+             self.name = state["name"].lower()
+
+     obj = CustomClass("Alice")
+     serialized = pickle.dumps(obj)
+     deserialized = pickle.loads(serialized)
+     print(deserialized.name)  # Output: alice
+     ```
+
+---
+
+### **Pickle Protocol Versions**
+Pickle supports multiple protocols:
+- **Protocol 0:** Human-readable (ASCII-based), oldest format.
+- **Protocol 1:** Binary format, introduced in Python 2.3.
+- **Protocol 2:** More efficient binary format, introduced in Python 2.3.
+- **Protocol 3:** Introduced in Python 3.0, supports bytes objects.
+- **Protocol 4:** Introduced in Python 3.4, supports larger objects and out-of-band buffers.
+- **Protocol 5:** Introduced in Python 3.8, improves performance for large data.
+
+---
+
+**Important Notes**
+1. **Security Warning:** Never unpickle data from untrusted sources. It can execute arbitrary code.
+2. **Cross-Version Compatibility:** Pickled data may not always be compatible across Python versions, especially if the data involves custom objects.
+3. **Alternatives:** For safer or cross-language serialization, consider using **JSON**, **MessagePack**, or **Protobuf**.
 
