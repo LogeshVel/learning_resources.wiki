@@ -1488,7 +1488,9 @@ Like normal class we can also specify the property decorator in data class
 
 # asyncio
 
-[Article](https://medium.com/@LogeshSakthivel/python-asyncio-5505827fb840)
+[Python Asyncio](https://medium.com/@LogeshSakthivel/python-asyncio-5505827fb840)
+
+[Cooperative multitasking](https://medium.com/@LogeshSakthivel/cooperative-multitasking-asyncio-e142bd6b044a)
 
 ![image](https://github.com/user-attachments/assets/3f446b56-4463-4e8f-a016-4aa893c71286)
 
