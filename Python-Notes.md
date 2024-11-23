@@ -2244,14 +2244,79 @@ python -m timeit "sum(range(100))"
 
 # File handling
 
-file reading is exhastive. Which means once the file.read() reads the file content we can't use file.read() again to read the content. (Like generator)
+file reading is exhaustive. Which means once the file.read() reads the file content we can't use file.read() again to read the content. (Like generator)
 
 ![image](https://github.com/user-attachments/assets/159d3eee-b551-4074-8ff2-1ba65535f55f)
 
 
+# glob
 
+The `glob` module in Python is used for file and directory path matching. It allows you to search for files and directories based on specific patterns. These patterns can include wildcards like `*` (matches any number of characters) and `?` (matches a single character). The module is particularly useful for tasks such as listing files with specific extensions or finding files that match a naming convention.
 
+### Commonly Used Functions in `glob`
+1. **`glob.glob(pattern, recursive=False)`**
+   - Returns a list of paths that match the specified pattern.
+   - If `recursive` is set to `True`, it can match files in all subdirectories (using the `**` wildcard).
+   ```python
+   import glob
 
+   # List all Python files in the current directory
+   python_files = glob.glob("*.py")
+   print(python_files)
+
+   # List all files in subdirectories recursively
+   all_files = glob.glob("**/*", recursive=True)
+   print(all_files)
+   ```
+
+2. **`glob.iglob(pattern, recursive=False)`**
+   - Similar to `glob.glob()`, but returns an iterator instead of a list.
+   ```python
+   for file in glob.iglob("*.txt"):
+       print(file)
+   ```
+
+3. **`glob.escape(pathname)`**
+   - Escapes special characters in a path, making it suitable for literal matching.
+   ```python
+   special_path = glob.escape("file[1].txt")
+   print(glob.glob(special_path))  # Matches 'file[1].txt' exactly
+   ```
+
+4. **Using Wildcards in Patterns**
+   - `*`: Matches zero or more characters.
+   - `?`: Matches exactly one character.
+   - `[seq]`: Matches any character in the sequence.
+   - `[!seq]`: Matches any character not in the sequence.
+   ```python
+   # Examples
+   print(glob.glob("data_*.csv"))  # Matches files like 'data_1.csv', 'data_abc.csv'
+   print(glob.glob("file?.txt"))   # Matches 'file1.txt', 'file2.txt', but not 'file10.txt'
+   ```
+
+### Example Use Case
+```python
+import glob
+import os
+
+# List all JPEG and PNG files in a directory
+image_files = glob.glob("images/*.[jp][pn]g")
+for file in image_files:
+    print(f"Found image: {os.path.basename(file)}")
+```
+
+## about recursive
+```python
+from glob import glob
+
+print(glob('*.py', recursive=True))     # current dir ./*.py
+print(glob('**/*.py', recursive=False)) # one lvl nested search ./some_dir/*.py
+print(glob('**/*.py', recursive=True))  # infinite lvl nested search ./recursive/all/the/way/to/end/*.py
+```
+
+The `glob` module is efficient for pattern-based file searching, but if you need more advanced features, consider using the `os` or `pathlib` modules alongside it.
+
+---
 
 
 
