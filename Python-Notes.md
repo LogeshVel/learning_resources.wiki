@@ -2309,7 +2309,8 @@ for file in image_files:
 ```python
 from glob import glob
 
-print(glob('*.py', recursive=True))     # current dir ./*.py
+print(glob('*.py', recursive=True))     # current dir ./*.py No effect in using recursive=True. 
+# recursive=True will work as expected only with **
 print(glob('**/*.py', recursive=False)) # one lvl nested search ./some_dir/*.py
 print(glob('**/*.py', recursive=True))  # infinite lvl nested search ./recursive/all/the/way/to/end/*.py
 ```
