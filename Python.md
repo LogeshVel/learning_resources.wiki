@@ -76,6 +76,14 @@ machine; compilers sometimes have a built-in interpreter.
 
 [Refer link](https://discuss.python.org/t/is-python-a-compiled-language-or-an-interpreted-language/6556/3)
 
+---
+
+# CWD in Python
+
+Current working directory in a file will not give the directory path of the file in which we use cwd. It will return the dir path where the execution happens. Use OS module for that
+
+![image](https://github.com/user-attachments/assets/3a13e6a8-a58c-466c-aa07-a033fd54dc5c)
+
 
 --------
 
