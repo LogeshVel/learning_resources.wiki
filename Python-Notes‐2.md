@@ -396,7 +396,108 @@ recursive_function(3)
 In summary, locks are a fundamental tool for thread synchronization in Python, ensuring that shared resources are accessed safely. However, they require careful handling to avoid common issues like deadlocks and improper usage.
 
 
+## Thread lock - block parameter
 
+The below example will throw an error at the end.
+```python
+import threading
+from threading import Lock
+import time
+
+lock = Lock()
+
+def print_numbers(s):
+    lock.acquire(blocking=False)
+    for i in range(10):
+        time.sleep(0.5)
+        print(f"{s}: {i}")
+    lock.release()
+
+thread1 = threading.Thread(target=print_numbers, args=("Thread 1",))
+thread2 = threading.Thread(target=print_numbers, args=("Thread 2",))
+thread1.start()
+time.sleep(2)
+thread2.start()
+
+thread1.join()
+thread2.join()
+```
+Output:
+```
+Thread 1: 0
+Thread 1: 1
+Thread 1: 2
+Thread 1: 3
+Thread 2: 0
+Thread 1: 4
+Thread 2: 1
+Thread 1: 5
+Thread 2: 2
+Thread 1: 6
+Thread 2: 3
+Thread 1: 7
+Thread 2: 4
+Thread 1: 8
+Thread 2: 5
+Thread 1: 9
+Thread 2: 6
+Thread 2: 7
+Thread 2: 8
+Thread 2: 9
+Exception in thread Thread-2 (print_numbers):
+Traceback (most recent call last):
+  File "C:\Python311\Lib\threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "C:\Python311\Lib\threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "e:\Documents\python_threading.py", line 12, in print_numbers
+    lock.release()
+RuntimeError: release unlocked lock
+```
+
+Its due to the code error. At first the thread1 starts and acquires the lock and executes but after 2 secs thread two starts and it tries to acquire the lock but it failed. But we have continued to execute the thread2 without acquiring the lock (Eventhough failed to acquire the lock we are able to execute the locked resource due to the poor code. And both the threads executing the locked code by one thread.) At the end we got error ```Exception in thread Thread-2 (print_numbers): ... RuntimeError: release unlocked lock``` Since thread1 acquires the lock and it released. but the thread2 somehow executes the locked code with this ```blocking=False``` and poor code handling, while trying to execute the lock.release code by thread2 we got the exeception. Since thread2 haven't acquired the lock so while trying to release the lock which is already released by thread1 we got this exception.
+
+### Good code - for block=False
+
+```python
+import threading
+from threading import Lock
+import time
+
+lock = Lock()
+
+def print_numbers(s):
+    if lock.acquire(blocking=False):
+        for i in range(10):
+            time.sleep(0.5)
+            print(f"{s}: {i}")
+        lock.release()
+    else:
+        print("Failed to acquire lock")
+
+thread1 = threading.Thread(target=print_numbers, args=("Thread 1",), name='T1')
+thread2 = threading.Thread(target=print_numbers, args=("Thread 2",), name='T2')
+thread1.start()
+time.sleep(2)
+thread2.start()
+
+thread1.join()
+thread2.join()
+```
+Output
+```
+Thread 1: 0
+Thread 1: 1
+Thread 1: 2
+Failed to acquire lock
+Thread 1: 3
+Thread 1: 4
+Thread 1: 5
+Thread 1: 6
+Thread 1: 7
+Thread 1: 8
+Thread 1: 9
+```
 
 
 
