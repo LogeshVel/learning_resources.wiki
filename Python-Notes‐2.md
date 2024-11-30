@@ -499,10 +499,154 @@ Thread 1: 8
 Thread 1: 9
 ```
 
+## Deamon thread
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>A <strong>daemon thread</strong> in Python is a thread that runs in the background and automatically terminates when the main program (or the main thread) finishes. Unlike regular (non-daemon) threads, daemon threads do not prevent the program from exiting when the main thread completes its execution.</p>
+<p>Daemon threads are typically used for background tasks that don't need to complete before the program ends, such as logging, monitoring, or cleanup tasks.</p>
+<hr>
+<h2><strong>Key Characteristics of Daemon Threads</strong></h2>
+<ol>
+<li>
+<p><strong>Background Execution:</strong></p>
+<ul>
+<li>Daemon threads run in the background and are often used for tasks that run continuously or periodically while the program is active.</li>
+</ul>
+</li>
+<li>
+<p><strong>Termination Behavior:</strong></p>
+<ul>
+<li>When the main program exits, all daemon threads are abruptly stopped, regardless of whether they have completed their task.</li>
+<li>They are not given a chance to clean up or release resources.</li>
+</ul>
+</li>
+<li>
+<p><strong>Setting as Daemon:</strong></p>
+<ul>
+<li>A thread can be set as a daemon by setting its <code inline="">daemon</code> attribute to <code inline="">True</code> before calling the <code inline="">start()</code> method.</li>
+<li>Example: <code inline="">thread.daemon = True</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Default Behavior:</strong></p>
+<ul>
+<li>By default, threads are <strong>non-daemon</strong> (i.e., they block program termination until they finish execution).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><strong>How to Create a Daemon Thread</strong></h2>
+<p>You can create a daemon thread by either:</p>
+<ol>
+<li>Setting <code inline="">daemon=True</code> in the thread constructor.</li>
+<li>Setting the <code inline="">daemon</code> attribute of the thread object before starting the thread.</li>
+</ol>
+<h3><strong>Example: Creating and Using Daemon Threads</strong></h3>
+<pre><code class="language-python">import threading
+import time
+
+def daemon_task():
+    while True:
+        print("Daemon thread running...")
+        time.sleep(1)
+
+def non_daemon_task():
+    print("Non-daemon thread starting...")
+    time.sleep(5)
+    print("Non-daemon thread finished.")
+
+# Create a daemon thread
+daemon_thread = threading.Thread(target=daemon_task, daemon=True)
+
+# Create a non-daemon thread
+non_daemon_thread = threading.Thread(target=non_daemon_task)
+
+# Start both threads
+daemon_thread.start()
+non_daemon_thread.start()
+
+# Wait for the non-daemon thread to finish
+non_daemon_thread.join()
+
+print("Main program finished.")
+</code></pre>
+<h3><strong>Output:</strong></h3>
+<pre><code>Daemon thread running...
+Daemon thread running...
+Daemon thread running...
+Non-daemon thread starting...
+Daemon thread running...
+Daemon thread running...
+Non-daemon thread finished.
+Main program finished.
+</code></pre>
+<p><strong>Explanation:</strong></p>
+<ul>
+<li>The daemon thread (<code inline="">daemon_task</code>) keeps running in the background, printing "Daemon thread running...".</li>
+<li>The non-daemon thread (<code inline="">non_daemon_task</code>) starts, performs its work, and finishes after 5 seconds.</li>
+<li>Once the non-daemon thread finishes, the main program terminates, and the daemon thread is abruptly stopped.</li>
+</ul>
+<hr>
+<h2><strong>Use Cases for Daemon Threads</strong></h2>
+<ol>
+<li>
+<p><strong>Background Services:</strong></p>
+<ul>
+<li>Performing continuous background tasks like monitoring, logging, or data collection.</li>
+</ul>
+</li>
+<li>
+<p><strong>Periodic Cleanup Tasks:</strong></p>
+<ul>
+<li>Clearing temporary files, purging caches, or removing unused resources.</li>
+</ul>
+</li>
+<li>
+<p><strong>Non-Essential Operations:</strong></p>
+<ul>
+<li>Tasks that can be interrupted without impacting the main program.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><strong>Important Notes:</strong></h2>
+<ol>
+<li>
+<p><strong>Abrupt Termination:</strong></p>
+<ul>
+<li>Daemon threads are stopped without cleanup when the main program exits. If the thread holds any resources (e.g., files, network connections), they may not be released properly.</li>
+</ul>
+</li>
+<li>
+<p><strong>Should Not Be Used for Critical Tasks:</strong></p>
+<ul>
+<li>Avoid using daemon threads for tasks that require completion, such as saving data or writing logs, because they may be terminated unexpectedly.</li>
+</ul>
+</li>
+<li>
+<p><strong>Alternatives for Graceful Shutdown:</strong></p>
+<ul>
+<li>Use non-daemon threads if you need to ensure tasks finish before the program ends.</li>
+<li>For daemon-like behavior with cleanup, consider combining a non-daemon thread with proper signal handling or a shutdown mechanism.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><strong>Comparison Between Daemon and Non-Daemon Threads</strong></h2>
+
+Feature | Daemon Thread | Non-Daemon Thread
+-- | -- | --
+Purpose | Background tasks that don't block program exit. | Essential tasks that must complete before exit.
+Termination | Abruptly stops when the main program exits. | Keeps the program alive until it completes.
+Default | Not daemon (unless explicitly set). | Always non-daemon unless changed.
+Use Cases | Logging, monitoring, periodic background tasks. | Critical operations like saving data or results.
 
 
-
-
+<hr>
+<p>Daemon threads are a powerful feature for background processing in Python, but they should be used with caution due to their abrupt termination behavior. Proper understanding ensures they are applied in the right context without unintended side effects.</p></body></html><!--EndFragment-->
+</body>
+</html>
 
 
 
