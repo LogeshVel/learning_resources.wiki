@@ -1182,7 +1182,133 @@ List is stack. Last In First Out (LIFO), The default behaviour of append() adds 
 
 # Queue
 
-FIFO. We can use the Q from the collection. need to studyyyyyy
+A **Queue** in Python is a data structure that follows the **FIFO (First In, First Out)** principle. This means that elements are added to the back (rear) of the queue and removed from the front.
 
+Python provides multiple ways to implement queues:
+
+---
+
+**1. Using `queue.Queue`**
+The `queue` module provides a thread-safe implementation of queues.
+
+Import and Initialization
+```python
+from queue import Queue
+
+q = Queue(maxsize=5)  # maxsize is optional; default is infinite.
+```
+
+Common Operations
+- **Adding Elements**: `put()` adds an element to the queue.
+  ```python
+  q.put(1)  # Adds 1 to the queue
+  ```
+- **Removing Elements**: `get()` removes and returns the front element.
+  ```python
+  item = q.get()  # Removes and returns the first element
+  ```
+- **Checking Queue Size**:
+  ```python
+  print(q.qsize())  # Returns the current number of elements
+  ```
+- **Check if Queue is Full or Empty**:
+  ```python
+  print(q.full())   # Returns True if full
+  print(q.empty())  # Returns True if empty
+  ```
+
+Example
+```python
+from queue import Queue
+
+q = Queue(maxsize=3)
+
+q.put(10)
+q.put(20)
+q.put(30)
+
+print(q.get())  # Output: 10
+print(q.get())  # Output: 20
+```
+
+---
+
+**2. Using `collections.deque`**
+The `deque` from the `collections` module can also be used as a queue. It is faster but not thread-safe.
+
+Import and Initialization
+```python
+from collections import deque
+
+q = deque()
+```
+
+Common Operations
+- **Adding Elements**:
+  ```python
+  q.append(1)  # Adds 1 to the rear
+  ```
+- **Removing Elements**:
+  ```python
+  q.popleft()  # Removes and returns the front element
+  ```
+
+Example
+```python
+from collections import deque
+
+q = deque()
+
+q.append(10)
+q.append(20)
+q.append(30)
+
+print(q.popleft())  # Output: 10
+print(q.popleft())  # Output: 20
+```
+
+---
+
+**3. Using `queue.LifoQueue` for Stack-like Queues**
+The `queue` module also provides `LifoQueue` for **LIFO (Last In, First Out)** queues.
+
+Import and Initialization
+```python
+from queue import LifoQueue
+
+stack = LifoQueue()
+```
+
+Common Operations
+- Use `put()` and `get()` as with a regular queue, but elements are added and removed from the same end.
+
+---
+
+**4. Using a Simple Python List**
+Although not ideal for performance-critical applications, a list can mimic a queue:
+
+Example
+```python
+q = []
+
+# Adding elements
+q.append(10)
+q.append(20)
+
+# Removing elements
+print(q.pop(0))  # Removes and returns the first element (FIFO)
+print(q.pop(0))
+```
+
+**Drawback**: Removing elements from the front of a list is \(O(n)\) because all subsequent elements must be shifted.
+
+---
+
+Choosing the Right Queue
+- **For thread-safe operations**: Use `queue.Queue`.
+- **For performance**: Use `collections.deque`.
+- **For simple applications**: A list may suffice.
+
+Queues are essential for managing tasks, implementing algorithms (e.g., BFS), or handling resources in a controlled manner.
 
 
