@@ -1050,6 +1050,21 @@ The function shloud **yield** should not return
 
 ![image](https://user-images.githubusercontent.com/69865283/197388148-7a45cd46-0780-4b96-8b38-f32b21081561.png)
 
+# Deque
+
+[Python Source](https://docs.python.org/3/library/collections.html#collections.deque)
+
+Thus, the **pop() operation still causes it to act like a stack**, just as it would have as a list. To make it act like a **queue, use the popleft()** command. Deques are made to support both behaviors, and this way the pop() function is consistent across data structures. In order to make the deque act like a queue, you must use the functions that correspond to queues. So, replace pop() with popleft() in your second example, and you should see the FIFO behavior that you expect.
+
+Deques also support a max length, which means when you add objects to the deque greater than the maxlength, it will "drop" a number of objects off the opposite end to maintain its max size.
+
+# Stack
+
+List is stack. Last In First Out (LIFO), The default behaviour of append() adds to the last of the list. pop() removes the last element.
+
+# Queue
+
+FIFO. We can use the Q from the collection. need to studyyyyyy
 
 
 
