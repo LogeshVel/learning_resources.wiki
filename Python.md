@@ -1052,6 +1052,124 @@ The function shloud **yield** should not return
 
 # Deque
 
+A **deque** (short for "double-ended queue") in Python is a data structure that allows fast and efficient addition and removal of elements from both ends (front and back). It is implemented in Python's `collections` module as `collections.deque`.
+
+Key Features of a Deque
+- **Efficient Operations**: Unlike lists, which have \(O(n)\) time complexity for inserting or deleting elements at the beginning, deques provide \(O(1)\) time complexity for such operations.
+- **Thread-Safe**: Deques are thread-safe, making them suitable for multi-threaded applications.
+- **Dynamic Size**: Unlike fixed-size arrays, a deque can grow or shrink dynamically.
+
+Importing Deque
+```python
+from collections import deque
+```
+
+Common Operations
+1. **Creating a Deque**
+   ```python
+   d = deque()  # Creates an empty deque
+   d = deque([1, 2, 3])  # Creates a deque with initial elements
+   ```
+
+2. **Adding Elements**
+   - **Append to the right**:
+     ```python
+     d.append(4)  # Adds 4 to the right end
+     ```
+   - **Append to the left**:
+     ```python
+     d.appendleft(0)  # Adds 0 to the left end
+     ```
+
+3. **Removing Elements**
+   - **Remove from the right**:
+     ```python
+     d.pop()  # Removes and returns the rightmost element
+     ```
+   - **Remove from the left**:
+     ```python
+     d.popleft()  # Removes and returns the leftmost element
+     ```
+
+4. **Accessing Elements**
+   You can access elements like a list:
+   ```python
+   print(d[0])  # Access the first element
+   print(d[-1])  # Access the last element
+   ```
+
+5. **Rotating Elements**
+   Rotates the deque elements by a specified number of steps:
+   ```python
+   d.rotate(1)  # Rotates right by 1 step. Default d.rotate()
+   d.rotate(-1)  # Rotates left by 1 step
+   ```
+
+6. **Checking Length**
+   ```python
+   print(len(d))  # Returns the number of elements
+   ```
+
+7. **Clearing All Elements**
+   ```python
+   d.clear()  # Removes all elements from the deque
+   ```
+
+Example Usage
+```python
+from collections import deque
+
+# Initialize deque
+d = deque([1, 2, 3])
+
+# Add elements
+d.append(4)
+d.appendleft(0)
+
+# Remove elements
+d.pop()
+d.popleft()
+
+# Rotate elements
+d.rotate(1)
+
+# Print deque
+print(d)  # Output: deque([3, 1, 2])
+```
+
+```python
+from collections import deque
+
+l = ['1', '2', '3', '4']
+d = deque(l)
+print(d)
+
+print('Extend')
+d.extend(['5', '6'])
+print(d)
+
+print('Extendleft')
+d.extendleft(['0', '-1',  '-2']) # extendleft will reverse and then extend to the left of the deck
+print(d)
+```
+Output
+```
+deque(['1', '2', '3', '4'])
+Extend
+deque(['1', '2', '3', '4', '5', '6'])
+Extendleft
+deque(['-2', '-1', '0', '1', '2', '3', '4', '5', '6'])
+```
+
+
+Applications of Deques
+- **Queue and Stack Operations**: Since a deque supports operations at both ends, it can be used as a queue (FIFO) or a stack (LIFO).
+- **Sliding Window Problems**: Deques are efficient for handling problems that involve maintaining a window of elements.
+- **Breadth-First Search (BFS)**: In graph algorithms, a deque can be used for efficient level-order traversal.
+
+Deques are versatile and ideal for scenarios where frequent additions and deletions from both ends are required.
+
+
 [Python Source](https://docs.python.org/3/library/collections.html#collections.deque)
 
 Thus, the **pop() operation still causes it to act like a stack**, just as it would have as a list. To make it act like a **queue, use the popleft()** command. Deques are made to support both behaviors, and this way the pop() function is consistent across data structures. In order to make the deque act like a queue, you must use the functions that correspond to queues. So, replace pop() with popleft() in your second example, and you should see the FIFO behavior that you expect.
