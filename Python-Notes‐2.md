@@ -648,6 +648,171 @@ Use Cases | Logging, monitoring, periodic background tasks. | Critical operation
 </body>
 </html>
 
+## Semaphores
 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>A <strong>semaphore</strong> in Python threading is a synchronization primitive that allows a fixed number of threads to access a shared resource at the same time. It is used to control access to resources that have a limited capacity, such as a pool of database connections, file handles, or network connections.</p>
+<hr>
+<h2><strong>How Semaphore Works</strong></h2>
+<ul>
+<li>A semaphore maintains an internal counter, which represents the number of threads that can simultaneously access the shared resource.</li>
+<li>When a thread wants to use the resource, it <strong>acquires</strong> the semaphore, which decreases the counter by 1.</li>
+<li>If the counter reaches 0, additional threads trying to acquire the semaphore will block until one of the threads holding it <strong>releases</strong> it, increasing the counter.</li>
+</ul>
+<hr>
+<h2><strong>Types of Semaphores</strong></h2>
+<ol>
+<li>
+<p><strong>Bounded Semaphore (<code inline="">threading.BoundedSemaphore</code>)</strong></p>
+<ul>
+<li>Similar to a regular semaphore but with an upper limit on the counter value.</li>
+<li>Prevents accidental over-release, which could lead to incorrect behavior.</li>
+</ul>
+</li>
+<li>
+<p><strong>Unbounded Semaphore (<code inline="">threading.Semaphore</code>)</strong></p>
+<ul>
+<li>No restriction on the maximum value the counter can reach.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><strong>Methods in a Semaphore</strong></h2>
+<ol>
+<li>
+<p><strong><code inline="">acquire(blocking=True, timeout=None)</code></strong></p>
+<ul>
+<li>Decreases the counter by 1.</li>
+<li>If <code inline="">blocking=True</code> (default), the thread waits if the counter is 0.</li>
+<li>If <code inline="">blocking=False</code>, the thread does not wait and immediately returns <code inline="">False</code> if the counter is 0.</li>
+<li><code inline="">timeout</code> specifies the maximum time to wait for the semaphore.</li>
+</ul>
+</li>
+<li>
+<p><strong><code inline="">release()</code></strong></p>
+<ul>
+<li>Increases the counter by 1, allowing other threads to acquire the semaphore.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><strong>Example: Semaphore in Python</strong></h2>
+<h3><strong>Scenario: Limiting Access to a Shared Resource</strong></h3>
+<p>Let's say a shared resource (e.g., a server) can only handle 3 threads at a time.</p>
+<pre><code class="language-python">import threading
+import time
+
+# Create a semaphore with a maximum of 3 threads
+semaphore = threading.Semaphore(3)
+
+def access_resource(thread_id):
+    print(f"Thread {thread_id} is trying to acquire the semaphore...")
+    with semaphore:  # Acquires the semaphore
+        print(f"Thread {thread_id} acquired the semaphore. Accessing resource...")
+        time.sleep(2)  # Simulate resource usage
+        print(f"Thread {thread_id} is releasing the semaphore.")
+    # Semaphore is released automatically when exiting the `with` block
+
+# Create multiple threads
+threads = []
+for i in range(6):  # More threads than the semaphore limit
+    t = threading.Thread(target=access_resource, args=(i,))
+    threads.append(t)
+    t.start()
+
+# Wait for all threads to finish
+for t in threads:
+    t.join()
+
+print("All threads completed.")
+</code></pre>
+<h3><strong>Output:</strong></h3>
+<pre><code>Thread 0 is trying to acquire the semaphore...
+Thread 0 acquired the semaphore. Accessing resource...
+Thread 1 is trying to acquire the semaphore...
+Thread 1 acquired the semaphore. Accessing resource...
+Thread 2 is trying to acquire the semaphore...
+Thread 2 acquired the semaphore. Accessing resource...
+Thread 3 is trying to acquire the semaphore...
+Thread 4 is trying to acquire the semaphore...
+Thread 5 is trying to acquire the semaphore...
+Thread 0 is releasing the semaphore.
+Thread 3 acquired the semaphore. Accessing resource...
+Thread 1 is releasing the semaphore.
+Thread 4 acquired the semaphore. Accessing resource...
+Thread 2 is releasing the semaphore.
+Thread 5 acquired the semaphore. Accessing resource...
+Thread 3 is releasing the semaphore.
+Thread 4 is releasing the semaphore.
+Thread 5 is releasing the semaphore.
+All threads completed.
+</code></pre>
+<hr>
+<h2><strong>Explanation:</strong></h2>
+<ol>
+<li>
+<p><strong>Semaphore Initialization:</strong></p>
+<ul>
+<li><code inline="">semaphore = threading.Semaphore(3)</code> allows up to 3 threads to access the critical section simultaneously.</li>
+</ul>
+</li>
+<li>
+<p><strong>Thread Behavior:</strong></p>
+<ul>
+<li>Threads 0, 1, and 2 acquire the semaphore first since its initial value is 3.</li>
+<li>Threads 3, 4, and 5 wait until a slot becomes available (when one of the first three threads releases the semaphore).</li>
+</ul>
+</li>
+<li>
+<p><strong>Releasing the Semaphore:</strong></p>
+<ul>
+<li>When a thread finishes using the resource, it releases the semaphore, allowing another waiting thread to acquire it.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><strong>Use Cases for Semaphores</strong></h2>
+<ol>
+<li>
+<p><strong>Resource Pool Management:</strong></p>
+<ul>
+<li>Controlling access to limited resources like database connections, file handles, or sockets.</li>
+</ul>
+</li>
+<li>
+<p><strong>Rate Limiting:</strong></p>
+<ul>
+<li>Restricting the number of concurrent threads or processes performing a specific task.</li>
+</ul>
+</li>
+<li>
+<p><strong>Producer-Consumer Problems:</strong></p>
+<ul>
+<li>Managing shared buffers where producers add items and consumers remove items.</li>
+</ul>
+</li>
+<li>
+<p><strong>Traffic Control:</strong></p>
+<ul>
+<li>Managing thread traffic to avoid overwhelming a shared resource.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2><strong>Comparison with Other Synchronization Primitives</strong></h2>
+
+Primitive | Purpose | Key Difference
+-- | -- | --
+Lock | Ensures mutual exclusion (one thread at a time). | Only one thread can access the resource at any time.
+RLock | A reentrant lock for the same thread to acquire multiple times. | Same thread can repeatedly acquire the lock.
+Semaphore | Allows a specific number of threads to access a resource simultaneously. | Counter determines how many threads can proceed.
+Condition | Thread coordination based on signaling between threads. | Requires explicit signaling (e.g., notify()).
+
+
+<hr>
+<p>Semaphores are versatile and powerful synchronization tools, ideal for managing shared resources with a limited capacity. They provide greater flexibility than simple locks by allowing multiple threads to proceed concurrently up to a specified limit.</p></body></html><!--EndFragment-->
+</body>
+</html>
 
 
