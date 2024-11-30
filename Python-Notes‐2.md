@@ -815,4 +815,132 @@ Condition | Thread coordination based on signaling between threads. | Requires e
 </body>
 </html>
 
+## Race condition
+
+**What is a Race Condition?**
+
+A **race condition** occurs in a multi-threaded program when multiple threads access shared resources (e.g., variables, files) simultaneously and at least one thread modifies the resource. The final outcome depends on the timing or sequence of thread execution, leading to **unpredictable results**.
+
+**Why Race Conditions Happen**
+- In multi-threading, threads execute independently.
+- If two or more threads access a shared resource without proper synchronization, their operations can overlap in unintended ways.
+- For example, if one thread is writing to a variable while another is reading from or updating it, the result can be inconsistent or incorrect.
+
+---
+
+**Example of a Race Condition**
+Let's look at an example where multiple threads increment a shared counter:
+
+```python
+import threading
+
+# Shared resource
+counter = 0
+
+def increment():
+    global counter
+    for _ in range(100000):
+        counter += 1  # Critical section: race condition occurs here
+
+# Create two threads
+thread1 = threading.Thread(target=increment)
+thread2 = threading.Thread(target=increment)
+
+# Start both threads
+thread1.start()
+thread2.start()
+
+# Wait for both threads to finish
+thread1.join()
+thread2.join()
+
+print(f"Final counter value: {counter}")
+```
+
+**Expected vs. Actual Output**
+- **Expected Output:** `200000` (since each thread increments `counter` 100,000 times).
+- **Actual Output:** A value less than `200000` (due to race conditions).
+
+The issue arises because the `counter += 1` operation is not atomic; it involves multiple steps:
+1. Reading the value of `counter`.
+2. Incrementing it by 1.
+3. Writing the updated value back to `counter`.
+
+If two threads perform these steps simultaneously, they can overwrite each other’s updates.
+
+---
+
+**How to Prevent Race Conditions**
+Race conditions can be resolved by using synchronization mechanisms to ensure that only one thread accesses the critical section at a time.
+
+---
+
+**Solution: Using Locks**
+A **Lock** ensures mutual exclusion by allowing only one thread to execute the critical section at any given time.
+
+**Modified Example with a Lock**
+```python
+import threading
+
+# Shared resource
+counter = 0
+lock = threading.Lock()  # Create a lock
+
+def increment():
+    global counter
+    for _ in range(100000):
+        with lock:  # Acquire the lock
+            counter += 1  # Critical section
+
+# Create two threads
+thread1 = threading.Thread(target=increment)
+thread2 = threading.Thread(target=increment)
+
+# Start both threads
+thread1.start()
+thread2.start()
+
+# Wait for both threads to finish
+thread1.join()
+thread2.join()
+
+print(f"Final counter value: {counter}")
+```
+
+**Output:**
+- **Final Counter Value:** `200000`
+- The lock ensures that only one thread modifies `counter` at a time.
+
+---
+
+**Other Synchronization Techniques**
+1. **Reentrant Lock (`RLock`):**
+   - Useful when a thread needs to acquire the same lock multiple times.
+   - Example:
+     ```python
+     lock = threading.RLock()
+     ```
+
+2. **Semaphore:**
+   - Limits the number of threads that can access a resource simultaneously.
+   - Example:
+     ```python
+     semaphore = threading.Semaphore(1)  # Similar to a lock
+     ```
+
+3. **Condition Variables:**
+   - Used for more complex synchronization, such as signaling between threads.
+   - Example:
+     ```python
+     condition = threading.Condition()
+     ```
+
+4. **Thread-safe Data Structures:**
+   - Use thread-safe alternatives like `queue.Queue` or `collections.deque`.
+
+**Summary**
+- **Race Condition:** A situation where the outcome of a program depends on the timing or order of thread execution, leading to inconsistent results.
+- **Solution:** Use synchronization mechanisms like locks, semaphores, or thread-safe data structures to coordinate thread access to shared resources.
+- **Key Tip:** Minimize shared state and use proper synchronization to avoid unpredictable behavior in multi-threaded programs.
+
 
