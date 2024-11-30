@@ -1313,21 +1313,22 @@ Queues are essential for managing tasks, implementing algorithms (e.g., BFS), or
 
 # Stack - LIFO
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><p>A <strong>stack</strong> is a data structure that follows the <strong>LIFO (Last In, First Out)</strong> principle, where the last element added is the first to be removed. Python does not have a built-in stack data type, but you can implement stacks using various methods.</p>
-<hr>
-<h3><strong>1. Using a List</strong></h3>
-<p>Python lists can be used to implement a stack, as they support append and pop operations.</p>
-<h4>Common Operations</h4>
-<ul>
-<li><strong>Push</strong>: Add an element to the top of the stack using <code inline="">append()</code>.</li>
-<li><strong>Pop</strong>: Remove and return the top element using <code inline="">pop()</code>.</li>
-<li><strong>Peek</strong>: Access the top element without removing it (using indexing).</li>
-<li><strong>Check if Empty</strong>: Use <code inline="">len()</code> to check if the stack is empty.</li>
-</ul>
-<h4>Example</h4>
-<pre><code class="language-python">stack = []
+A **stack** is a data structure that follows the **LIFO (Last In, First Out)** principle, where the last element added is the first to be removed. Python does not have a built-in stack data type, but you can implement stacks using various methods.
+
+---
+
+**1. Using a List**
+Python lists can be used to implement a stack, as they support append and pop operations.
+
+Common Operations
+- **Push**: Add an element to the top of the stack using `append()`.
+- **Pop**: Remove and return the top element using `pop()`.
+- **Peek**: Access the top element without removing it (using indexing).
+- **Check if Empty**: Use `len()` to check if the stack is empty.
+
+Example
+```python
+stack = []
 
 # Push elements
 stack.append(1)
@@ -1343,24 +1344,30 @@ print(stack.pop())  # Output: 2
 
 # Check if the stack is empty
 print(len(stack) == 0)  # Output: False
-</code></pre>
-<p><strong>Drawback</strong>: Lists are not ideal for large-scale stack operations because they allocate extra memory and resizing may affect performance.</p>
-<hr>
-<h3><strong>2. Using <code inline="">collections.deque</code></strong></h3>
-<p>The <code inline="">deque</code> (double-ended queue) in the <code inline="">collections</code> module is a better option for implementing a stack due to its optimized memory and performance.</p>
-<h4>Import and Initialization</h4>
-<pre><code class="language-python">from collections import deque
+```
+
+**Drawback**: Lists are not ideal for large-scale stack operations because they allocate extra memory and resizing may affect performance.
+
+---
+
+**2. Using `collections.deque`**
+The `deque` (double-ended queue) in the `collections` module is a better option for implementing a stack due to its optimized memory and performance.
+
+Import and Initialization
+```python
+from collections import deque
 
 stack = deque()
-</code></pre>
-<h4>Common Operations</h4>
-<ul>
-<li><strong>Push</strong>: Use <code inline="">append()</code> to add an element to the top.</li>
-<li><strong>Pop</strong>: Use <code inline="">pop()</code> to remove the top element.</li>
-<li><strong>Peek</strong>: Use indexing to access the top element.</li>
-</ul>
-<h4>Example</h4>
-<pre><code class="language-python">from collections import deque
+```
+
+Common Operations
+- **Push**: Use `append()` to add an element to the top.
+- **Pop**: Use `pop()` to remove the top element.
+- **Peek**: Use indexing to access the top element.
+
+Example
+```python
+from collections import deque
 
 stack = deque()
 
@@ -1378,28 +1385,34 @@ print(stack.pop())  # Output: 2
 
 # Check if the stack is empty
 print(len(stack) == 0)  # Output: False
-</code></pre>
-<p><strong>Advantage</strong>: Deques are more memory-efficient and faster for stack operations.</p>
-<hr>
-<h3><strong>3. Using <code inline="">queue.LifoQueue</code></strong></h3>
-<p>The <code inline="">queue</code> module in Python provides a thread-safe implementation of a stack using <code inline="">LifoQueue</code>.</p>
-<h4>Import and Initialization</h4>
-<pre><code class="language-python">from queue import LifoQueue
+```
+
+**Advantage**: Deques are more memory-efficient and faster for stack operations.
+
+---
+
+**3. Using `queue.LifoQueue`**
+The `queue` module in Python provides a thread-safe implementation of a stack using `LifoQueue`.
+
+Import and Initialization
+```python
+from queue import LifoQueue
 
 stack = LifoQueue(maxsize=5)  # maxsize is optional
-</code></pre>
-<h4>Common Operations</h4>
-<ul>
-<li><strong>Push</strong>: Use <code inline="">put()</code> to add an element to the stack.</li>
-<li><strong>Pop</strong>: Use <code inline="">get()</code> to remove the top element.</li>
-<li><strong>Check if Full/Empty</strong>:
-<pre><code class="language-python">print(stack.full())   # Returns True if full
-print(stack.empty())  # Returns True if empty
-</code></pre>
-</li>
-</ul>
-<h4>Example</h4>
-<pre><code class="language-python">from queue import LifoQueue
+```
+
+Common Operations
+- **Push**: Use `put()` to add an element to the stack.
+- **Pop**: Use `get()` to remove the top element.
+- **Check if Full/Empty**:
+  ```python
+  print(stack.full())   # Returns True if full
+  print(stack.empty())  # Returns True if empty
+  ```
+
+Example
+```python
+from queue import LifoQueue
 
 stack = LifoQueue()
 
@@ -1414,19 +1427,17 @@ print(stack.get())  # Output: 2
 
 # Check if the stack is empty
 print(stack.empty())  # Output: False
-</code></pre>
-<p><strong>Advantage</strong>: This is thread-safe but slightly slower than <code inline="">deque</code> due to locking mechanisms.</p>
-<hr>
-<h3>Comparison of Methods</h3>
+```
 
-Method | Use Case | Performance | Thread-Safe
--- | -- | -- | --
-List | Small-scale, non-threaded applications | Moderate | No
-deque | Performance-critical, non-threaded stack | Excellent | No
-LifoQueue | Thread-safe stack operations | Good | Yes
+**Advantage**: This is thread-safe but slightly slower than `deque` due to locking mechanisms.
 
+---
 
-<p>For most applications, <strong><code inline="">deque</code></strong> is the recommended choice due to its speed and simplicity. Use <code inline="">LifoQueue</code> for multi-threaded environments.</p></body></html><!--EndFragment-->
-</body>
-</html>
+Comparison of Methods
+| **Method**          | **Use Case**                              | **Performance** | **Thread-Safe** |
+|----------------------|-------------------------------------------|-----------------|-----------------|
+| **List**            | Small-scale, non-threaded applications    | Moderate        | No              |
+| **`deque`**         | Performance-critical, non-threaded stack  | Excellent       | No              |
+| **`LifoQueue`**     | Thread-safe stack operations              | Good            | Yes             |
 
+For most applications, **`deque`** is the recommended choice due to its speed and simplicity. Use `LifoQueue` for multi-threaded environments.
