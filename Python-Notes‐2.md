@@ -122,6 +122,119 @@ It is necessary because of the existing libraries of Python which are written in
 Various ways are there to bypass GIL in Python like using multiple processes or using a different interpreter itself.
 
 
+# Python concurrency
+
+Concurrency is working on multiple things at the same time. In Python, concurrency can be reached in several ways:
+
+- With [threading](https://python.land/python-concurrency/python-threads), by letting multiple threads take turns.
+- With [multiprocessing](https://python.land/python-concurrency/python-multiprocessing), we’re using multiple processes. This way we can truly do more than one thing at a time using multiple processor cores. This is called parallelism.
+- Using asynchronous IO, firing off a task and continuing to do other stuff, instead of waiting for an answer from the network or disk.
+- By using distributed computing, which basically means using multiple computers at the same time
+
+![image](https://github.com/user-attachments/assets/cb6982b4-e761-4d21-bb9a-5229a597df7d)
+
+
+![image](https://github.com/user-attachments/assets/1bd560b6-b6ac-494e-9543-73d966fc5386)
+
+
+## I/O bound vs CPU bound problems
+
+![image](https://github.com/user-attachments/assets/b88024bd-f060-4cce-82de-9bb3814e5121)
+
+
+## Python concurrency with threads
+
+While waiting for answers from the network or disk, you can keep other parts running using multiple threads. A thread is an independent sequence of execution. Your Python program has, by default, one main thread. But you can create more of them and let Python switch between them. _**This switching happens so fast that it appears like they are running side by side at the same time.**_
+
+Unlike other languages, however, [Python threads](https://python.land/python-concurrency/python-threads) **don’t run at the same time; they take turns instead.** The reason for this is a mechanism in Python called the [Global Interpreter Lock (GIL)](https://python.land/python-concurrency/the-python-gil). In short, the GIL ensures there is always one thread running, so threads can’t interfere with each other. This, together with the threading library, is explained in detail on the next page.
+
+The takeaway is that _**threads make a big difference for I/O bound software but are useless for CPU bound software**_. Why is that? It’s simple. While one thread is waiting for a reply from the network, other threads can continue running. If you make a lot of network requests, threads can make a tremendous difference. If your threads are doing heavy calculations instead, they are just waiting for their turn to continue. Threading would only introduce more overhead: there’s some administration involved in constantly switching between threads.
+
+
+## Python concurrency with asyncio
+
+Asyncio is a relatively new core library in Python. It solves the same problem as threading: it speeds up I/O bound software, but it does so differently.
+
+## Python concurrency with multiprocessing
+
+If your software is CPU-bound, you can often rewrite your code in such a way that you can use more processors at the same time. This way, you can linearly scale the execution speed. **This type of concurrency is what we call parallelism**, and you can use it in Python too, despite the GIL.
+
+Not all algorithms can be made to run in parallel. It is impossible to parallelize a recursive algorithm, for example. But there’s almost always an alternative algorithm that can work in parallel just fine.
+
+There are two ways of using more processors:
+
+- Using multiple processors and/or cores within the same machine. In Python, we can do so with the **multiprocessing library.**
+- Using a network of computers to use many processors, spread over multiple machines. We call this **distributed computing.**
+[Python’s multiprocessing library](https://python.land/python-concurrency/python-multiprocessing), unlike the [Python threading library](https://python.land/python-concurrency/python-threads), _bypasses the Python Global Interpreter Lock_. _**It does so by actually spawning multiple instances of Python. Instead of threads taking turns within a single Python process, you now have multiple Python processes running multiple copies of your code at once.**_
+
+The multiprocessing library, in terms of usage, is very similar to the threading library. A question that might arise is: why should you even consider threading? You can guess the answer. _**Threading is ‘lighter’**_: it requires less memory since it only requires one running Python interpreter. Spawning new processes has its overhead as well. So if your code is I/O bound, threading is likely good enough and more efficient and lightweight.
+
+
+# PyPy
+
+You are probably using the reference implementation of Python, CPython. Most people do. It’s called CPython because it’s written in C. If you are sure your code is CPU bound, meaning it’s doing lots of calculations, you should look into [PyPy](https://www.pypy.org/), an alternative to CPython. It’s potentially a quick fix that doesn’t require you to change a single line of code.
+
+[PyPy](https://www.pypy.org/) claims that, on average, it is 4.4 times faster than CPython. It does so by using a technique called just-in-time compilation (JIT). Java and the .NET framework are other notable examples of JIT compilation. In contrast, CPython uses interpretation to execute your code. Although this offers a lot of flexibility, it’s also very slow.
+
+With JIT, your code is compiled while running the program. It combines the speed advantage of ahead-of-time compilation (used by languages like C and C++) with the flexibility of interpretation. Another advantage is that the JIT compiler can keep optimizing your code while it is running. The longer your code runs, the more optimized it will become.
+
+
+# Threading
+
+```python
+import threading
+import time
+
+def print_numbers(s):
+    for i in range(10):
+        time.sleep(0.5)
+        print(f"{s}: {i}")
+
+thread1 = threading.Thread(target=print_numbers, args=("Thread 1",))
+thread2 = threading.Thread(target=print_numbers, args=("Thread 2",))
+thread1.start()
+time.sleep(2)
+thread2.start()
+
+thread1.join()
+thread2.join()
+```
+
+```
+Output:
+
+Thread 1: 0
+Thread 1: 1
+Thread 1: 2
+Thread 1: 3
+Thread 2: 0
+Thread 1: 4
+Thread 2: 1
+Thread 1: 5
+Thread 2: 2
+Thread 1: 6
+Thread 2: 3
+Thread 1: 7
+Thread 2: 4
+Thread 1: 8
+Thread 2: 5
+Thread 1: 9
+Thread 2: 6
+Thread 2: 7
+Thread 2: 8
+Thread 2: 9
+```
+
+
+
+
+
+
+
+
+
+
+
 
 
 
