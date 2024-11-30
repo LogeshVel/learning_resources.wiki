@@ -3,7 +3,7 @@
 [Python Wiki](https://wiki.python.org/moin/GlobalInterpreterLock)
 > In CPython, the global interpreter lock, or GIL, is a mutex that protects access to Python objects, preventing multiple threads from executing Python bytecodes at once. The GIL prevents race conditions and ensures thread safety.
 
-The Global Interpreter Lock (GIL) is a mechanism in Python that allows only one thread to execute at a time in the interpreter. This lock is essential for memory safety in multi-threaded Python programs. However, it limits the effectiveness of [multithreading(https://www.scaler.com/topics/multithreading-in-Python/), especially in CPU-intensive tasks, as it prevents multiple threads from running in parallel on multiple cores. Understanding GIL is vital for Python developers, particularly in performance optimization and application architecture. Despite its limitations, GIL ensures simplicity and ease of use in Python's thread management, balancing performance with programming convenience.
+The Global Interpreter Lock (GIL) is a mechanism in Python that allows only one thread to execute at a time in the interpreter. This lock is essential for memory safety in multi-threaded Python programs. However, it limits the effectiveness of [multithreading](https://www.scaler.com/topics/multithreading-in-Python/), especially in CPU-intensive tasks, as it prevents multiple threads from running in parallel on multiple cores. Understanding GIL is vital for Python developers, particularly in performance optimization and application architecture. Despite its limitations, GIL ensures simplicity and ease of use in Python's thread management, balancing performance with programming convenience.
 
 ## Why Python Developers Use GIL?
 **What Problem did the GIL Solve?**
