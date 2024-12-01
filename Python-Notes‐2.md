@@ -230,6 +230,16 @@ Thread 2: 7
 Thread 2: 8
 Thread 2: 9
 ```
+
+## Get thread info
+
+To get thread name and thread id
+
+```python
+threading.current_thread().name
+threading.current_thread().ident
+```
+
 ---
 
 In Python's `threading` module, a **Lock** is a synchronization primitive used to prevent multiple threads from accessing shared resources simultaneously. This is crucial in multi-threaded programs to avoid race conditions and ensure data consistency.
