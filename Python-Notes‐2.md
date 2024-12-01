@@ -957,4 +957,74 @@ print(f"Final counter value: {counter}")
 - **Solution:** Use synchronization mechanisms like locks, semaphores, or thread-safe data structures to coordinate thread access to shared resources.
 - **Key Tip:** Minimize shared state and use proper synchronization to avoid unpredictable behavior in multi-threaded programs.
 
+---
+
+# Multiprocessing
+
+**Multiprocessing in Python** refers to a parallel execution framework that allows programs to execute multiple processes concurrently, leveraging multiple CPU cores. This is especially useful for CPU-bound tasks, where the Global Interpreter Lock (GIL) in Python can limit the performance of multithreaded programs.
+
+Python’s `multiprocessing` module provides a high-level interface to create and manage processes. It enables parallelism by creating separate processes for different tasks, bypassing the GIL and fully utilizing multicore processors.
+
+---
+
+### **Key Features of the `multiprocessing` Module:**
+1. **Process-Based Parallelism**:
+   - Each process has its own memory space, avoiding data corruption issues caused by shared memory.
+2. **Support for Multiple CPUs**:
+   - Takes advantage of multiple cores, making it ideal for CPU-intensive tasks.
+3. **Interprocess Communication (IPC)**:
+   - Provides tools like `Queue`, `Pipe`, and shared memory to enable communication between processes.
+4. **Process Synchronization**:
+   - Includes synchronization primitives like `Lock`, `Event`, `Semaphore`, and `Barrier`.
+
+---
+
+
+1. **Creating Processes**:
+   You can create a process using the `Process` class.
+   ```python
+   from multiprocessing import Process
+
+   def task(name):
+       print(f"Hello, {name}")
+
+   if __name__ == "__main__":
+       process = Process(target=task, args=("World",))
+       process.start()
+       process.join()
+   ```
+   **Output**: 
+   ```
+   Hello, World
+   ```
+
+**Advantages**:
+- Overcomes the GIL, enabling true parallelism for CPU-bound tasks.
+- Simplifies writing parallel programs compared to managing threads directly.
+- Ensures process isolation, reducing risks of shared memory corruption.
+
+**Disadvantages**:
+- Higher memory usage compared to threading since each process has its own memory space.
+- Overhead of inter-process communication.
+- Debugging can be harder due to separate memory spaces.
+
+---
+
+**When to Use Multiprocessing**:
+1. **CPU-Bound Tasks**:
+   - Tasks that involve heavy computations, such as matrix operations, scientific simulations, or image processing.
+2. **When GIL Becomes a Bottleneck**:
+   - Multiprocessing avoids the GIL, unlike threading.
+
+For tasks that are **I/O-bound**, consider using threading or asynchronous programming, as the GIL does not significantly impact I/O operations.
+
+
+
+
+
+
+
+
+
+
 
