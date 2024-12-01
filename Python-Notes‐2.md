@@ -7,7 +7,7 @@
 [Python Wiki](https://wiki.python.org/moin/GlobalInterpreterLock)
 > In CPython, the global interpreter lock, or GIL, is a mutex that protects access to Python objects, preventing multiple threads from executing Python bytecodes at once. The GIL prevents race conditions and ensures thread safety.
 
-The Global Interpreter Lock (GIL) is a mechanism in Python that allows only one thread to execute at a time in the interpreter. This lock is essential for memory safety in multi-threaded Python programs. However, it limits the effectiveness of [multithreading](https://www.scaler.com/topics/multithreading-in-Python/), especially in CPU-intensive tasks, as it prevents multiple threads from running in parallel on multiple cores. Understanding GIL is vital for Python developers, particularly in performance optimization and application architecture. Despite its limitations, GIL ensures simplicity and ease of use in Python's thread management, balancing performance with programming convenience.
+The Global Interpreter Lock (GIL) is a mechanism in Python that allows only one thread to execute at a time in the interpreter. This lock is essential for memory safety in multi-threaded Python programs. However, it limits the effectiveness of [multithreading](https://www.scaler.com/topics/multithreading-in-Python/), especially in CPU-intensive tasks, as it prevents multiple threads from running in parallel on multiple cores.
 
 ## Why Python Developers Use GIL?
 **What Problem did the GIL Solve?**
@@ -106,7 +106,7 @@ Despite its limitations, the Global Interpreter Lock (GIL) remains in Python due
 ### How to Deal with Python's GIL?
 Addressing the challenges posed by Python's Global Interpreter Lock (GIL) can be approached in a couple of effective ways:
 
-* **Using Multiprocessing**: A popular method to circumvent GIL limitations is through multiprocessing. By creating multiple processes instead of threads, each process operates with its own Python interpreter and memory space, thereby sidestepping the GIL. However, this approach should be used judiciously as processes are more resource-intensive than threads, and managing multiple processes can introduce significant overhead.
+* **Using Multiprocessing**: A popular method to circumvent GIL limitations is through multiprocessing. _**By creating multiple processes instead of threads, each process operates with its own Python interpreter and memory space, thereby sidestepping the GIL**_. However, this approach should be used judiciously as processes are more resource-intensive than threads, and managing multiple processes can introduce significant overhead.
 
 * **Choosing a Different Interpreter**: Python supports various interpreters, each with its own characteristics:
 
