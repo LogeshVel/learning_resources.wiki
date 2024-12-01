@@ -1,3 +1,7 @@
+
+![image](https://github.com/user-attachments/assets/d2973961-fab8-49ac-b9b6-1165439a1e7b)
+
+
 # GIL
 
 [Python Wiki](https://wiki.python.org/moin/GlobalInterpreterLock)
