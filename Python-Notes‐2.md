@@ -1,5 +1,5 @@
 
-![image](https://github.com/user-attachments/assets/d2973961-fab8-49ac-b9b6-1165439a1e7b)
+![image](https://github.com/user-attachments/assets/1e0539a4-c77b-4d56-8381-558022f43ac1)
 
 
 # GIL
