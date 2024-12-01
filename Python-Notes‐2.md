@@ -967,7 +967,7 @@ Python’s `multiprocessing` module provides a high-level interface to create an
 
 ---
 
-### **Key Features of the `multiprocessing` Module:**
+**Key Features of the `multiprocessing` Module:**
 1. **Process-Based Parallelism**:
    - Each process has its own memory space, avoiding data corruption issues caused by shared memory.
 2. **Support for Multiple CPUs**:
@@ -983,19 +983,42 @@ Python’s `multiprocessing` module provides a high-level interface to create an
 1. **Creating Processes**:
    You can create a process using the `Process` class.
    ```python
-   from multiprocessing import Process
+    import multiprocessing as mp
+    import os
+    import time
 
-   def task(name):
-       print(f"Hello, {name}")
+    def do_work():
+        time.sleep(2)
+        for i in range(1, 6):
+            print(f'{mp.current_process().name}:{os.getpid()} -> {i}')
 
-   if __name__ == "__main__":
-       process = Process(target=task, args=("World",))
-       process.start()
-       process.join()
+    def main():
+        p1 = mp.Process(name='Process 1', target=do_work)
+        p2 = mp.Process(name='Process 2', target=do_work)
+        p1.start()
+        p2.start()
+        p1.join()
+        p2.join()
+        
+    if __name__ == '__main__':
+        s = time.perf_counter()
+        main()
+        print(f'It takes {time.perf_counter()-s} secs')
+
    ```
    **Output**: 
    ```
-   Hello, World
+    Process 1:6324 -> 1
+    Process 1:6324 -> 2
+    Process 1:6324 -> 3
+    Process 1:6324 -> 4
+    Process 1:6324 -> 5
+    Process 2:6920 -> 1
+    Process 2:6920 -> 2
+    Process 2:6920 -> 3
+    Process 2:6920 -> 4
+    Process 2:6920 -> 5
+    It takes 2.2620684000003166 secs
    ```
 
 **Advantages**:
