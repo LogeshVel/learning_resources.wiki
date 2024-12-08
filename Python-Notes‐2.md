@@ -1041,10 +1041,165 @@ Python’s `multiprocessing` module provides a high-level interface to create an
 
 For tasks that are **I/O-bound**, consider using threading or asynchronous programming, as the GIL does not significantly impact I/O operations.
 
+---
+
+**To know how many cpu cores are there**
+```python
+import multiprocessing as mp
+print(mp.cpu_count())
+# Output
+# 8
+```
+
+## How to Use `multiprocessing.Pool`
+
+The `multiprocessing.Pool` in Python is a convenient way to parallelize tasks using multiple processes. It manages a pool of worker processes, allowing you to execute tasks concurrently.
 
 
+**1. Import the Library**
+```python
+from multiprocessing import Pool
+```
+
+**2. Define a Task Function**
+```python
+def square(x):
+    return x * x
+```
+
+**3. Create a Pool and Apply Tasks**
+- **`map()`**: Applies a function to all items in an iterable.
+- **`apply()`**: Applies a function to a single argument.
+- **`apply_async()`**: Same as `apply()`, but returns a result asynchronously.
+- **`starmap()`**: Like `map()`, but supports multiple arguments.
+
+```python
+if __name__ == "__main__":
+    with Pool(4) as p:  # Create a pool with 4 processes
+        
+        # Using map
+        numbers = [1, 2, 3, 4, 5]
+        results = p.map(square, numbers)
+        print("Results using map:", results)
+
+        # Using apply_async
+        result = p.apply_async(square, (10,))
+        print("Result using apply_async:", result.get())
+
+        # Using starmap (for functions with multiple arguments)
+        def multiply(x, y):
+            return x * y
+        
+        pairs = [(1, 2), (3, 4), (5, 6)]
+        results = p.starmap(multiply, pairs)
+        print("Results using starmap:", results)
+```
+
+Key Points:
+1. **Initialization**: Use `Pool(processes=n)` where `n` is the number of worker processes. If not specified, it defaults to the number of CPU cores.
+2. **Context Management**: Use `with Pool(...) as p` to ensure the pool is closed automatically.
+3. **Blocking vs Non-Blocking**:
+   - `map()` and `apply()` are blocking.
+   - `apply_async()` and `starmap_async()` are non-blocking, returning a result object that you can query later using `.get()`.
+
+Considerations:
+- Use `if __name__ == "__main__":` to prevent recursive process creation on Windows.
+- Ensure tasks are CPU-bound for maximum benefit, as I/O-bound tasks work better with `concurrent.futures.ThreadPoolExecutor`.
+
+## Multiple functions in Pool execution concurrently
+To run multiple functions concurrently using `multiprocessing.Pool`, you can use either:  
+
+1. **Submitting tasks with `apply_async()`**  
+2. **Combining `starmap()` or `map()` with a helper function**  
+3. **Using functools `partial()` and `map()` for the non-blocking execution
+
+---
+
+**Example 1: Using `apply_async()` for Multiple Functions**
+```python
+from multiprocessing import Pool
+
+# Define multiple functions
+def square(x):
+    return f"Square of {x}: {x * x}"
+
+def cube(x):
+    return f"Cube of {x}: {x * x * x}"
+
+if __name__ == "__main__":
+    with Pool(4) as pool:
+        # Run functions asynchronously
+        results = [
+            pool.apply_async(square, (5,)),
+            pool.apply_async(cube, (3,))
+        ]
+        
+        # Collect results
+        for result in results:
+            print(result.get())
+```
+
+---
+
+**Example 2: Using a Helper Function with `starmap()`**
+```python
+from multiprocessing import Pool
+
+# Define functions
+def process_function(func, x):
+    return func.__name__, func(x)
+
+def square(x):
+    return x * x
+
+def cube(x):
+    return x * x * x
+
+if __name__ == "__main__":
+    tasks = [(square, 4), (cube, 2), (square, 3), (cube, 5)]
+    
+    with Pool(4) as pool:
+        results = pool.starmap(process_function, tasks)
+        
+    for func_name, result in results:
+        print(f"{func_name} result: {result}")
+```
+
+3.**Using functools partial and map** for non-blocking execution
+
+```python
+from multiprocessing import Pool
+from functools import partial
+import time
 
 
+def func_a(a):
+    time.sleep(2)
+    return a
+
+def func_b(a, b):
+    time.sleep(2)
+    return a, b
+
+def map_func(func):
+    return func()
+
+if __name__ == "__main__":
+    s = time.perf_counter()
+    with Pool() as pool:
+        a = partial(func_a, "A")
+        b = partial(func_b, "A", "B")
+
+        res = pool.map(map_func, [a, b])
+        print(res)
+    print(f"Time: {time.perf_counter()-s} sec")
+```
+
+```
+Output
+['A', ('A', 'B')]
+Time: 2.662100499999724 sec
+```
 
 
 
