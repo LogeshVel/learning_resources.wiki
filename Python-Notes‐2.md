@@ -1222,6 +1222,33 @@ Output
 Time: 2.662100499999724 sec
 ```
 
+## Data sharing issue in multiprocessing
+
+In multiprocessing, each process has its own memory. Process do not share memory. Each process has its own space of memory. So what we expect will not be the answer for the following code.
+
+```python
+from multiprocessing import Process
+
+l = [0]
+
+def func():
+    global l
+    l.extend([1,2,3])
+    print('Data inside func: ', l)
+
+if __name__ == "__main__":
+    p1 = Process(target=func)
+    p1.start()
+    p1.join()
+    print('Data in main', l)
+```
+Output
+```
+Data inside func:  [0, 1, 2, 3]
+Data in main [0]
+```
+
+
 
 
 
