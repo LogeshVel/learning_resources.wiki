@@ -1118,51 +1118,72 @@ To run multiple functions concurrently using `multiprocessing.Pool`, you can use
 **Example 1: Using `apply_async()` for Multiple Functions**
 ```python
 from multiprocessing import Pool
+import time
 
-# Define multiple functions
-def square(x):
-    return f"Square of {x}: {x * x}"
+def a(x):
+    time.sleep(2)
+    return x
 
-def cube(x):
-    return f"Cube of {x}: {x * x * x}"
+def b(x):
+    time.sleep(2)
+    return x
 
 if __name__ == "__main__":
+    s = time.perf_counter()
+    
     with Pool(4) as pool:
-        # Run functions asynchronously
-        results = [
-            pool.apply_async(square, (5,)),
-            pool.apply_async(cube, (3,))
-        ]
+        res1 = pool.apply_async( a, args=('A', ))
+        res2 = pool.apply_async( b, args=('B', ))
+        print(res1.get())
+        print(res2.get())
         
-        # Collect results
-        for result in results:
-            print(result.get())
+    print(f"Time: {time.perf_counter()-s} sec")
 ```
+Output
+```
+A
+B
+Time: 2.416869699999552 sec
+```
+
 
 ---
 
 **Example 2: Using a Helper Function with `starmap()`**
 ```python
 from multiprocessing import Pool
+import time
 
 # Define functions
 def process_function(func, x):
     return func.__name__, func(x)
 
-def square(x):
-    return x * x
+def a(x):
+    time.sleep(2)
+    return x
 
-def cube(x):
-    return x * x * x
+def b(x):
+    time.sleep(2)
+    return x
 
 if __name__ == "__main__":
-    tasks = [(square, 4), (cube, 2), (square, 3), (cube, 5)]
+    s = time.perf_counter()
+    tasks = [(a, 4), (b, 2), (a, 3), (b, 5)]
     
     with Pool(4) as pool:
         results = pool.starmap(process_function, tasks)
         
     for func_name, result in results:
         print(f"{func_name} result: {result}")
+    print(f"Time: {time.perf_counter()-s} sec")
+```
+Output
+```
+a result: 4
+b result: 2
+a result: 3
+b result: 5
+Time: 2.424494899999445 sec
 ```
 
 3.**Using functools partial and map** for non-blocking execution
