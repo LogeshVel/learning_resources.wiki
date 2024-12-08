@@ -1248,9 +1248,105 @@ Data inside func:  [0, 1, 2, 3]
 Data in main [0]
 ```
 
+To overcome this issue we have two options
+1. Pipes
+2. Queues
+
+### Pipes
+
+In **multiprocessing** in Python, a **Pipe** is a method for two-way communication between processes. It provides a way to send and receive data between processes in a multiprocessing environment. 
+
+**How It Works**
+- A pipe is created using `multiprocessing.Pipe()`, which returns two connection objects: `conn1` and `conn2`. 
+- Data sent through one connection can be received from the other.
+
+---
+
+**Example: Using Pipe in Multiprocessing**
+
+```python
+from multiprocessing import Process, Pipe
+
+# Function to run in a child process
+def worker(conn):
+    conn.send("Hello from child process!")
+    conn.close()
+
+if __name__ == "__main__":
+    # Create a Pipe
+    parent_conn, child_conn = Pipe()
+
+    # Start a process
+    p = Process(target=worker, args=(child_conn,))
+    p.start()
+
+    # Receive data from the child process
+    print("Received:", parent_conn.recv())
+
+    p.join()
+```
+
+---
+
+**Key Points**
+1. **Bidirectional Communication**: By default, `Pipe()` creates a bidirectional pipe.
+2. **Duplex Control**: Use `Pipe(duplex=False)` for one-way communication.
+3. **Data Types**: Pipes can send and receive picklable objects (e.g., strings, numbers, lists).
+
+---
+
+**When to Use Pipe vs Queue**
+- **Pipe**: Simple and suitable for two processes.
+- **Queue**: Better for multiple processes and complex data sharing. It's thread- and process-safe.
+
+---
+
+A **sentinel value** is a special value used to signal the end of a process, data stream, or loop. It acts as a marker that indicates no more data is expected or that a special condition has been reached.
+
+**Why Use a Sentinel Value?**
+
+_End of Data_: To mark the end of data in a stream or loop.
+_Termination Signal_: To signal processes or threads to stop working.
+_Default Indicator_: To represent a value that cannot be confused with valid data.
 
 
+In multiprocessing, a **sentinel value** can be used to signal when a process should stop processing data. This is particularly useful when using Pipe for inter-process communication.
 
+```python
+from multiprocessing import Process, Pipe
 
+# Define a sentinel value
+SENTINEL = "STOP" # can be anything but it should not be a confused with the valid data that can be processed.
+
+# Worker function
+def worker(conn):
+    while True:
+        data = conn.recv()  # Receive data from the main process
+        if data == SENTINEL:
+            print("Worker received the sentinel value, terminating.")
+            break
+        print(f"Worker received: {data}")
+    conn.close()
+
+if __name__ == "__main__":
+    # Create a Pipe
+    parent_conn, child_conn = Pipe()
+
+    # Start a worker process
+    p = Process(target=worker, args=(child_conn,))
+    p.start()
+
+    # Send some data
+    parent_conn.send("Task 1")
+    parent_conn.send("Task 2")
+    parent_conn.send("Task 3")
+
+    # Send the sentinel value to terminate the worker
+    parent_conn.send(SENTINEL)
+
+    # Wait for the process to finish
+    p.join()
+    print("Main process finished.")
+```
 
 
