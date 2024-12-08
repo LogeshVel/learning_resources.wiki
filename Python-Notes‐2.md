@@ -1348,5 +1348,8 @@ if __name__ == "__main__":
     p.join()
     print("Main process finished.")
 ```
+**Key Considerations**
 
+- _Unique Choice_: Ensure the sentinel value is distinct and cannot be confused with valid data.
+- _Type Selection_: Common sentinel values include None, -1, "", float('inf'), or custom objects.
 
