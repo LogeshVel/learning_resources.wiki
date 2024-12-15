@@ -254,14 +254,14 @@ The primary purpose of a lock is to ensure **mutual exclusion**: only one thread
 
 ---
 
-## **How Locks Work**
+**How Locks Work**
 1. A thread **acquires** the lock using the `acquire()` method.
 2. While the lock is held, no other thread can acquire it. If a thread attempts to acquire an already-held lock, it will block until the lock is released.
 3. The thread **releases** the lock using the `release()` method.
 
 ---
 
-## **Using Locks in Python**
+**Using Locks in Python**
 
 Here’s a simple example:
 
@@ -293,7 +293,7 @@ thread2.join()
 print(f"Final counter value: {counter}")
 ```
 
-### **Key Points in the Example:**
+**Key Points in the Example:**
 1. **Shared Resource (`counter`):** The `counter` variable is accessed and modified by multiple threads.
 2. **Lock Usage:**
    - The `with lock:` statement acquires the lock at the beginning of the block and releases it at the end, ensuring that only one thread modifies `counter` at a time.
@@ -302,8 +302,8 @@ print(f"Final counter value: {counter}")
 
 ---
 
-## **Methods of a Lock**
-### 1. **`acquire(blocking=True, timeout=-1)`**
+**Methods of a Lock**
+1. **`acquire(blocking=True, timeout=-1)`**
    - Acquires the lock.
    - Parameters:
      - `blocking` (default `True`): If `True`, the thread will block until the lock is available. If `False`, the thread will return immediately if the lock is unavailable.
@@ -321,7 +321,7 @@ print(f"Final counter value: {counter}")
        print("Could not acquire lock.")
    ```
 
-### 2. **`release()`**
+2. **`release()`**
    - Releases the lock.
    - A thread that has acquired the lock must release it; otherwise, other threads cannot proceed.
 
@@ -359,7 +359,7 @@ recursive_function(3)
 
 ---
 
-## **Common Pitfalls**
+**Common Pitfalls**
 1. **Deadlocks:**
    - Occurs when two or more threads are waiting for each other to release locks.
    - Example of a deadlock:
@@ -395,7 +395,7 @@ recursive_function(3)
 
 ---
 
-## **Best Practices**
+**Best Practices**
 1. Use **`with`** for lock acquisition and release to avoid errors:
    ```python
    with lock:
