@@ -2570,3 +2570,32 @@ Pickle supports multiple protocols:
 2. **Cross-Version Compatibility:** Pickled data may not always be compatible across Python versions, especially if the data involves custom objects.
 3. **Alternatives:** For safer or cross-language serialization, consider using **JSON**, **MessagePack**, or **Protobuf**.
 
+# NOQA
+
+In Python, # noqa is a comment directive that tells linters and code style checkers like flake8 and pycodestyle to ignore any errors or warnings on that particular line.
+
+```python
+x = 1+2  # noqa
+```
+Specific error codes:
+You can also specify which specific error codes you want to ignore:
+```python
+x = 1+2  # noqa: E226
+```
+
+**When to use it:**
+- When you have a good reason to deviate from PEP8:
+
+Sometimes, adhering strictly to style rules can make your code less readable. In such cases, you can use # noqa to suppress the warning.
+
+- When dealing with third-party code:
+
+If you're using a library that doesn't follow PEP8, you can use # noqa to avoid getting flooded with warnings.
+
+- Temporary fixes:
+
+If you need a quick fix that doesn't follow PEP8, you can use # noqa as a temporary solution until you can refactor the code properly.
+
+
+
+
