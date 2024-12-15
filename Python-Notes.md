@@ -6,9 +6,7 @@ In Python, an **`enum`** (short for "enumeration") is a class that defines a set
 
 Enums are defined using the `Enum` class from the `enum` module, introduced in Python 3.4.
 
----
-
-### Why Use Enums?
+Why Use Enums?
 - **Readability:** Replace magic numbers or strings with meaningful names.
 - **Immutability:** Enum members are constant and cannot be changed.
 - **Type Safety:** Prevents invalid values from being used.
@@ -16,7 +14,7 @@ Enums are defined using the `Enum` class from the `enum` module, introduced in P
 
 ---
 
-### Syntax
+Syntax
 To create an enum, subclass the `Enum` class:
 ```python
 from enum import Enum
@@ -29,7 +27,7 @@ class Color(Enum):
 
 ---
 
-### Key Features
+Key Features
 
 1. **Accessing Enum Members**
    Enum members can be accessed by name or value:
@@ -84,7 +82,7 @@ class Color(Enum):
     ```
 ---
 
-### Example: Days of the Week
+Example: Days of the Week
 ```python
 from enum import Enum
 
@@ -108,7 +106,7 @@ for day in Weekday:
 
 ---
 
-### Advanced Features
+Advanced Features
 
 1. **Auto Value Generation**
    Use `auto()` to automatically assign values:
@@ -158,7 +156,7 @@ for day in Weekday:
 
 ---
 
-### Practical Use Cases
+Practical Use Cases
 1. **State Machines:**
    ```python
    class TrafficLight(Enum):
@@ -186,7 +184,7 @@ for day in Weekday:
 
 ---
 
-### Limitations
+Limitations
 - Enum members are immutable once defined.
 - Enums cannot have duplicate names, but duplicate values are allowed with a special decorator (`@unique`).
 
@@ -196,10 +194,9 @@ In Python, enums can have **duplicate values**, but **duplicate names are not al
 
 ---
 
-### Example 1: Duplicate Names Are Not Allowed
+Example 1: Duplicate Names Are Not Allowed
 If you define two members with the same name in an enum, Python will raise a `SyntaxError`.
 
-#### Code:
 ```python
 from enum import Enum
 
@@ -212,15 +209,15 @@ class Color(Enum):
 # SyntaxError: duplicate member 'RED' in <enum 'Color'>
 ```
 
-#### Explanation:
+Explanation:
 - Enum member names (like `RED`) must be unique. The enum cannot have two members with the same name, as this would cause ambiguity.
 
 ---
 
-### Example 2: Duplicate Values Are Allowed
+Example 2: Duplicate Values Are Allowed
 By default, enums allow different members to share the **same value**. When this happens, only the first member with that value is considered the "canonical" name, and others become **aliases**.
 
-#### Code:
+
 ```python
 from enum import Enum
 
@@ -242,16 +239,15 @@ for color in Color:
 # Color.GREEN
 ```
 
-#### Explanation:
+Explanation:
 - `Color.BLUE` is an alias for `Color.RED` because they share the same value (`1`).
 - When iterating over `Color`, only the first occurrence (`Color.RED`) is included.
 
 ---
 
-### Enforcing Unique Values with `@unique`
+Enforcing Unique Values with `@unique`
 To prevent duplicate values in an enum, use the `@unique` decorator from the `enum` module. This decorator raises a `ValueError` if duplicate values are found.
 
-#### Code:
 ```python
 from enum import Enum, unique
 
@@ -265,16 +261,16 @@ class Color(Enum):
 # ValueError: duplicate values found in <enum 'Color'>: BLUE -> RED
 ```
 
-#### Explanation:
+Explanation:
 - The `@unique` decorator ensures that no two members of the enum have the same value.
 - If duplicate values are present, a `ValueError` is raised at runtime.
 
 ---
 
-### When to Allow Duplicate Values
+When to Allow Duplicate Values
 Allowing duplicate values (aliases) is useful when you want multiple names for the same constant for backward compatibility or clarity.
 
-#### Example with Aliases:
+Example with Aliases:
 ```python
 from enum import Enum
 
@@ -294,7 +290,7 @@ Here:
 
 ---
 
-### Summary
+Summary
 - **Duplicate Names:** Not allowed; causes a `SyntaxError`.
 - **Duplicate Values:** Allowed by default; creates aliases.
 - **Enforcing Unique Values:** Use `@unique` to ensure no duplicate values exist in the enum.
@@ -303,13 +299,13 @@ The `auto()` function in Python's `enum` module is used to automatically assign 
 
 ---
 
-### Default Behavior of `auto()`
+Default Behavior of `auto()`
 
 When used without customization, `auto()` generates values as follows:
 - The first member gets the value `1`.
 - Subsequent members are assigned incrementing integer values (`2`, `3`, and so on).
 
-#### Example:
+Example:
 ```python
 from enum import Enum, auto
 
@@ -325,11 +321,11 @@ print(Color.BLUE.value)   # Output: 3
 
 ---
 
-### How It Works Internally
+How It Works Internally
 
 When `auto()` is used, the `Enum` class calls the `_generate_next_value_` method to compute the value for each member. The default implementation generates an incrementing integer starting from `1`.
 
-#### Default `_generate_next_value_`:
+Default `_generate_next_value_`:
 ```python
 def _generate_next_value_(name, start, count, last_values):
     return count + start
@@ -344,11 +340,11 @@ For the first member, `count = 0` and `start = 1`, so `1 + 0 = 1`.
 
 ---
 
-### Customizing `auto()` Behavior
+Customizing `auto()` Behavior
 
 You can override `_generate_next_value_` in your custom enum class to generate values other than sequential integers. This allows more flexibility, such as generating strings, tuples, or custom sequences.
 
-#### Example 1: Custom Sequential Values
+Example 1: Custom Sequential Values
 Generate multiples of `10`:
 ```python
 from enum import Enum, auto
@@ -369,7 +365,7 @@ print(Scale.HIGH.value)    # Output: 30
 
 ---
 
-#### Example 2: Use Enum Member Names as Values
+Example 2: Use Enum Member Names as Values
 Make `auto()` assign the enum member name as its value (as a string):
 ```python
 from enum import Enum, auto
@@ -390,7 +386,7 @@ print(Animal.BIRD.value)  # Output: BIRD
 
 ---
 
-#### Example 3: Generate Tuples
+Example 3: Generate Tuples
 Assign tuples with a counter and the name:
 ```python
 from enum import Enum, auto
@@ -411,7 +407,7 @@ print(Status.COMPLETED.value)    # Output: (3, 'COMPLETED')
 
 ---
 
-### Summary of `auto()`:
+Summary of `auto()`:
 1. **Default Behavior:** Sequential integers starting from `1`.
 2. **Custom Behavior:** You can override `_generate_next_value_` to define custom value generation logic.
 3. **Common Use Cases:** 
@@ -520,7 +516,7 @@ x = 10
 result = eval("x + 5")  # result will be 15
 ```
 
-## Why Do We Need eval()?
+**Why Do We Need eval()?**
 
 eval() can be useful in situations where:
 
@@ -530,7 +526,7 @@ Example: In interactive interpreters or applications where users can provide inp
 Example: Custom formula calculations or user-defined mathematical expressions in applications.
 - Shortcuts for Prototyping: It can simplify certain dynamic code requirements during the prototyping phase.
 
-## Risks and Considerations
+Risks and Considerations
 eval() can be extremely dangerous if not used carefully, especially with untrusted input, due to the following reasons:
 
 - Security Vulnerability: It can execute arbitrary code, leading to severe consequences like data leaks or system compromise.
@@ -540,7 +536,7 @@ eval("__import__('os').system('rm -rf /')")  # Example of malicious code.
 - Unintended Side Effects: It can alter program state, delete files, or perform unintended operations.
 - Performance Overhead: Parsing and executing strings dynamically is slower than native code execution.
 
-## Example of Safe eval() Usage
+**Example of Safe eval() Usage**
 ```python
 allowed_globals = {"__builtins__": None}
 allowed_locals = {"x": 10, "y": 20}
@@ -553,7 +549,7 @@ except Exception as e:
     print(f"Error: {e}")
 ```
 
-### Use Alternatives When Possible
+**Use Alternatives When Possible**
 
 Use ast.literal_eval() for evaluating strings containing only literals (numbers, strings, tuples, lists, etc.). It is safer than eval().
 
@@ -597,7 +593,7 @@ exec(code)
 print(result)  # Output: 30
 ```
 
-## Why Do We Need exec()?
+**Why Do We Need exec()?**
 exec() is useful in situations where:
 
 - Dynamic Code Execution: You need to run dynamically generated or loaded Python code.
@@ -606,12 +602,12 @@ Example: Executing a Python script stored in a database or user-provided script.
 Example: Plugins or runtime scripting for applications.
 - Prototyping and Testing: Allows for quick testing of dynamically generated Python code.
 
-## Best Practices for Using exec()
+**Best Practices for Using exec()**
 
 - Avoid Untrusted Input: Never pass unvalidated user input to ```exec()```.
 - Use a Restricted Environment: Limit access to sensitive resources using controlled ```globals``` and ```locals```. Disable built-in functions by passing ```{"__builtins__": None}```.
 
-## Limitations of exec()
+**Limitations of exec()**
 
 - Lack of Isolation: Code executed with exec() runs in the same interpreter, affecting or being affected by global and local states.
 
@@ -621,7 +617,7 @@ Example: Plugins or runtime scripting for applications.
 
 - No Return Value: Unlike ```eval()```, which returns the result of the expression, ```exec()``` returns ```None```. Any results must be extracted via the ```locals``` or ```globals``` dictionaries.
 
-## How to Overcome the Limitations
+**How to Overcome the Limitations**
 
 - Restricted Execution Environment: Use restricted globals and locals to control variable and resource access.
 
@@ -638,7 +634,7 @@ exec(compiled_code)
 print(result)  # Output: 30
 ```
 
-## Safe Example of exec() Usage
+**Safe Example of exec() Usage**
 
 ```python
 safe_globals = {"__builtins__": None}
@@ -656,12 +652,12 @@ except Exception as e:
 
 ## When to Use exec() vs eval()
 
-### Use eval() when:
+**Use eval() when:**
 
 You need to evaluate a single Python expression and return its value.
 Example: ```result = eval("x + y", {"x": 10, "y": 20})```
 
-### Use exec() when:
+**Use exec() when:**
 
 You need to execute more complex or multi-line Python code, such as loops, function definitions, or imports.
 
@@ -709,7 +705,7 @@ obj3 = obj1
 print(obj1 == obj3)  # Output: True (same object in memory)
 ```
 
-## How to Customize Equality Behavior
+**How to Customize Equality Behavior**
 
 To customize equality comparison, you can implement the __eq__ method in your class. This allows you to define specific rules for comparing instances based on their attributes or other logic.
 
@@ -731,7 +727,7 @@ print(obj1 == obj2)  # Output: True (values are equal)
 print(obj1 == obj3)  # Output: False (values are different)
 ```
 
-### Key Points to Remember
+**Key Points to Remember**
 
 - Default Behavior:
 
@@ -756,21 +752,21 @@ Lookups in Python's `dict` are incredibly fast because of its underlying **hash 
 
 ---
 
-### **1. Hash Table Basics**
+**1. Hash Table Basics**
 
 A **hash table** is the data structure behind Python’s `dict`. It:
 - Maps keys to values using **hashing**.
 - Organizes data in an array-like structure where each index is a "bucket."
 - Uses a **hash function** to calculate an index based on the key.
 
-#### Key Terms:
+**Key Terms:**
 - **Hash Function**: Computes a hash value for a key. Python uses the built-in `hash()` function for this.
 - **Bucket**: A slot in the hash table where key-value pairs are stored.
 - **Collision**: When two different keys produce the same hash value, requiring additional logic to distinguish them.
 
 ---
 
-### **2. Anatomy of a Python Dictionary**
+**2. Anatomy of a Python Dictionary**
 
 - A `dict` is backed by a **dynamic array** of fixed-size slots.
 - Each slot holds:
@@ -782,11 +778,11 @@ A **hash table** is the data structure behind Python’s `dict`. It:
 
 ---
 
-### **3. The Lookup Process**
+**3. The Lookup Process**
 
 Let’s break down how Python finds the value for a given key in a `dict`:
 
-#### **Step 1: Compute the Hash**
+**Step 1: Compute the Hash**
 - Python calls the `hash()` function on the key to compute its hash value.
 - Example:
   ```python
@@ -794,29 +790,29 @@ Let’s break down how Python finds the value for a given key in a `dict`:
   hash_value = hash(key)  # Example output: 123456789
   ```
 
-#### **Step 2: Map the Hash to a Bucket Index**
+**Step 2: Map the Hash to a Bucket Index**
 - The hash value is converted to a bucket index using the **modulo operation**:
   ```python
   index = hash_value % len(hash_table)
   ```
 - This ensures the hash value fits within the size of the hash table.
 
-#### **Step 3: Probe the Bucket**
+**Step 3: Probe the Bucket**
 - Python looks at the computed index in the hash table.
 - If the bucket contains the hash, key, and value, and the key matches, the lookup succeeds.
 
-#### **Step 4: Handle Collisions**
+**Step 4: Handle Collisions**
 - If there’s a collision (two keys hash to the same index), Python resolves it:
   - Python uses **open addressing with probing**:
     - It probes subsequent buckets (linear, quadratic, or another strategy) to find an empty or matching slot.
   - During probing, Python compares the hash and key (`__eq__`) to ensure it matches the desired key.
 
-#### **Step 5: Return the Value**
+**Step 5: Return the Value**
 - Once the correct key is found, Python retrieves the associated value.
 
 ---
 
-### **4. Example Walkthrough**
+**4. Example Walkthrough**
 
 ```python
 # Create a dictionary
@@ -850,7 +846,7 @@ key = "name"
 
 ---
 
-### **5. Handling Key Errors**
+**5. Handling Key Errors**
 
 If the key doesn’t exist:
 - Python probes the hash table as described but doesn’t find the key.
@@ -863,9 +859,9 @@ my_dict["age"]  # Raises KeyError
 
 ---
 
-### **6. Hash Collisions and Probing**
+**6. Hash Collisions and Probing**
 
-#### **What is a Collision?**
+**What is a Collision?**
 - Two distinct keys may produce the same hash value.
 - Example:
   ```python
@@ -874,27 +870,27 @@ my_dict["age"]  # Raises KeyError
   hash(key1) == hash(key2)  # Possible, though rare
   ```
 
-#### **Collision Resolution in Python**
+**Collision Resolution in Python**
 - Python resolves collisions using **open addressing**:
   - It searches for the next available bucket when a collision occurs.
 
 ---
 
-### **7. Hash Table Resizing**
+**7. Hash Table Resizing**
 
 When the dictionary grows too full, Python resizes the hash table to maintain efficiency.
 
-#### **Resizing Process**:
+**Resizing Process**:
 1. A new, larger hash table is allocated (typically double the size).
 2. All existing key-value pairs are rehashed and moved to the new table.
 3. This ensures lookups remain fast.
 
-#### **Load Factor**:
+**Load Factor**:
 - Python resizes the hash table when the load factor (ratio of items to table size) exceeds a threshold (usually ~2/3 full).
 
 ---
 
-### **8. Efficiency**
+**8. Efficiency**
 
 - **Best Case**:
   - Lookup, insertion, and deletion are `O(1)` on average.
@@ -903,7 +899,7 @@ When the dictionary grows too full, Python resizes the hash table to maintain ef
 
 ---
 
-### **9. Advantages of Python's Dict Implementation**
+**9. Advantages of Python's Dict Implementation**
 
 1. **Speed**:
    - Lookups, insertions, and deletions are incredibly fast on average (`O(1)`).
@@ -916,7 +912,7 @@ When the dictionary grows too full, Python resizes the hash table to maintain ef
 
 ---
 
-### **Summary of Lookup Workflow**
+**Summary of Lookup Workflow**
 
 1. Compute the hash of the key using `hash()`.
 2. Map the hash to a bucket index using `hash % table_size`.
@@ -926,13 +922,13 @@ When the dictionary grows too full, Python resizes the hash table to maintain ef
 
 This design makes Python's `dict` one of the most efficient and versatile data structures for key-value storage.
 
-### **Why Use `hash % table_size` to Map to a Bucket Index?**
+**Why Use `hash % table_size` to Map to a Bucket Index?**
 
 The `%` operator (modulo) is used in hash table implementations to ensure that a hash value is mapped to a valid index within the bounds of the hash table. This approach, known as **modulo hashing**, is both simple and effective for distributing keys across buckets. Let’s break it down in detail:
 
 ---
 
-### **1. Why Do We Need to Map Hash Values to Buckets?**
+**1. Why Do We Need to Map Hash Values to Buckets?**
 
 The `hash()` function in Python generates a large integer (possibly negative) based on the key. However:
 - The hash table (an array-like structure) has a finite size, typically much smaller than the range of possible hash values.
@@ -943,7 +939,7 @@ The challenge:
 
 ---
 
-### **2. How Modulo Operation Helps**
+**2. How Modulo Operation Helps**
 
 The modulo operator `%` computes the remainder of a division. When applied to a hash value:
 
@@ -958,33 +954,33 @@ index = hash_value % table_size
 
 ---
 
-### **3. Why Modulo Specifically?**
+**3. Why Modulo Specifically?**
 
-#### **Uniform Distribution**
+**Uniform Distribution**
 - Modulo distributes hash values uniformly across the available buckets, minimizing clustering.
 - Even if the hash values are large or arbitrary, `% table_size` ensures a fair spread of keys.
 
-#### **Efficiency**
+**Efficiency**
 - The modulo operation is computationally inexpensive, making it ideal for real-time lookups.
 - It avoids more complex or slower methods of mapping hash values to indices.
 
-#### **Wrap-Around Behavior**
+**Wrap-Around Behavior**
 - Modulo inherently "wraps around" the range of possible indices. For example:
   - If `table_size = 8`, valid indices are `[0, 1, 2, 3, 4, 5, 6, 7]`. Any hash value is reduced into this range.
 
 ---
 
-### **4. An Example Walkthrough**
+**4. An Example Walkthrough**
 
 Let’s consider a hash table with 8 buckets (`table_size = 8`):
 
-#### Keys and Their Hash Values
+Keys and Their Hash Values
 ```python
 keys = ["apple", "banana", "cherry"]
 hash_values = [hash("apple"), hash("banana"), hash("cherry")]
 ```
 
-#### Calculating Bucket Indexes
+Calculating Bucket Indexes
 ```python
 bucket_indices = [hash(key) % 8 for key in keys]
 ```
@@ -1001,14 +997,14 @@ The modulo operation maps these to indices:
 
 ---
 
-### **5. Why Not Use Other Methods Instead of Modulo?**
+**5. Why Not Use Other Methods Instead of Modulo?**
 
-#### **Direct Hash Value**
+**Direct Hash Value**
 Using the raw hash value as the index would not work because:
 - Hash values can be arbitrarily large (or negative), so they would exceed the bounds of the table.
 - It would lead to excessive memory usage if the table had to accommodate all possible hash values.
 
-#### **Multiplication or Bitwise Operations**
+**Multiplication or Bitwise Operations**
 While alternatives like multiplication or bitwise masking are also used in some hash table implementations (e.g., power-of-2 sizes), modulo is straightforward and versatile. However:
 - **Bitwise AND (`&`)** can replace `%` if the table size is a power of 2 (e.g., `table_size = 8`):
   ```python
@@ -1018,7 +1014,7 @@ While alternatives like multiplication or bitwise masking are also used in some 
 
 ---
 
-### **6. Limitations of Modulo Hashing**
+**6. Limitations of Modulo Hashing**
 
 1. **Clustering**
    - If `table_size` is poorly chosen (e.g., not a prime number), certain patterns in hash values can cause uneven bucket distribution (e.g., many keys end up in the same bucket).
@@ -1029,7 +1025,7 @@ While alternatives like multiplication or bitwise masking are also used in some 
 
 ---
 
-### **7. A Deeper Dive into Python’s Implementation**
+**7. A Deeper Dive into Python’s Implementation**
 
 Python’s dictionary implementation is slightly more sophisticated:
 - Instead of directly using `hash % table_size`, Python uses additional techniques (like a mask for power-of-2 table sizes) to improve performance and minimize clustering.
@@ -1037,7 +1033,7 @@ Python’s dictionary implementation is slightly more sophisticated:
 
 ---
 
-### **8. Summary**
+**8. Summary**
 
 Using `hash % table_size` ensures:
 1. **Index Validity**: The resulting index is always within the bounds of the hash table.
@@ -1054,7 +1050,7 @@ Yes, exactly! When storing a key-value pair in a Python dictionary, the same **h
 
 ---
 
-### **1. Storing a Key-Value Pair in a Python Dictionary**
+**1. Storing a Key-Value Pair in a Python Dictionary**
 
 Suppose you want to store a key-value pair like this:
 
@@ -1062,7 +1058,7 @@ Suppose you want to store a key-value pair like this:
 my_dict["name"] = "Alice"
 ```
 
-#### **Step-by-Step Process**
+**Step-by-Step Process**
 
 1. **Compute the Hash of the Key**
    - Python computes the hash of the key using the `hash()` function.
@@ -1092,7 +1088,7 @@ my_dict["name"] = "Alice"
 
 ---
 
-### **2. Example Walkthrough**
+**2. Example Walkthrough**
 
 Let’s store multiple key-value pairs in a dictionary:
 
@@ -1103,7 +1099,7 @@ my_dict["age"] = 25
 my_dict["city"] = "New York"
 ```
 
-#### Key-Value Pair: `"name": "Alice"`
+Key-Value Pair: `"name": "Alice"`
 
 1. **Compute the Hash**:
    ```python
@@ -1121,7 +1117,7 @@ my_dict["city"] = "New York"
 
 ---
 
-#### Key-Value Pair: `"age": 25`
+Key-Value Pair: `"age": 25`
 
 1. **Compute the Hash**:
    ```python
@@ -1139,7 +1135,7 @@ my_dict["city"] = "New York"
 
 ---
 
-#### Key-Value Pair: `"city": "New York"`
+Key-Value Pair: `"city": "New York"`
 
 1. **Compute the Hash**:
    ```python
@@ -1157,11 +1153,11 @@ my_dict["city"] = "New York"
 
 ---
 
-### **3. Handling Collisions While Storing**
+**3. Handling Collisions While Storing**
 
 When two keys produce the same hash value or map to the same index, Python uses **collision resolution techniques** to ensure that both key-value pairs can coexist.
 
-#### **Collision Example**
+**Collision Example**
 
 If we add a new key `"job"` with `hash("job") = 123456789`, it would map to the same index as `"name"` (`index = 5`).
 
@@ -1173,7 +1169,7 @@ If we add a new key `"job"` with `hash("job") = 123456789`, it would map to the 
 
 ---
 
-### **4. Why Hash Calculation Happens Both During Storage and Lookup**
+**4. Why Hash Calculation Happens Both During Storage and Lookup**
 
 The same hashing and modulo operation are used for **both storage and lookup** to ensure consistency:
 - **During Storage**: The hash and modulo calculation determine the bucket where the key-value pair is stored.
@@ -1183,7 +1179,7 @@ This consistency is key to the efficiency of hash tables.
 
 ---
 
-### **5. Dynamic Resizing of the Hash Table**
+**5. Dynamic Resizing of the Hash Table**
 
 When the dictionary becomes too full:
 1. Python allocates a larger hash table (usually doubling its size).
@@ -1195,7 +1191,7 @@ This resizing ensures that:
 
 ---
 
-### **6. Summary**
+**6. Summary**
 
 - **During Storage**:
   1. Compute the hash of the key.
@@ -1212,7 +1208,7 @@ When two keys hash to the same index due to a **hash collision** (i.e., differen
 
 ---
 
-### **1. Storing Key-Value Pairs with Collisions**
+**1. Storing Key-Value Pairs with Collisions**
 
 #### Example Scenario:
 - Hash table size (`table_size`) = 8.
@@ -1226,7 +1222,7 @@ When two keys hash to the same index due to a **hash collision** (i.e., differen
 
 ---
 
-#### **How Python Resolves the Collision During Storage:**
+**How Python Resolves the Collision During Storage:**
 
 1. **Detect the Collision:**
    - When trying to store `key 2`, Python finds bucket `3` already occupied (by `key 1`).
@@ -1241,13 +1237,13 @@ When two keys hash to the same index due to a **hash collision** (i.e., differen
 
 ---
 
-### **2. Retrieving Key-Value Pairs After a Collision**
+**2. Retrieving Key-Value Pairs After a Collision**
 
 Now, when retrieving `key 2`, Python must locate it despite the collision. The process involves **probing again** to find the correct key.
 
 ---
 
-#### **How Python Resolves Collisions During Retrieval:**
+**How Python Resolves Collisions During Retrieval:**
 
 1. **Start at the Calculated Index:**
    - Python computes the hash and initial index for `key 2`:
@@ -1272,7 +1268,7 @@ Now, when retrieving `key 2`, Python must locate it despite the collision. The p
 
 ---
 
-### **3. Why This Works:**
+**3. Why This Works:**
 
 - During both **storage** and **retrieval**, Python uses the same **probing sequence**:
   - The initial index is always calculated as `hash % table_size`.
@@ -1283,7 +1279,7 @@ Now, when retrieving `key 2`, Python must locate it despite the collision. The p
 
 ---
 
-### **4. Handling Multiple Collisions**
+**4. Handling Multiple Collisions**
 
 If there are multiple collisions (e.g., keys `1`, `2`, and `3` all hash to index `3`):
 - Python probes further to find empty buckets for storage.
@@ -1291,7 +1287,7 @@ If there are multiple collisions (e.g., keys `1`, `2`, and `3` all hash to index
 
 ---
 
-### **5. Efficiency of Probing**
+**5. Efficiency of Probing**
 
 - **Average Case**: Probing is efficient when the hash table is sparsely populated. Most lookups resolve in a few probes (`O(1)` on average).
 - **Worst Case**: If the table is densely populated, multiple collisions can lead to longer probing chains (`O(n)` in the worst case). To mitigate this:
@@ -1299,7 +1295,7 @@ If there are multiple collisions (e.g., keys `1`, `2`, and `3` all hash to index
 
 ---
 
-### **6. Summary**
+**6. Summary**
 
 - When a collision occurs during storage:
   - Python detects it and probes for the next available bucket to store the new key-value pair.
@@ -1316,23 +1312,23 @@ Let’s explain this in more detail:
 
 ---
 
-### **1. How Probing Affects Lookup Time**
+**1. How Probing Affects Lookup Time**
 
 When a collision occurs during key lookup:
 1. The hash value of the key is used to calculate the initial index with `hash % table_size`.
 2. If the key is not in the bucket at that index, Python probes (checks other buckets) to locate the key.
 3. The number of probes required is determined by the collision resolution strategy (e.g., **linear probing**, **quadratic probing**).
 
-#### **Key Insight:**
+**Key Insight:**
 The lookup time becomes \( O(1 + k) \), where \( k \) is the number of probes required to find the key. The value of \( k \) depends on:
 - The number of collisions.
 - The load factor of the hash table.
 
 ---
 
-### **2. Factors Affecting \( k \):**
+**2. Factors Affecting \( k \):**
 
-#### **a. Load Factor**
+**a. Load Factor**
 The **load factor** is the ratio of the number of entries in the dictionary to the total number of buckets in the hash table:
 \[
 \text{Load Factor} = \frac{\text{Number of Entries}}{\text{Table Size}}
@@ -1344,13 +1340,13 @@ Python resizes the hash table when the load factor exceeds a certain threshold (
 
 ---
 
-#### **b. Quality of the Hash Function**
+**b. Quality of the Hash Function**
 - A good hash function ensures an even distribution of keys across the table, reducing clustering and minimizing \( k \).
 - Poor hash functions may produce many collisions, increasing \( k \).
 
 ---
 
-#### **c. Probing Strategy**
+**c. Probing Strategy**
 - **Linear Probing**: \( k \) grows linearly with the number of collisions.
   - For example: If index 3 is full, check 4, then 5, etc.
 - **Quadratic Probing**: \( k \) grows quadratically, spreading probes out to reduce clustering.
@@ -1359,20 +1355,20 @@ Python resizes the hash table when the load factor exceeds a certain threshold (
 
 ---
 
-### **3. Best Case vs. Worst Case Lookup Time**
+**3. Best Case vs. Worst Case Lookup Time**
 
-#### **Best Case (O(1)):**
+**Best Case (O(1)):**
 - The key maps directly to a bucket with no collisions.
 - The value is retrieved immediately.
 
-#### **Worst Case (O(1 + n)):**
+**Worst Case (O(1 + n)):**
 - Every key hashes to the same index, causing \( n \) collisions.
 - Probing traverses all buckets in the table.
 - Python mitigates this by resizing the hash table when the load factor becomes too high.
 
 ---
 
-### **4. Python's Optimizations to Keep \( k \) Small**
+**4. Python's Optimizations to Keep \( k \) Small**
 
 Python dictionaries are highly optimized to keep \( k \) low:
 1. **Dynamic Resizing**:
@@ -1390,7 +1386,7 @@ Python dictionaries are highly optimized to keep \( k \) low:
 
 ---
 
-### **5. Practical Implications**
+**5. Practical Implications**
 
 While theoretical performance can degrade to \( O(n) \) in the worst case (e.g., extremely poor hash function or high load factor), Python's dictionary implementation ensures that:
 - \( k \) remains very small in most practical scenarios.
@@ -1398,7 +1394,7 @@ While theoretical performance can degrade to \( O(n) \) in the worst case (e.g.,
 
 ---
 
-### **6. Summary**
+**6. Summary**
 
 Yes, dictionary lookups in Python can be **O(1 + k)**, where \( k \) is the number of probes required in case of collisions. However:
 - Python's design keeps \( k \) small by maintaining a low load factor and using a good hash function.
@@ -1409,18 +1405,11 @@ Yes, dictionary lookups in Python can be **O(1 + k)**, where \( k \) is the numb
 The outputs of the code:
 
 ```python
-print(round(7.5))
-print(round(6.5))
+print(round(7.5)) # 8
+print(round(6.5)) # 6
 ```
 
-are:
-
-```
-8
-6
-```
-
-### Explanation:
+Explanation:
 Python's built-in `round()` function rounds numbers to the nearest integer. When the fractional part of a number is exactly 0.5, Python follows a specific rule to break the tie: **it rounds to the nearest even integer**. This rule is called **"round half to even"** or **"bankers' rounding"** and is used to reduce rounding bias in large datasets.
 
 1. **`round(7.5)`**:
@@ -1542,16 +1531,16 @@ match subject:
         # code block for default case
 ```
 
-### Key Points
+Key Points
 1. **`match subject`:** The `subject` is the value being tested.
 2. **`case pattern:`** Patterns are matched against the `subject`. If a pattern matches, the corresponding code block runs.
 3. **Wildcard `_`:** The `_` is a wildcard that matches anything (acts as a "default" case).
 
 ---
 
-### Examples
+Examples
 
-#### Basic Example
+Basic Example
 ```python
 def http_status(status):
     match status:
@@ -1568,7 +1557,7 @@ print(http_status(200))  # Output: OK
 print(http_status(403))  # Output: Unknown Status
 ```
 
-#### Matching Data Structures
+Matching Data Structures
 ```python
 def process_data(data):
     match data:
@@ -1583,7 +1572,7 @@ print(process_data({"type": "error", "code": 404}))  # Output: Error with code 4
 print(process_data({"type": "success", "value": 42}))  # Output: Success with value 42
 ```
 
-#### Nested Structures
+Nested Structures
 ```python
 def analyze_point(point):
     match point:
@@ -1602,7 +1591,7 @@ print(analyze_point((0, 0)))  # Output: Origin
 print(analyze_point((3, 0)))  # Output: Point on the x-axis at 3
 ```
 
-#### Using Guards
+Using Guards
 Guards allow conditional matching using `if`.
 ```python
 def describe_number(num):
@@ -1617,7 +1606,7 @@ def describe_number(num):
 print(describe_number(-5))  # Output: Negative number
 ```
 
-### When to Use `match`
+When to Use `match`
 - **For Structured Data:** Works great with dictionaries, tuples, lists, and custom objects.
 - **Cleaner Alternatives:** When many `if-elif` statements make the code less readable.
 - **Complex Matching:** When you need to test patterns or conditions beyond basic equality. 
@@ -1687,7 +1676,7 @@ The default case or wildcard case should exists only one. here in the below `cas
 
 ---
 
-### How Memoization Works
+How Memoization Works
 1. **Store Results:** When a function is called with specific arguments, the result is stored in a data structure (e.g., dictionary).
 2. **Reuse Results:** If the function is called again with the same arguments, the stored result is returned instead of recomputing it.
 
@@ -1695,11 +1684,11 @@ This technique is particularly useful for recursive functions or functions with 
 
 ---
 
-### Manual Implementation of Memoization
+**Manual Implementation of Memoization**
 
 You can manually implement memoization using a dictionary to cache results.
 
-#### Example: Fibonacci with Manual Memoization
+Example: Fibonacci with Manual Memoization
 ```python
 def fib(n, memo={}):  # Default argument is a mutable dictionary
     if n in memo:  # Check if the result is already in the cache
@@ -1719,11 +1708,11 @@ print(fib(50))  # Output: 12586269025
 
 ---
 
-### Using `functools.lru_cache`
+## Using `functools.lru_cache`
 
 Python provides a built-in way to add memoization using the `functools.lru_cache` decorator. It automatically caches function results without requiring manual caching logic.
 
-#### Example: Fibonacci with `lru_cache`
+**Example: Fibonacci with `lru_cache`**
 ```python
 from functools import lru_cache
 
@@ -1743,7 +1732,7 @@ print(fib(50))  # Output: 12586269025
 
 ---
 
-### Comparison: Manual vs. `lru_cache`
+Comparison: Manual vs. `lru_cache`
 
 | Feature                | Manual Memoization              | `functools.lru_cache`           |
 |------------------------|----------------------------------|----------------------------------|
@@ -1754,7 +1743,7 @@ print(fib(50))  # Output: 12586269025
 
 ---
 
-### Practical Use Cases for Memoization
+Practical Use Cases for Memoization
 1. **Recursive Functions:** 
    - Fibonacci numbers
    - Factorials
@@ -1769,10 +1758,10 @@ print(fib(50))  # Output: 12586269025
 
 ---
 
-### Clearing the Cache
+**Clearing the Cache**
 If you need to clear the cache at runtime (e.g., when inputs change or memory needs to be freed), you can use the `.cache_clear()` method.
 
-### Cache Info
+**Cache Info**
 
 The `@lru_cache` and `cache` decorator provides the **`.cache_info()`** method, which returns detailed statistics about the cache:
 
@@ -1786,13 +1775,13 @@ The `@lru_cache` and `cache` decorator provides the **`.cache_info()`** method, 
 
 In Python 3.9 and later, `functools.cache` is introduced as an alternative to `functools.lru_cache` for memoization. It provides **simple, unlimited caching** without the additional features of `lru_cache`, such as limiting cache size.
 
-### How `cache` Works
+**How `cache` Works**
 1. The `@cache` decorator automatically stores the results of function calls in an internal dictionary.
 2. If the function is called again with the same arguments, the stored result is returned directly, skipping the computation.
 
 ---
 
-### Comparison: `cache` vs. `lru_cache`
+**Comparison: `cache` vs. `lru_cache`**
 
 | Feature                  | `functools.cache`         | `functools.lru_cache` |
 |--------------------------|---------------------------|------------------------|
@@ -1802,7 +1791,7 @@ In Python 3.9 and later, `functools.cache` is introduced as an alternative to `f
 | **Python Version**       | Introduced in Python 3.9 | Available since Python 3.2 |
 
 
-### Advantages of `cache`
+**Advantages of `cache`**
 - **Unlimited caching:** No need to worry about cache size.
 - **Simple usage:** No need to specify parameters like `maxsize`.
 - **Good for Static/Fixed Inputs:** Ideal when you know your inputs won't grow excessively.
@@ -1875,20 +1864,20 @@ print(expensive_func.cache_info())
 
 ---
 
-### How `@cached_property` Works
+**How `@cached_property` Works**
 - When the property is accessed for the first time, the decorated method runs, and its result is stored in the instance's dictionary (`__dict__`).
 - On subsequent accesses, the cached value is retrieved directly from the instance's dictionary, avoiding the overhead of recalculating the value.
 
 ---
 
-### Use Case
+**Use Case**
 `@cached_property` is useful for:
 - **Expensive computations** that do not change during the object's lifetime.
 - **Lazily evaluated attributes** that you don't want to calculate until needed.
 
 ---
 
-### Example: Basic Usage
+**Example: Basic Usage**
 ```python
 from functools import cached_property
 
@@ -1910,23 +1899,23 @@ print(circle.area)  # Output: "Calculating area..." followed by 314.159
 print(circle.area)  # Output: 314.159 (no "Calculating area..." message)
 ```
 
-#### Explanation:
+Explanation:
 - On the first access to `circle.area`, the method runs, and the result is stored in `circle.__dict__['area']`.
 - On subsequent accesses, the cached result is used.
 
 ---
 
-### Advantages
+Advantages
 1. **Performance:** Reduces repeated computations for attributes accessed multiple times.
 2. **Convenience:** Makes it easy to implement lazily evaluated properties.
 3. **Simplifies Code:** Eliminates the need to manage manual caching logic.
 
 ---
 
-### Clearing or Recomputing Cached Properties
+**Clearing or Recomputing Cached Properties**
 If you want to clear or recompute a cached property, you can delete the cached value from the instance's dictionary using `del`.
 
-#### Example:
+**Example:**
 ```python
 del circle.area  # Remove the cached value
 print(circle.area)  # Recomputes and caches again
@@ -1934,7 +1923,7 @@ print(circle.area)  # Recomputes and caches again
 
 ---
 
-### Example with Mutable Objects
+Example with Mutable Objects
 **If the underlying data that the property depends on changes, you need to clear the cached value manually.**
 
 ```python
@@ -1963,7 +1952,7 @@ print(person.full_name)  # Output: "Jane Doe"
 
 ---
 
-### Comparison with `@property`
+Comparison with `@property`
 | Feature             | `@property`         | `@cached_property`            |
 |---------------------|---------------------|-------------------------------|
 | **Recomputed Every Time** | Yes             | No (cached after first access)|
@@ -1972,7 +1961,7 @@ print(person.full_name)  # Output: "Jane Doe"
 
 ---
 
-### Limitations
+Limitations
 1. **Immutable Usage:** It works best with attributes that do not change.
 2. **Instance-Specific:** The cache is stored per instance, not shared among instances.
 3. **Manual Cache Clearing:** If the dependent data changes, you need to manage the cache explicitly.
@@ -1981,15 +1970,13 @@ print(person.full_name)  # Output: "Jane Doe"
 
 # Monkey patching
 
-### **Monkey Patching in Python**
-
 **Monkey patching** refers to the dynamic modification or extension of a class or module at runtime. It allows you to alter or replace methods, attributes, or behaviors of existing classes or modules without modifying their source code.
 
 While powerful, monkey patching can lead to unexpected behavior if not used carefully, as it changes the original implementation of a class or module globally.
 
 ---
 
-### **How Monkey Patching Works**
+**How Monkey Patching Works**
 
 Monkey patching in Python is possible because of Python's dynamic nature, which allows you to:
 - Add new attributes or methods to existing classes.
@@ -1997,16 +1984,16 @@ Monkey patching in Python is possible because of Python's dynamic nature, which 
 
 ---
 
-### **Example: Modifying a Class Method**
+**Example: Modifying a Class Method**
 
-#### Original Class
+Original Class
 ```python
 class Animal:
     def speak(self):
         return "I make a sound"
 ```
 
-#### Applying a Monkey Patch
+Applying a Monkey Patch
 ```python
 # Original behavior
 animal = Animal()
@@ -2026,11 +2013,11 @@ Here, the `speak` method of the `Animal` class is replaced with the `new_speak` 
 
 ---
 
-### **Monkey Patching a Module**
+**Monkey Patching a Module**
 
 You can also modify or extend a module's behavior dynamically.
 
-#### Example: Monkey Patching the `math` Module
+Example: Monkey Patching the `math` Module
 ```python
 import math
 
@@ -2046,9 +2033,9 @@ print(math.square(4))  # Output: 16
 
 ---
 
-### **Real-World Example: Patching a Library**
+**Real-World Example: Patching a Library**
 
-#### Example: Patching `datetime` for Testing
+Example: Patching `datetime` for Testing
 Suppose you want to simulate a specific date and time for testing purposes.
 
 ```python
@@ -2071,21 +2058,21 @@ print(datetime.datetime.now())  # Output: 2020-01-01 12:00:00
 
 ---
 
-### **Advantages of Monkey Patching**
+**Advantages of Monkey Patching**
 1. **Flexibility:** You can dynamically adapt or fix behavior without modifying the original source code.
 2. **Testing:** Useful for testing or simulating specific behaviors, such as fixed dates or mocked methods.
 3. **Prototyping:** Quick experimentation with changes or enhancements to a class or module.
 
 ---
 
-### **Disadvantages of Monkey Patching**
+**Disadvantages of Monkey Patching**
 1. **Global Impact:** Changes apply globally and can lead to unintended side effects.
 2. **Readability:** It can make the code harder to understand and debug, as the behavior of the patched class or module differs from its source.
 3. **Fragility:** Updates to the original class or module might break the patch.
 
 ---
 
-### **Best Practices**
+**Best Practices**
 1. **Use Sparingly:** Avoid monkey patching unless absolutely necessary.
 2. **Scope Patching:** If possible, apply monkey patches only within the local scope where needed.
 3. **Document Changes:** Clearly document any monkey patches to avoid confusion for other developers.
@@ -2093,10 +2080,10 @@ print(datetime.datetime.now())  # Output: 2020-01-01 12:00:00
 
 ---
 
-### **Alternative to Monkey Patching: Mocking**
+**Alternative to Monkey Patching: Mocking**
 For testing purposes, it's better to use the `unittest.mock` module to temporarily replace functionality.
 
-#### Example with `unittest.mock.patch`:
+Example with `unittest.mock.patch`:
 ```python
 from unittest.mock import patch
 import datetime
@@ -2111,20 +2098,16 @@ print(datetime.datetime.now())  # Outputs the actual current date and time
 
 ---
 
-### **Conclusion**
+**Conclusion**
 Monkey patching is a powerful but potentially risky technique in Python. While it allows for dynamic changes to existing code, it's important to use it judiciously, document its use, and consider alternatives like mocking or proper subclassing to avoid unintended side effects.
 
 # timeit module
 
 The `timeit` module in Python is used for measuring the execution time of small code snippets. It is useful for benchmarking and performance tuning. The module provides two primary functions: `timeit()` and `repeat()`.
 
----
-
-### **`timeit.timeit`**
-
 The `timeit.timeit()` function measures the time it takes to execute a code snippet repeatedly for a specified number of times. 
 
-#### **Syntax**
+**Syntax**
 ```python
 timeit.timeit(stmt='pass', setup='pass', timer=<default_timer>, number=1000000, globals=None)
 ```
@@ -2135,7 +2118,7 @@ timeit.timeit(stmt='pass', setup='pass', timer=<default_timer>, number=1000000, 
 - **`number`**: The number of times to execute the code. Defaults to 1,000,000.
 - **`globals`**: A dictionary of global variables accessible to `stmt` and `setup`.
 
-#### **Example**
+**Example**
 ```python
 import timeit
 
@@ -2146,11 +2129,11 @@ print(f"Execution time: {execution_time} seconds")
 
 ---
 
-### **`timeit.repeat`**
+**`timeit.repeat`**
 
 The `timeit.repeat()` function is similar to `timeit.timeit()`, but it runs the timing multiple times and returns a list of results. This is useful for understanding variability in execution time.
 
-#### **Syntax**
+**Syntax**
 ```python
 timeit.repeat(stmt='pass', setup='pass', timer=<default_timer>, repeat=5, number=1000000, globals=None)
 ```
@@ -2158,7 +2141,7 @@ timeit.repeat(stmt='pass', setup='pass', timer=<default_timer>, repeat=5, number
 - **`repeat`**: The number of times the timing experiment is repeated.
 - Other arguments are the same as in `timeit.timeit()`.
 
-#### **Example**
+**Example**
 ```python
 import timeit
 
@@ -2170,7 +2153,7 @@ print(f"Best time: {min(times)} seconds")
 
 ---
 
-### **Difference Between `timeit` and `repeat`**
+**Difference Between `timeit` and `repeat`**
 | Feature             | `timeit.timeit`                  | `timeit.repeat`                     |
 |---------------------|-----------------------------------|--------------------------------------|
 | **Output**          | Single timing value (float)      | List of timing values (list of floats) |
@@ -2179,10 +2162,10 @@ print(f"Best time: {min(times)} seconds")
 
 ---
 
-### **Using `setup` for Imports**
+**Using `setup` for Imports**
 When benchmarking code that requires imported modules or setup code, use the `setup` parameter.
 
-#### Example:
+Example:
 ```python
 import timeit
 
@@ -2193,11 +2176,11 @@ print(f"Execution time: {execution_time} seconds")
 
 ---
 
-### **Comparing Two Code Snippets**
+**Comparing Two Code Snippets**
 
 You can use `timeit` to compare the performance of two implementations.
 
-#### Example: Compare `sum()` and Loop
+Example: Compare `sum()` and Loop
 ```python
 import timeit
 
@@ -2213,7 +2196,7 @@ print(f"Using loop: {time_loop} seconds")
 
 ---
 
-### **Real-World Application**
+**Real-World Application**
 `timeit` is ideal for:
 1. **Benchmarking algorithms:** Compare performance between different algorithms.
 2. **Optimizing code:** Identify bottlenecks and replace slower code with faster alternatives.
@@ -2221,22 +2204,22 @@ print(f"Using loop: {time_loop} seconds")
 
 ---
 
-### **Using `timeit` as a CLI Tool**
+**Using `timeit` as a CLI Tool**
 The `timeit` module can also be used directly from the command line.
 
-#### Example:
+Example:
 ```bash
 python -m timeit "sum(range(100))"
 ```
 
-#### Sample Output:
+Sample Output:
 ```
 1000000 loops, best of 5: 0.202 usec per loop
 ```
 
 ---
 
-### **Caveats**
+**Caveats**
 1. **Do not include I/O in timing tests:** File operations or print statements can skew results.
 2. **Warm-up time:** Ignore initial timing results due to interpreter warm-up effects.
 3. **System load:** Run tests in a low-load environment for consistent results.
@@ -2255,7 +2238,7 @@ file reading is exhaustive. Which means once the file.read() reads the file cont
 
 The `glob` module in Python is used for file and directory path matching. It allows you to search for files and directories based on specific patterns. These patterns can include wildcards like `*` (matches any number of characters) and `?` (matches a single character). The module is particularly useful for tasks such as listing files with specific extensions or finding files that match a naming convention.
 
-### Commonly Used Functions in `glob`
+Commonly Used Functions in `glob`
 1. **`glob.glob(pattern, recursive=False)`**
    - Returns a list of paths that match the specified pattern.
    - If `recursive` is set to `True`, it can match files in all subdirectories (using the `**` wildcard).
@@ -2296,7 +2279,7 @@ The `glob` module in Python is used for file and directory path matching. It all
    print(glob.glob("file?.txt"))   # Matches 'file1.txt', 'file2.txt', but not 'file10.txt'
    ```
 
-### Example Use Case
+**Example Use Case**
 ```python
 import glob
 import os
@@ -2307,7 +2290,7 @@ for file in image_files:
     print(f"Found image: {os.path.basename(file)}")
 ```
 
-## about recursive
+**about recursive**
 ```python
 from glob import glob
 
@@ -2336,7 +2319,7 @@ In Python, the `pickle` module is used for **serializing** (converting Python ob
 
 ---
 
-## **Basic Usage of `pickle`**
+**Basic Usage of `pickle`**
 
 1. **Importing `pickle`**
    ```python
@@ -2378,7 +2361,7 @@ In Python, the `pickle` module is used for **serializing** (converting Python ob
 
 ---
 
-### **Pickle in Custom Classes**
+**Pickle in Custom Classes**
 `pickle` can also serialize and deserialize instances of custom classes.
 
 **Example:**
@@ -2526,7 +2509,7 @@ The `pickle` module in Python provides several methods for working with serializ
 
 ---
 
-### **Customizing Serialization with `__reduce__` and `__setstate__`**
+**Customizing Serialization with `__reduce__` and `__setstate__`**
 For custom classes, you can define how they should be pickled and unpickled by implementing special methods.
 
 1. **`__reduce__`**
@@ -2572,7 +2555,7 @@ For custom classes, you can define how they should be pickled and unpickled by i
 
 ---
 
-### **Pickle Protocol Versions**
+**Pickle Protocol Versions**
 Pickle supports multiple protocols:
 - **Protocol 0:** Human-readable (ASCII-based), oldest format.
 - **Protocol 1:** Binary format, introduced in Python 2.3.
