@@ -77,6 +77,13 @@ machine; compilers sometimes have a built-in interpreter.
 [Refer link](https://discuss.python.org/t/is-python-a-compiled-language-or-an-interpreted-language/6556/3)
 
 ---
+# Ellipsis
+
+![image](https://github.com/user-attachments/assets/81b5fb35-7f4b-40f5-bb49-7a9aefa99f55)
+
+
+
+---
 
 # CWD in Python
 
