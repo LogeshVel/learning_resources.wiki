@@ -1481,6 +1481,68 @@ Like normal class we can also specify the property decorator in data class
 
 [Cooperative multitasking](https://medium.com/@LogeshSakthivel/cooperative-multitasking-asyncio-e142bd6b044a)
 
+`TaskGroup` is a high-level construct in Python's `asyncio` library introduced in Python 3.11. It simplifies working with multiple asynchronous tasks by managing their lifecycle in a structured and safe manner, similar to how `asyncio.gather` or `asyncio.create_task` work but with improved error handling.
+
+Key Features of `TaskGroup`
+1. **Structured Concurrency**: Tasks are managed as a group, ensuring that their lifecycle is bound to the `TaskGroup` context.
+2. **Automatic Cancellation**: If one task fails, all other tasks in the group are automatically canceled, ensuring that the program doesn't continue in an inconsistent state.
+3. **Error Propagation**: Errors are automatically propagated and aggregated, making debugging easier.
+
+---
+
+Example: Using `TaskGroup`
+```python
+import asyncio
+
+async def task1():
+    await asyncio.sleep(1)
+    print("Task 1 done")
+
+async def task2():
+    await asyncio.sleep(2)
+    print("Task 2 done")
+
+async def main():
+    async with asyncio.TaskGroup() as tg:
+        tg.create_task(task1())
+        tg.create_task(task2())
+
+asyncio.run(main())
+```
+
+---
+
+Key Methods
+- `create_task(coro)`: Schedules a coroutine as a task within the `TaskGroup`.
+
+---
+
+Exception Handling Example
+```python
+async def faulty_task():
+    await asyncio.sleep(1)
+    raise ValueError("Something went wrong!")
+
+async def main():
+    try:
+        async with asyncio.TaskGroup() as tg:
+            tg.create_task(task1())
+            tg.create_task(faulty_task())
+    except Exception as e:
+        print(f"Caught an exception: {e}")
+
+asyncio.run(main())
+```
+
+---
+
+Why Use `TaskGroup`?
+- **Simpler Code**: Easier management of multiple tasks.
+- **Better Error Handling**: Automatic cancellation of related tasks on failure.
+- **Cleaner API**: More readable and maintainable than manual task management.
+
+---
+
 ![image](https://github.com/user-attachments/assets/3f446b56-4463-4e8f-a016-4aa893c71286)
 
 ![image](https://github.com/user-attachments/assets/48424279-ad41-41f0-b114-f016d976db2b)
