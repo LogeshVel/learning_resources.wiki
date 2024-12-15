@@ -515,49 +515,37 @@ Thread 1: 9
 
 ## Deamon thread
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><p>A <strong>daemon thread</strong> in Python is a thread that runs in the background and automatically terminates when the main program (or the main thread) finishes. Unlike regular (non-daemon) threads, daemon threads do not prevent the program from exiting when the main thread completes its execution.</p>
-<p>Daemon threads are typically used for background tasks that don't need to complete before the program ends, such as logging, monitoring, or cleanup tasks.</p>
-<hr>
-<h2><strong>Key Characteristics of Daemon Threads</strong></h2>
-<ol>
-<li>
-<p><strong>Background Execution:</strong></p>
-<ul>
-<li>Daemon threads run in the background and are often used for tasks that run continuously or periodically while the program is active.</li>
-</ul>
-</li>
-<li>
-<p><strong>Termination Behavior:</strong></p>
-<ul>
-<li>When the main program exits, all daemon threads are abruptly stopped, regardless of whether they have completed their task.</li>
-<li>They are not given a chance to clean up or release resources.</li>
-</ul>
-</li>
-<li>
-<p><strong>Setting as Daemon:</strong></p>
-<ul>
-<li>A thread can be set as a daemon by setting its <code inline="">daemon</code> attribute to <code inline="">True</code> before calling the <code inline="">start()</code> method.</li>
-<li>Example: <code inline="">thread.daemon = True</code>.</li>
-</ul>
-</li>
-<li>
-<p><strong>Default Behavior:</strong></p>
-<ul>
-<li>By default, threads are <strong>non-daemon</strong> (i.e., they block program termination until they finish execution).</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h2><strong>How to Create a Daemon Thread</strong></h2>
-<p>You can create a daemon thread by either:</p>
-<ol>
-<li>Setting <code inline="">daemon=True</code> in the thread constructor.</li>
-<li>Setting the <code inline="">daemon</code> attribute of the thread object before starting the thread.</li>
-</ol>
-<h3><strong>Example: Creating and Using Daemon Threads</strong></h3>
-<pre><code class="language-python">import threading
+A **daemon thread** in Python is a thread that runs in the background and automatically terminates when the main program (or the main thread) finishes. Unlike regular (non-daemon) threads, daemon threads do not prevent the program from exiting when the main thread completes its execution.
+
+Daemon threads are typically used for background tasks that don't need to complete before the program ends, such as logging, monitoring, or cleanup tasks.
+
+---
+
+**Key Characteristics of Daemon Threads**
+1. **Background Execution:**
+   - Daemon threads run in the background and are often used for tasks that run continuously or periodically while the program is active.
+   
+2. **Termination Behavior:**
+   - When the main program exits, all daemon threads are abruptly stopped, regardless of whether they have completed their task.
+   - They are not given a chance to clean up or release resources.
+
+3. **Setting as Daemon:**
+   - A thread can be set as a daemon by setting its `daemon` attribute to `True` before calling the `start()` method.
+   - Example: `thread.daemon = True`.
+
+4. **Default Behavior:**
+   - By default, threads are **non-daemon** (i.e., they block program termination until they finish execution).
+
+---
+
+**How to Create a Daemon Thread**
+You can create a daemon thread by either:
+1. Setting `daemon=True` in the thread constructor.
+2. Setting the `daemon` attribute of the thread object before starting the thread.
+
+**Example: Creating and Using Daemon Threads**
+```python
+import threading
 import time
 
 def daemon_task():
@@ -584,9 +572,11 @@ non_daemon_thread.start()
 non_daemon_thread.join()
 
 print("Main program finished.")
-</code></pre>
-<h3><strong>Output:</strong></h3>
-<pre><code>Daemon thread running...
+```
+
+**Output:**
+```
+Daemon thread running...
 Daemon thread running...
 Daemon thread running...
 Non-daemon thread starting...
@@ -594,127 +584,94 @@ Daemon thread running...
 Daemon thread running...
 Non-daemon thread finished.
 Main program finished.
-</code></pre>
-<p><strong>Explanation:</strong></p>
-<ul>
-<li>The daemon thread (<code inline="">daemon_task</code>) keeps running in the background, printing "Daemon thread running...".</li>
-<li>The non-daemon thread (<code inline="">non_daemon_task</code>) starts, performs its work, and finishes after 5 seconds.</li>
-<li>Once the non-daemon thread finishes, the main program terminates, and the daemon thread is abruptly stopped.</li>
-</ul>
-<hr>
-<h2><strong>Use Cases for Daemon Threads</strong></h2>
-<ol>
-<li>
-<p><strong>Background Services:</strong></p>
-<ul>
-<li>Performing continuous background tasks like monitoring, logging, or data collection.</li>
-</ul>
-</li>
-<li>
-<p><strong>Periodic Cleanup Tasks:</strong></p>
-<ul>
-<li>Clearing temporary files, purging caches, or removing unused resources.</li>
-</ul>
-</li>
-<li>
-<p><strong>Non-Essential Operations:</strong></p>
-<ul>
-<li>Tasks that can be interrupted without impacting the main program.</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h2><strong>Important Notes:</strong></h2>
-<ol>
-<li>
-<p><strong>Abrupt Termination:</strong></p>
-<ul>
-<li>Daemon threads are stopped without cleanup when the main program exits. If the thread holds any resources (e.g., files, network connections), they may not be released properly.</li>
-</ul>
-</li>
-<li>
-<p><strong>Should Not Be Used for Critical Tasks:</strong></p>
-<ul>
-<li>Avoid using daemon threads for tasks that require completion, such as saving data or writing logs, because they may be terminated unexpectedly.</li>
-</ul>
-</li>
-<li>
-<p><strong>Alternatives for Graceful Shutdown:</strong></p>
-<ul>
-<li>Use non-daemon threads if you need to ensure tasks finish before the program ends.</li>
-<li>For daemon-like behavior with cleanup, consider combining a non-daemon thread with proper signal handling or a shutdown mechanism.</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h2><strong>Comparison Between Daemon and Non-Daemon Threads</strong></h2>
+```
 
-Feature | Daemon Thread | Non-Daemon Thread
--- | -- | --
-Purpose | Background tasks that don't block program exit. | Essential tasks that must complete before exit.
-Termination | Abruptly stops when the main program exits. | Keeps the program alive until it completes.
-Default | Not daemon (unless explicitly set). | Always non-daemon unless changed.
-Use Cases | Logging, monitoring, periodic background tasks. | Critical operations like saving data or results.
+**Explanation:**
+- The daemon thread (`daemon_task`) keeps running in the background, printing "Daemon thread running...".
+- The non-daemon thread (`non_daemon_task`) starts, performs its work, and finishes after 5 seconds.
+- Once the non-daemon thread finishes, the main program terminates, and the daemon thread is abruptly stopped.
 
+---
 
-<hr>
-<p>Daemon threads are a powerful feature for background processing in Python, but they should be used with caution due to their abrupt termination behavior. Proper understanding ensures they are applied in the right context without unintended side effects.</p></body></html><!--EndFragment-->
-</body>
-</html>
+**Use Cases for Daemon Threads**
+1. **Background Services:**
+   - Performing continuous background tasks like monitoring, logging, or data collection.
+   
+2. **Periodic Cleanup Tasks:**
+   - Clearing temporary files, purging caches, or removing unused resources.
+
+3. **Non-Essential Operations:**
+   - Tasks that can be interrupted without impacting the main program.
+
+---
+
+**Important Notes:**
+1. **Abrupt Termination:**
+   - Daemon threads are stopped without cleanup when the main program exits. If the thread holds any resources (e.g., files, network connections), they may not be released properly.
+   
+2. **Should Not Be Used for Critical Tasks:**
+   - Avoid using daemon threads for tasks that require completion, such as saving data or writing logs, because they may be terminated unexpectedly.
+
+3. **Alternatives for Graceful Shutdown:**
+   - Use non-daemon threads if you need to ensure tasks finish before the program ends.
+   - For daemon-like behavior with cleanup, consider combining a non-daemon thread with proper signal handling or a shutdown mechanism.
+
+---
+
+**Comparison Between Daemon and Non-Daemon Threads**
+
+| **Feature**            | **Daemon Thread**                                   | **Non-Daemon Thread**                             |
+|-------------------------|----------------------------------------------------|--------------------------------------------------|
+| **Purpose**             | Background tasks that don't block program exit.    | Essential tasks that must complete before exit.  |
+| **Termination**         | Abruptly stops when the main program exits.        | Keeps the program alive until it completes.      |
+| **Default**             | Not daemon (unless explicitly set).                | Always non-daemon unless changed.                |
+| **Use Cases**           | Logging, monitoring, periodic background tasks.    | Critical operations like saving data or results. |
+
+---
+
+Daemon threads are a powerful feature for background processing in Python, but they should be used with caution due to their abrupt termination behavior. Proper understanding ensures they are applied in the right context without unintended side effects.
 
 ## Semaphores
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><p>A <strong>semaphore</strong> in Python threading is a synchronization primitive that allows a fixed number of threads to access a shared resource at the same time. It is used to control access to resources that have a limited capacity, such as a pool of database connections, file handles, or network connections.</p>
-<hr>
-<h2><strong>How Semaphore Works</strong></h2>
-<ul>
-<li>A semaphore maintains an internal counter, which represents the number of threads that can simultaneously access the shared resource.</li>
-<li>When a thread wants to use the resource, it <strong>acquires</strong> the semaphore, which decreases the counter by 1.</li>
-<li>If the counter reaches 0, additional threads trying to acquire the semaphore will block until one of the threads holding it <strong>releases</strong> it, increasing the counter.</li>
-</ul>
-<hr>
-<h2><strong>Types of Semaphores</strong></h2>
-<ol>
-<li>
-<p><strong>Bounded Semaphore (<code inline="">threading.BoundedSemaphore</code>)</strong></p>
-<ul>
-<li>Similar to a regular semaphore but with an upper limit on the counter value.</li>
-<li>Prevents accidental over-release, which could lead to incorrect behavior.</li>
-</ul>
-</li>
-<li>
-<p><strong>Unbounded Semaphore (<code inline="">threading.Semaphore</code>)</strong></p>
-<ul>
-<li>No restriction on the maximum value the counter can reach.</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h2><strong>Methods in a Semaphore</strong></h2>
-<ol>
-<li>
-<p><strong><code inline="">acquire(blocking=True, timeout=None)</code></strong></p>
-<ul>
-<li>Decreases the counter by 1.</li>
-<li>If <code inline="">blocking=True</code> (default), the thread waits if the counter is 0.</li>
-<li>If <code inline="">blocking=False</code>, the thread does not wait and immediately returns <code inline="">False</code> if the counter is 0.</li>
-<li><code inline="">timeout</code> specifies the maximum time to wait for the semaphore.</li>
-</ul>
-</li>
-<li>
-<p><strong><code inline="">release()</code></strong></p>
-<ul>
-<li>Increases the counter by 1, allowing other threads to acquire the semaphore.</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h2><strong>Example: Semaphore in Python</strong></h2>
-<h3><strong>Scenario: Limiting Access to a Shared Resource</strong></h3>
-<p>Let's say a shared resource (e.g., a server) can only handle 3 threads at a time.</p>
-<pre><code class="language-python">import threading
+A **semaphore** in Python threading is a synchronization primitive that allows a fixed number of threads to access a shared resource at the same time. It is used to control access to resources that have a limited capacity, such as a pool of database connections, file handles, or network connections.
+
+---
+
+**How Semaphore Works**
+- A semaphore maintains an internal counter, which represents the number of threads that can simultaneously access the shared resource.
+- When a thread wants to use the resource, it **acquires** the semaphore, which decreases the counter by 1.
+- If the counter reaches 0, additional threads trying to acquire the semaphore will block until one of the threads holding it **releases** it, increasing the counter.
+
+---
+
+**Types of Semaphores**
+1. **Bounded Semaphore (`threading.BoundedSemaphore`)**
+   - Similar to a regular semaphore but with an upper limit on the counter value.
+   - Prevents accidental over-release, which could lead to incorrect behavior.
+
+2. **Unbounded Semaphore (`threading.Semaphore`)**
+   - No restriction on the maximum value the counter can reach.
+
+---
+
+**Methods in a Semaphore**
+1. **`acquire(blocking=True, timeout=None)`**
+   - Decreases the counter by 1.
+   - If `blocking=True` (default), the thread waits if the counter is 0.
+   - If `blocking=False`, the thread does not wait and immediately returns `False` if the counter is 0.
+   - `timeout` specifies the maximum time to wait for the semaphore.
+
+2. **`release()`**
+   - Increases the counter by 1, allowing other threads to acquire the semaphore.
+
+---
+
+**Example: Semaphore in Python**
+**Scenario: Limiting Access to a Shared Resource**
+Let's say a shared resource (e.g., a server) can only handle 3 threads at a time.
+
+```python
+import threading
 import time
 
 # Create a semaphore with a maximum of 3 threads
@@ -740,9 +697,11 @@ for t in threads:
     t.join()
 
 print("All threads completed.")
-</code></pre>
-<h3><strong>Output:</strong></h3>
-<pre><code>Thread 0 is trying to acquire the semaphore...
+```
+
+**Output:**
+```
+Thread 0 is trying to acquire the semaphore...
 Thread 0 acquired the semaphore. Accessing resource...
 Thread 1 is trying to acquire the semaphore...
 Thread 1 acquired the semaphore. Accessing resource...
@@ -761,73 +720,51 @@ Thread 3 is releasing the semaphore.
 Thread 4 is releasing the semaphore.
 Thread 5 is releasing the semaphore.
 All threads completed.
-</code></pre>
-<hr>
-<h2><strong>Explanation:</strong></h2>
-<ol>
-<li>
-<p><strong>Semaphore Initialization:</strong></p>
-<ul>
-<li><code inline="">semaphore = threading.Semaphore(3)</code> allows up to 3 threads to access the critical section simultaneously.</li>
-</ul>
-</li>
-<li>
-<p><strong>Thread Behavior:</strong></p>
-<ul>
-<li>Threads 0, 1, and 2 acquire the semaphore first since its initial value is 3.</li>
-<li>Threads 3, 4, and 5 wait until a slot becomes available (when one of the first three threads releases the semaphore).</li>
-</ul>
-</li>
-<li>
-<p><strong>Releasing the Semaphore:</strong></p>
-<ul>
-<li>When a thread finishes using the resource, it releases the semaphore, allowing another waiting thread to acquire it.</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h2><strong>Use Cases for Semaphores</strong></h2>
-<ol>
-<li>
-<p><strong>Resource Pool Management:</strong></p>
-<ul>
-<li>Controlling access to limited resources like database connections, file handles, or sockets.</li>
-</ul>
-</li>
-<li>
-<p><strong>Rate Limiting:</strong></p>
-<ul>
-<li>Restricting the number of concurrent threads or processes performing a specific task.</li>
-</ul>
-</li>
-<li>
-<p><strong>Producer-Consumer Problems:</strong></p>
-<ul>
-<li>Managing shared buffers where producers add items and consumers remove items.</li>
-</ul>
-</li>
-<li>
-<p><strong>Traffic Control:</strong></p>
-<ul>
-<li>Managing thread traffic to avoid overwhelming a shared resource.</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h2><strong>Comparison with Other Synchronization Primitives</strong></h2>
+```
 
-Primitive | Purpose | Key Difference
--- | -- | --
-Lock | Ensures mutual exclusion (one thread at a time). | Only one thread can access the resource at any time.
-RLock | A reentrant lock for the same thread to acquire multiple times. | Same thread can repeatedly acquire the lock.
-Semaphore | Allows a specific number of threads to access a resource simultaneously. | Counter determines how many threads can proceed.
-Condition | Thread coordination based on signaling between threads. | Requires explicit signaling (e.g., notify()).
+---
 
+**Explanation:**
+1. **Semaphore Initialization:**
+   - `semaphore = threading.Semaphore(3)` allows up to 3 threads to access the critical section simultaneously.
 
-<hr>
-<p>Semaphores are versatile and powerful synchronization tools, ideal for managing shared resources with a limited capacity. They provide greater flexibility than simple locks by allowing multiple threads to proceed concurrently up to a specified limit.</p></body></html><!--EndFragment-->
-</body>
-</html>
+2. **Thread Behavior:**
+   - Threads 0, 1, and 2 acquire the semaphore first since its initial value is 3.
+   - Threads 3, 4, and 5 wait until a slot becomes available (when one of the first three threads releases the semaphore).
+
+3. **Releasing the Semaphore:**
+   - When a thread finishes using the resource, it releases the semaphore, allowing another waiting thread to acquire it.
+
+---
+
+**Use Cases for Semaphores**
+1. **Resource Pool Management:**
+   - Controlling access to limited resources like database connections, file handles, or sockets.
+
+2. **Rate Limiting:**
+   - Restricting the number of concurrent threads or processes performing a specific task.
+
+3. **Producer-Consumer Problems:**
+   - Managing shared buffers where producers add items and consumers remove items.
+
+4. **Traffic Control:**
+   - Managing thread traffic to avoid overwhelming a shared resource.
+
+---
+
+**Comparison with Other Synchronization Primitives**
+
+| **Primitive** | **Purpose**                                                                 | **Key Difference**                                      |
+|---------------|-----------------------------------------------------------------------------|--------------------------------------------------------|
+| **Lock**      | Ensures mutual exclusion (one thread at a time).                           | Only one thread can access the resource at any time.   |
+| **RLock**     | A reentrant lock for the same thread to acquire multiple times.            | Same thread can repeatedly acquire the lock.           |
+| **Semaphore** | Allows a specific number of threads to access a resource simultaneously.   | Counter determines how many threads can proceed.       |
+| **Condition** | Thread coordination based on signaling between threads.                   | Requires explicit signaling (e.g., `notify()`).        |
+
+---
+
+Semaphores are versatile and powerful synchronization tools, ideal for managing shared resources with a limited capacity. They provide greater flexibility than simple locks by allowing multiple threads to proceed concurrently up to a specified limit.
+
 
 ## Race condition
 
