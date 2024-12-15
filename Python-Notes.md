@@ -1210,7 +1210,7 @@ When two keys hash to the same index due to a **hash collision** (i.e., differen
 
 **1. Storing Key-Value Pairs with Collisions**
 
-#### Example Scenario:
+Example Scenario:
 - Hash table size (`table_size`) = 8.
 - Key `1`:
   - `hash(1) = 12345`
@@ -2408,8 +2408,7 @@ print(loaded_person)  # Output: Person(name=Alice, age=30)
 2. **Avoid untrusted sources:** Always validate the source of a pickle file before unpickling it.
 3. **Consider alternatives for safer serialization:** Use formats like **JSON** for interoperability and simplicity or **Protobuf** for efficiency and schema validation.
 
-## In-depth look
-
+---
 The `pickle` module in Python provides several methods for working with serialization and deserialization beyond the basic `dump` and `load` methods. Here’s a detailed explanation of **all the important methods** in the `pickle` module:
 
 ---
