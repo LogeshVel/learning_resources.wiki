@@ -1444,7 +1444,142 @@ if __name__ == "__main__":
   - `queue.Empty`: When `get()` fails due to an empty queue.
 
 
+## Lock and Semaphore
+Python's `multiprocessing` module provides synchronization primitives like `Lock` and `Semaphore` to manage access to shared resources among multiple processes.  
+
+### **1. Lock**  
+
+A `Lock` is a synchronization primitive that allows only one process to access a critical section at a time. It prevents race conditions by ensuring exclusive access.  
+
+**Key Methods**  
+- **`acquire(block=True, timeout=None)`**: Locks the lock, optionally with a timeout.  
+- **`release()`**: Releases the lock.  
 
 
+**Example: Using `Lock`**  
+```python
+from multiprocessing import Process, Lock
+import time
 
+def worker(lock, i):
+    lock.acquire()
+    try:
+        print(f"Process {i} is working")
+        time.sleep(1)
+    finally:
+        print(f"Process {i} is done")
+        lock.release()
+
+if __name__ == "__main__":
+    lock = Lock()
+
+    processes = [Process(target=worker, args=(lock, i)) for i in range(5)]
+    
+    for p in processes:
+        p.start()
+    
+    for p in processes:
+        p.join()
+```
+
+Using with statement
+
+```python
+from multiprocessing import Process, Lock
+import time
+
+def worker(lock, i):
+    with lock:  # Automatically acquires and releases the lock
+        print(f"Process {i} is working")
+        time.sleep(1)
+        print(f"Process {i} is done")
+
+if __name__ == "__main__":
+    lock = Lock()
+
+    processes = [Process(target=worker, args=(lock, i)) for i in range(5)]
+    
+    for p in processes:
+        p.start()
+    
+    for p in processes:
+        p.join()
+```
+
+---
+
+### **2. Semaphore**  
+
+A `Semaphore` is a more flexible synchronization primitive that allows a limited number of processes to access a resource simultaneously. It manages a counter, decrementing it when a process acquires the semaphore and incrementing it when released.  
+
+**Key Methods**  
+- **`acquire(block=True, timeout=None)`**: Decrements the semaphore counter, blocking if needed.  
+- **`release()`**: Increments the semaphore counter.  
+
+**Example: Using `Semaphore`**  
+```python
+from multiprocessing import Process, Semaphore
+import time
+
+# Allow 2 processes to work simultaneously
+sem = Semaphore(2)
+
+def worker(sem, i):
+    sem.acquire()
+    try:
+        print(f"Process {i} is working")
+        time.sleep(2)
+    finally:
+        print(f"Process {i} is done")
+        sem.release()
+
+if __name__ == "__main__":
+    processes = [Process(target=worker, args=(sem, i)) for i in range(5)]
+    
+    for p in processes:
+        p.start()
+    
+    for p in processes:
+        p.join()
+```
+Using with statement
+```python
+from multiprocessing import Process, Semaphore
+import time
+
+# Allow 2 processes to work simultaneously
+sem = Semaphore(2)
+
+def worker(sem, i):
+    with sem:  # Automatically acquires and releases the semaphore
+        print(f"Process {i} is working")
+        time.sleep(2)
+        print(f"Process {i} is done")
+
+if __name__ == "__main__":
+    processes = [Process(target=worker, args=(sem, i)) for i in range(5)]
+    
+    for p in processes:
+        p.start()
+    
+    for p in processes:
+        p.join()
+```
+
+---
+
+**Key Differences Between Lock and Semaphore**  
+
+| **Feature**           | **Lock**                  | **Semaphore**           |
+|----------------------|----------------------------|------------------------|
+| **Access Control**    | One process at a time     | Multiple processes allowed |
+| **Counter**           | No counter                | Maintains a counter     |
+| **Use Case**          | Mutual exclusion          | Resource pooling        |
+| **Exceptions Raised** | `RuntimeError` on double release | `ValueError` if counter exceeds initial value |
+
+---
+
+**When to Use**  
+- **Lock**: When only one process should access a resource at a time.  
+- **Semaphore**: When a limited number of processes can access a resource simultaneously, like a database connection pool or API rate limiter.  
 
