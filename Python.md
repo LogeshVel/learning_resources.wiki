@@ -196,6 +196,24 @@ fabs (provided by math module) - positive floating point number
 
 [format-examples](https://docs.python.org/3/library/string.html#format-examples)
 
+```python
+a = "Logesh"
+
+print(f'{a:20}')  # Logesh              
+print(f'{a:<20}') # Logesh              
+print(f'{a:_<20}')# Logesh______________
+print(f'{a:>20}') #               Logesh
+print(f'{a:^20}') #       Logesh       
+
+a = 0.96349       
+print(f'{a:.2%}') # 96.35%
+
+a = 10000.242353  
+print(f'{a:.3f}') # 10000.242
+print(f'{a:,.2f}')# 10,000.24
+print(f'{a:.0e}') # 1e+04
+```
+
 ![image](https://user-images.githubusercontent.com/69865283/197389989-67baa12d-aa67-4c62-82df-a23b135af643.png)
 
 ![image](https://user-images.githubusercontent.com/69865283/197390686-3eac5a4b-eb09-4981-ab6b-9004513554c0.png)
