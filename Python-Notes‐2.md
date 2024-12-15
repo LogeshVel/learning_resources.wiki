@@ -1353,3 +1353,161 @@ if __name__ == "__main__":
 - _Unique Choice_: Ensure the sentinel value is distinct and cannot be confused with valid data.
 - _Type Selection_: Common sentinel values include None, -1, "", float('inf'), or custom objects.
 
+### Queues
+
+A **Multiprocessing Queue** in Python is a thread and process-safe queue provided by the `multiprocessing` module. It allows multiple processes to communicate by sharing data efficiently.
+
+**How to Use Multiprocessing Queue**
+1. **Import the Module**:
+   ```python
+   from multiprocessing import Process, Queue
+   ```
+
+2. **Creating a Queue**:
+   ```python
+   q = Queue(maxsize=5)  # Optional maxsize argument
+   ```
+
+3. **Adding Items to the Queue (Put)**:
+   ```python
+   q.put("Hello")
+   q.put(42)
+   ```
+
+4. **Retrieving Items from the Queue (Get)**:
+   ```python
+   item = q.get()
+   print(item)
+   ```
+
+---
+
+**Example: Producer-Consumer Model**
+```python
+from multiprocessing import Process, Queue
+import time
+
+# Function for adding items to the queue
+def producer(q):
+    for i in range(5):
+        q.put(i)
+        print(f"Produced: {i}")
+        time.sleep(1)
+
+# Function for consuming items from the queue
+def consumer(q):
+    while True:
+        item = q.get()
+        print(f"Consumed: {item}")
+        if item == 4:  # Stop after consuming the last item
+            break
+
+if __name__ == "__main__":
+    q = Queue()
+
+    p1 = Process(target=producer, args=(q,))
+    p2 = Process(target=consumer, args=(q,))
+
+    p1.start()
+    p2.start()
+
+    p1.join()
+    p2.join()
+```
+
+---
+
+**Key Methods of Multiprocessing Queue**
+- **`put(item)`**: Adds an item to the queue.
+- **`get()`**: Removes and returns an item from the queue.
+- **`empty()`**: Returns `True` if the queue is empty.
+- **`full()`**: Returns `True` if the queue is full.
+- **`qsize()`**: Returns the approximate size of the queue (not guaranteed to be accurate).
+
+---
+
+**Considerations**
+- Avoid using `empty()`, `full()`, and `qsize()` in critical sections as the values can change unexpectedly due to process scheduling.
+- Always use process-safe techniques to avoid deadlocks or race conditions.
+
+> **Like Pipe q.get() is a blocking code which will wait indefinitely to get the element. If there is not put but we try to get then that code waits forever.**
+
+The `timeout` parameter in Python's `multiprocessing.Queue` is used with the `put()` and `get()` methods to limit the time a process waits when interacting with the queue. If the specified time is exceeded, a `queue.Full` or `queue.Empty` exception is raised, depending on the operation.
+
+**How `timeout` Works**
+1. **`put(item, block=True, timeout=None)`**:
+   - **`block=True` (default)**: The process waits until space is available or `timeout` is reached.
+   - **`block=False`**: The process raises `queue.Full` if the queue is full immediately.
+   - **`timeout=None` (default)**: Waits indefinitely if `block=True`.
+
+---
+
+2. **`get(block=True, timeout=None)`**:
+   - **`block=True` (default)**: The process waits until an item is available or `timeout` is reached.
+   - **`block=False`**: Raises `queue.Empty` if the queue is empty immediately.
+   - **`timeout=None` (default)**: Waits indefinitely if `block=True`.
+
+---
+
+**Examples**
+Using `put()` with `timeout`
+```python
+from multiprocessing import Process, Queue
+import time
+
+def producer(q):
+    for i in range(5):
+        try:
+            q.put(i, block=True, timeout=2)
+            print(f"Produced: {i}")
+        except Exception as e:
+            print(f"Queue full! Could not produce {i}")
+        time.sleep(1)
+
+if __name__ == "__main__":
+    q = Queue(maxsize=2)
+    p = Process(target=producer, args=(q,))
+    p.start()
+    p.join()
+```
+
+---
+
+Using `get()` with `timeout`
+```python
+from multiprocessing import Process, Queue
+import time
+
+def consumer(q):
+    while True:
+        try:
+            item = q.get(block=True, timeout=2)
+            print(f"Consumed: {item}")
+        except Exception as e:
+            print("Queue empty! Exiting...")
+            break
+
+if __name__ == "__main__":
+    q = Queue()
+    q.put(1)
+    q.put(2)
+
+    p = Process(target=consumer, args=(q,))
+    p.start()
+    p.join()
+```
+
+---
+
+**Key Points**
+- **Default Behavior**: If `timeout` is not specified, it waits indefinitely.
+- **When to Use**: Use `timeout` to avoid processes getting stuck while waiting for items or space in the queue.
+- **Exceptions Raised**:
+  - `queue.Full`: When `put()` fails due to a full queue.
+  - `queue.Empty`: When `get()` fails due to an empty queue.
+
+
+
+
+
+
