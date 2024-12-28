@@ -1,3 +1,14 @@
+# Python packaging
+
+[Python Packaging — pyproject.toml](https://medium.com/towardsdev/python-packaging-pyproject-toml-50320189a06f)
+
+[Python Namespace Packages](https://medium.com/@LogeshSakthivel/python-namespace-packages-985a8672e900)
+
+References: 
+
+- [Packaging python](https://packaging.python.org/en/latest/)
+- [Setup tools - doc](https://setuptools.pypa.io/en/stable/index.html)
+
 # mypy
 
 **Mypy** is a static type checker for Python. It allows developers to add type annotations to their Python code, making the codebase easier to understand, maintain, and debug. Mypy checks the types at **compile time**, not at runtime, ensuring that potential type errors are caught early.
