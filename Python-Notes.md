@@ -2634,6 +2634,12 @@ Pickle supports multiple protocols:
 
 # NOQA
 
+noqa = NO-QA (NO Quality Assurance)
+
+It's generally used in Python code to ignore [PEP8](https://www.python.org/dev/peps/pep-0008/) warnings.
+
+Lines with #noqa at the end will be ignored by linter programs and won't raise any warnings.
+
 In Python, # noqa is a comment directive that tells linters and code style checkers like flake8 and pycodestyle to ignore any errors or warnings on that particular line.
 
 ```python
