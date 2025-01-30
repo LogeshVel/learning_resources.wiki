@@ -1,3 +1,6 @@
+DHCP - Lease
+https://www.linkedin.com/pulse/deep-dive-dhcp-lease-time-client-behavior-lasya-gayathri-muramalla-yohhc
+
 In the DHCP Discover process, the host asks for the Subnet mask, Router(Default Gateway) , Domain Name Server in the OPtions
 
 ![image](https://user-images.githubusercontent.com/69865283/196035596-4d78da91-5752-47a5-8bc5-6edf41b8669f.png)
