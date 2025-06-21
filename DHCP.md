@@ -1,6 +1,34 @@
 DHCP - Lease
 https://www.linkedin.com/pulse/deep-dive-dhcp-lease-time-client-behavior-lasya-gayathri-muramalla-yohhc
 
+## DHCP INFORM
+
+https://www.linkedin.com/advice/3/what-dhcpinform-message-how-can-you-use-dhcp-qrhjc
+
+PCAP: https://www.cloudshark.org/captures/19585c567c37
+
+A DHCPINFORM packet is a type of DHCP (Dynamic Host Configuration Protocol) message that a client sends to a DHCP server to request additional configuration parameters, like DNS server addresses or gateway information, without requesting a new IP address lease. It's used when a client already has an IP address, potentially from manual configuration or another DHCP server, and needs supplementary network settings. The server responds with a DHCPACK message containing the requested information. 
+
+Here's a more detailed explanation:
+
+**DHCP Basics:**
+
+DHCP automates the process of assigning IP addresses and other network configuration parameters to devices on a network. Typically, a client goes through a four-step process (DHCPDISCOVER, DHCPOFFER, DHCPREQUEST, DHCPACK) to obtain an IP address lease from a server. 
+
+**DHCPINFORM Purpose:**
+Sometimes, a device already has an IP address, perhaps through static configuration or another DHCP server. In such cases, the device might need additional information, like DNS server addresses, gateway information, or custom options. Instead of going through the entire DHCP lease process, it can send a DHCPINFORM message to a DHCP server. 
+
+**DHCPINFORM Process:**
+The client sends a DHCPINFORM message to the server, requesting specific configuration parameters. 
+The server receives the DHCPINFORM and, if it has the requested information, sends back a DHCPACK message. 
+The client receives the DHCPACK and uses the provided information. 
+
+**Key Differences:**
+Unlike a standard DHCP request, the client sending a DHCPINFORM does not need to renew or release its existing IP address lease. 
+The server doesn't need to update its lease database when responding to a DHCPINFORM. 
+
+---
+
 In the DHCP Discover process, the host asks for the Subnet mask, Router(Default Gateway) , Domain Name Server in the OPtions
 
 ![image](https://user-images.githubusercontent.com/69865283/196035596-4d78da91-5752-47a5-8bc5-6edf41b8669f.png)
