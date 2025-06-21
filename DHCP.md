@@ -29,6 +29,58 @@ The server doesn't need to update its lease database when responding to a DHCPIN
 
 ---
 
+## DHCPNAK
+
+A DHCPNAK (Negative Acknowledgement) message is sent by a DHCP server to a client to indicate that the requested IP address is invalid or cannot be assigned. This usually happens when the IP address is already in use by another device, or when the client's lease has expired or is no longer valid. In essence, the server is rejecting the client's request for a specific IP address. 
+
+Here's a breakdown of when DHCPNAK is used:
+
+**IP Address Already in Use:**
+If a client requests an IP address that the server knows is currently assigned to another device, it will send a DHCPNAK. 
+
+**Invalid IP Address Request:**
+If the client requests an IP address outside the scope managed by the DHCP server, or if the requested IP address is invalid for any other reason, the server will send a DHCPNAK. 
+
+**Expired or Invalid Lease:**
+When a client tries to renew an IP address lease but the server's records indicate the lease is no longer valid (e.g., it has expired), the server will send a DHCPNAK. 
+
+**Conflicting Information:**
+If the DHCP server receives conflicting information about an IP address, it may send a DHCPNAK to the client to force a new lease negotiation. 
+
+**Error Conditions:**
+In some cases, DHCPNAK can be triggered by internal errors or misconfigurations on the DHCP server or client. 
+When a client receives a DHCPNAK, it must restart the DHCP lease process to obtain a valid IP address. This typically involves broadcasting a DHCPDISCOVER message to find a suitable DHCP server and initiate a new lease negotiation. 
+
+---
+## DHCPDECLINE 
+
+A DHCPDECLINE message is sent by a DHCP client to a DHCP server to indicate that the IP address offered by the server is already in use on the network. This typically happens during the IP address assignment process when the client detects an address conflict. 
+
+Here's a more detailed explanation:
+
+**DHCP Process:**
+DHCP (Dynamic Host Configuration Protocol) is used to automatically assign IP addresses and other network configuration parameters to devices on a network. 
+
+**IP Address Allocation:**
+When a DHCP-enabled client joins a network, it sends out a DHCPDISCOVER message to locate a DHCP server. The server then offers an IP address to the client via a DHCPOFFER message. 
+
+**DHCPDECLINE in Action:**
+If the client, upon receiving the offer, discovers that the proposed IP address is already in use (e.g., by another device already assigned that address), it sends a DHCPDECLINE message to the server. 
+
+**Server Action:**
+Upon receiving the DHCPDECLINE message, the server will mark the offered IP address as unavailable and may log the event as a possible configuration issue. 
+
+**Purpose of DHCPDECLINE:**
+The DHCPDECLINE message is crucial for preventing IP address conflicts and ensuring proper network operation. It allows the DHCP server to quickly identify and rectify address allocation errors. 
+
+
+
+
+
+
+
+---
+
 In the DHCP Discover process, the host asks for the Subnet mask, Router(Default Gateway) , Domain Name Server in the OPtions
 
 ![image](https://user-images.githubusercontent.com/69865283/196035596-4d78da91-5752-47a5-8bc5-6edf41b8669f.png)
