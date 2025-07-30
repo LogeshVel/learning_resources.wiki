@@ -37,12 +37,20 @@ Parallel computing utilizes multiple processors working simultaneously on differ
 
 Parallel computing requires parallel hardware with multiple processors. Flynn's taxonomy classifies one of four multi-processor architectures based on its instruction streams and data streams:
 
+<img src="https://github.com/user-attachments/assets/0560afb3-25f0-4ad6-bb27-4ca3ad35d897" />
+
+
 ## Single Instruction, Single Data (SISD)
+
+<img src="https://github.com/user-attachments/assets/d7323149-65d5-49d3-bc80-bcd845100da0" />
 
 - Sequential computer with a single processor unit
 - Executes one series of instructions on one data element at a time
 
 ## Single Instruction, Multiple Data (SIMD)
+
+<img src="https://github.com/user-attachments/assets/6c8bc76c-6e4c-4e5f-a001-71426af16834" />
+
 
 - Parallel computer with multiple processing units
 - All processors execute the same instruction simultaneously on different data elements
@@ -51,10 +59,15 @@ Parallel computing requires parallel hardware with multiple processors. Flynn's 
 
 ## Multiple Instruction, Single Data (MISD)
 
+<img src="https://github.com/user-attachments/assets/c7d58cbd-2932-4e75-b3ad-22f99f2db679" />
+
+
 - Each processing unit executes its own series of instructions on the same data stream
 - Not a commonly used architecture due to limited practical applications
 
 ## Multiple Instruction, Multiple Data (MIMD)
+
+<img src="https://github.com/user-attachments/assets/8f88d6a7-710f-45b1-958e-8d150d6209cd" />
 
 - Each processing unit can execute different instructions on different datasets
 - Most commonly used architecture found in multicore PCs, networked clusters, and supercomputers
@@ -72,7 +85,71 @@ Parallel computing requires parallel hardware with multiple processors. Flynn's 
 - Often uses a "host" or "manager" node to distribute work to other nodes and then collect results
 - Less common than SPMD but useful for certain applications
 
+# Memory Architecture
 
+Memory organization and access are crucial factors in parallel computing performance. Even with numerous processors, inefficient memory access can negate potential gains because computer memory typically operates slower than processors, creating potential bottlenecks.
+
+**Shared memory and distributed memory** are the two main memory architectures that support different use cases for** parallel computing.**
+
+## Shared Memory Architecture
+
+All processors access a **global memory address space**, and changes made by one processor to that memory are visible to all others.
+
+<img src="https://github.com/user-attachments/assets/3935dcd4-244a-4945-8903-7e455765e028" />
+
+_**Types of shared memory systems**_
+
+### Uniform Memory Access - UMA
+
+- Processors have equal access speed to memory
+- Symmetric multiprocessing (SMP) is a common UMA architecture
+- Modern multicore processors use SMP architecture
+
+<img src="https://github.com/user-attachments/assets/4a069999-d911-48d2-a8ef-503519830337" />
+
+#### Symmetric Multiprocessing - SMP
+
+<img src="https://github.com/user-attachments/assets/de176010-ebf6-4805-b582-ef6091d9d2db" />
+
+<img src="https://github.com/user-attachments/assets/293b0260-a588-461d-a06e-50a18fd32361" />
+
+### Non-Uniform Memory Access - NUMA
+
+- Often created by connecting multiple SMP systems
+- Processors have varying access speeds to different memory parts
+- All processors can still access all memory
+
+<img src="https://github.com/user-attachments/assets/1baf0782-cc67-4ae3-a216-9ea43a07c379" />
+
+_**Caches in shared memory systems**_
+
+- Each core typically has its own fast, local cache
+- Cache coherency becomes a challenge when updating shared memory
+- Hardware handles cache coherency in multicore processors
+
+_**Advantages and disadvantages**_
+
+- Easier for programming due to simple data sharing
+- May not scale well due to increased bus traffic and synchronization needs
+
+## Distributed Memory
+
+Each processor has its** own local memory and address space**; _no global address space exists_, and processors are connected through a network.
+
+_**Key characteristics**_
+
+- Changes in one processor's memory are not automatically reflected in others
+- Programmers must explicitly define data communication between nodes
+
+_**Advantages and disadvantages**_
+
+- Highly scalable: adding processors increases both processing power and memory
+- Cost-effective using commodity hardware
+- Communication between nodes can be challenging to program
+
+<img src="https://github.com/user-attachments/assets/2ea79dbc-f111-4007-845d-2c4bd6e1448d" />
+
+---
 
 
 
