@@ -235,5 +235,8 @@ _**Practical Applications**_
 - Graphical user interfaces use concurrency to maintain responsiveness during time-consuming operations
 - Large mathematical operations can be divided into subparts for efficient parallel processing
 
+## GIL
+
+<img src="https://github.com/user-attachments/assets/d87a3986-d581-4233-b1bf-d6f0391ce9ea"/>
 
 
