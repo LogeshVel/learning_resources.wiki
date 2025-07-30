@@ -151,13 +151,89 @@ _**Advantages and disadvantages**_
 
 ---
 
+# Process
 
+- A process is an instance of a program executing on a computer
+- It consists of the program's code, data, and state information
+- Each process has its own independent address space in memory
+- Computers can manage hundreds of active processes simultaneously
 
+<img src="https://github.com/user-attachments/assets/6c7331a0-b3b3-41f1-963c-9b0abe9ba6a2" />
 
+# Threads
 
+- Threads are smaller, subelements that exist within a process
+- They represent independent paths of execution through a program
+- Threads are the basic units managed by the operating system for execution
+- Multiple threads within a process share the same address space and resources
 
+<img src="https://github.com/user-attachments/assets/a2351149-5809-4c48-8a07-8de43c90a6a6" />
 
+<img src="https://github.com/user-attachments/assets/2d240680-9016-4781-bbfd-8e2f988fae81" />
 
+_**Comparison of Processes and Threads**_
+
+- Processes are isolated from each other, each with its own address space
+- Threads within the same process can easily share resources and communicate
+- Interprocess communication is possible but requires special mechanisms
+- Threads are generally considered "lightweight" compared to processes
+- Creating and terminating threads typically requires less overhead than processes
+- Switching between threads of the same process is usually faster than switching between different processes
+
+_**Choosing between Threads and Processes**_
+
+- The choice depends on the specific task and operating environment
+- Threads are generally recommended when possible due to their lightweight nature
+- Implementing threads and processes can vary across operating systems and programming languages
+
+# Inter-Process communication - IPC
+
+<img src="https://github.com/user-attachments/assets/e67a3aa2-cc27-4d4f-a67d-b31261c60030" />
+
+# Concurrency
+
+Concurrency refers to the ability of a program to be broken into independent parts that can be executed out of order without affecting the final result. It focuses on how a program is structured and composed of independently executing processes. Concurrent execution does not necessarily mean parallel execution.
+
+**Concurrent Execution**
+- Concurrent processes overlap in time but may not execute simultaneously on a single processor
+- Rapid task-switching can create an illusion of simultaneous execution, but it's not true parallelism
+
+<img src="https://github.com/user-attachments/assets/22c4e3bb-554c-47fb-a0df-be91ae555973" />
+<img src="https://github.com/user-attachments/assets/b179f1bf-abd9-4ad5-97fe-6b1120a3a4f9" />
+
+# Parallel Hardware
+
+- Multicore processors in desktop computers and mobile devices
+- Graphics processing units (GPUs) with numerous specialized cores
+- Computer clusters that distribute processing across multiple systems
+
+<img src="https://github.com/user-attachments/assets/235eee51-1a24-4666-992e-cf28480ca262" />
+
+# Parallel Execution
+
+- Parallel execution requires parallel hardware, such as multiple processors or cores
+- Parallel execution allows multiple tasks to be performed simultaneously, potentially speeding up the overall process
+
+<img src="https://github.com/user-attachments/assets/8d88b37e-2127-4571-83ce-5ea47befb73a" />
+
+<img src="https://github.com/user-attachments/assets/1c2d3e86-f4e6-4e3c-913c-d15e50437fec" />
+
+_**Key Distinctions**_
+
+- Concurrency is about program structure and dealing with multiple things at once
+- Parallelism involves simultaneous execution and doing multiple things at once
+- Concurrency enables potential parallel execution but doesn't guarantee it
+
+_**Use Cases**_
+
+- Concurrent programming is beneficial for I/O-dependent tasks like graphical user interfaces
+- Parallel processing is particularly useful for computation-intensive tasks, such as matrix multiplication
+
+_**Practical Applications**_
+
+- Device drivers for I/O devices (mouse, keyboard, and hard drive) execute concurrently but may not benefit significantly from parallelism
+- Graphical user interfaces use concurrency to maintain responsiveness during time-consuming operations
+- Large mathematical operations can be divided into subparts for efficient parallel processing
 
 
 
