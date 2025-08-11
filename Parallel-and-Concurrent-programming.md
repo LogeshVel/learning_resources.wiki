@@ -304,6 +304,8 @@ if __name__ == "__main__":
 
 By using this structure, you explicitly tell Python: "**Only start a new process if this script is being run as the main program**," effectively breaking the infinite recursion on systems that use the "spawn" method.
 
+> The Python will throw an error if we didn't use the if guard while spawning a new child process to prevent the process explode and crashing the system.
+
 ---
 
 ## The Problem: Recursive Spawning
