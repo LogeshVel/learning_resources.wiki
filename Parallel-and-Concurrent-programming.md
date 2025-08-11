@@ -239,4 +239,96 @@ _**Practical Applications**_
 
 <img src="https://github.com/user-attachments/assets/d87a3986-d581-4233-b1bf-d6f0391ce9ea"/>
 
+<img src="https://github.com/user-attachments/assets/77004edf-2518-4c6f-878b-5f9b3900dc2d" />
+
+<img src="https://github.com/user-attachments/assets/bdfdc050-bfee-4c80-b0b2-63105f4e3b0a" />
+
+
+# Spawn vs Fork process
+
+```python
+import multiprocessing as mp
+
+def worker():
+    print("Worker running")
+
+mp.Process(target=worker).start()
+```
+The above code will create infinite process spawning but we python has the mechanism to thrown an Runtime Error to avoid any crash of our system.
+
+On certain operating systems like **Windows**, this code will create an infinite process spawning loop that can quickly crash your system. On Unix-like systems (Linux, macOS), it will likely run without this issue.
+
+This platform-dependent behavior is due to the different default methods used to create new processes.
+
+-----
+
+## The "Spawn" vs. "Fork" Problem
+
+The `multiprocessing` library uses two main methods to create child processes:
+
+1.  **Spawn**: This is the default method on Windows and macOS. The parent process starts a fresh Python interpreter process. This new process then imports the script that contains the target function. If the code that starts the process (`mp.Process(...).start()`) is not protected, the child process will re-run it upon import, leading to an infinite loop of new processes being created.
+
+      * Parent starts ➡️ Spawns Child 1.
+      * Child 1 imports script ➡️ Re-runs the spawning code ➡️ Spawns Child 2.
+      * Child 2 imports script ➡️ Re-runs the spawning code ➡️ Spawns Child 3... and so on, forever. 💥
+
+2.  **Fork**: This is the default method on Linux. The parent process essentially creates a copy of itself, including its memory state. The child process resumes execution right *after* the `fork` command. It doesn't re-import the entire script, so it doesn't re-execute the process-spawning code. This is why the code would work on Linux without causing a loop.
+
+-----
+
+## The Solution: The `if __name__ == "__main__"` Guard
+
+To make your multiprocessing code safe and cross-platform compatible, you must protect the "entry point" of your program. You do this by placing the code that starts the processes inside an `if __name__ == "__main__":` block.
+
+When a Python script is run directly, the interpreter sets the special variable `__name__` to `"__main__"`. However, when the script is imported by another script (which is what happens in a spawned child process), `__name__` is set to the module's name (i.e., the filename).
+
+This guard ensures the `mp.Process().start()` call is only executed in the main parent process, not in the spawned children.
+
+### Corrected Code
+
+```python
+import multiprocessing as mp
+import time
+
+def worker():
+    print("Worker running")
+    time.sleep(1) # Added a delay to make the output observable
+
+# This is the crucial guard
+if __name__ == "__main__":
+    p = mp.Process(target=worker)
+    p.start()
+    p.join() # It's good practice to wait for the process to finish
+    print("Main process finished")
+```
+
+By using this structure, you explicitly tell Python: "**Only start a new process if this script is being run as the main program**," effectively breaking the infinite recursion on systems that use the "spawn" method.
+
+---
+
+## The Problem: Recursive Spawning
+
+On Windows, when you start a new process with `mp.Process().start()`, Python must launch a new interpreter and re-import your script to find the `worker` function.
+
+Here's the chain of events causing the crash:
+
+1.  **Main Process Starts**: Your script begins running.
+2.  **Enters Loop**: It hits the `for` loop and calls `p.start()` to create the first child process.
+3.  **Child Process Imports Script**: The new child process starts and, to do its job, it **imports your entire script** from the top.
+4.  **Child Process Enters Loop**: Because the `for` loop is at the top level of the script (not inside the `if __name__ == "__main__":` guard), the child process *also* runs this loop.
+5.  **Child Tries to Spawn**: The child process hits `p.start()` and tries to spawn its own child process.
+
+The `RuntimeError` you see is a safety mechanism. Python detects that a child process is trying to start a new process before it has even finished setting itself up ("bootstrapping"), and it stops everything to prevent an infinite loop of processes that would quickly crash your computer.
+
+### The Solution: Use the Guard
+
+By uncommenting the `if __name__ == "__main__":` line and indenting your process-starting code underneath it, you tell Python: "**Only run this part of the code if the script is being executed directly**."
+
+When a child process *imports* the script, the code inside the guard is skipped, breaking the infinite loop.
+
+---
+
+
+
+
 
