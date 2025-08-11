@@ -414,4 +414,23 @@ Threads transition through four main states during their lifecycle:
 * Different programming languages may use varying terminology for thread states
 * Efficient thread management is crucial for concurrent and parallel computing
 
+# Data Races in Concurrent Programming
+
+A data race occurs when two or more threads concurrently access the same memory location AND at least one of those threads is writing to that location to modify its value.
+
+**Anatomy of a data race**
+Even simple operations, like incrementing a numeric value, consist of multiple operations:
+
+**Reading**: A thread reads the existing value from the shared resource
+**Modifying**: The thread performs calculations or modifications based on the value
+**Writing**: The thread writes the new value back to the shared resource
+
+**Challenge of data races**
+Data races can be difficult to debug because:
+
+* They depend on the unpredictable timing of thread scheduling
+* They may occur intermittently, making the problem inconsistent and hard to reproduce
+
+
+
 
