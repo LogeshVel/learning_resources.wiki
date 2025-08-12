@@ -792,5 +792,131 @@ else:
 * Timeouts can prevent infinite waits
 
 
+# Starvation
+
+* Starvation occurs when a process or thread is perpetually denied access to the resources it needs, preventing it from progressing
+* Ideally, threads will take turns accessing shared resources, but this is not guaranteed due to how operating systems schedule thread execution
+* A "greedy" thread frequently holding a lock on a shared resource can lead to other threads being starved out of being able to make progress
+* In simple scenarios with a few equally prioritized threads, starvation is less likely to be a concern; however, thread priorities can significantly impact the likelihood of starvation: higher-priority threads are generally scheduled to execute more often, and lower-priority threads may struggle to gain access to resources
+
+**Implications**
+
+* Starvation can significantly impact system performance and fairness in resource allocation
+* Designers of concurrent systems need to consider thread priorities and the number of concurrent threads to prevent starvation
+* While occasional delays in resource access may be tolerable, persistent starvation can severely hamper the functionality of affected threads
+
+**Why Does Starvation Happen?**
+
+Starvation arises due to several factors:
+
+* **Lock Priority**: If a lock always gives preference to one set of threads (e.g., readers), other threads (e.g., writers) may never get access, leading to starvation.
+
+* **Thread Priority**: High-priority threads can monopolize the CPU or resource, starving lower-priority ones.
+
+* **Unfair Scheduling**: Some thread schedulers in OS or Python runtime can consistently favor certain threads.
+
+* **Greedy Threads**: Threads that hold resources for too long or repeatedly reacquire them can starve other threads.
+
+* **Infinite Loops/Blocking**: Threads that never release a resource can prevent others from accessing it.
+
+# Livelock
+
+* Livelock is a situation in concurrent computing where two or more threads block each other from making progress
+* Unlike deadlock, threads in livelock are actively trying to resolve the problem but fail to make progress
+
+**1. What is Livelock?**
+
+A **livelock** is like a **deadlock**, except the threads **aren’t stuck** — they’re **actively doing something**, but still making no real progress.
+
+**Analogy:**
+Two people trying to pass each other in a narrow hallway:
+
+* Person A moves left to make space.
+* Person B moves left too (same idea).
+* Then both move right.
+* They keep dancing around, **never getting past each other** — that’s a livelock.
+
+**2. Key Difference from Deadlock**
+
+* **Deadlock** → Threads are stuck waiting forever, no movement at all.
+* **Livelock** → Threads are *busy*, constantly reacting to each other, but never making progress.
+
+**3. Python Livelock Example**
+
+Here’s a simulation of two threads that **keep releasing and reacquiring** a lock in a way that prevents either from completing:
+
+```python
+import threading
+import time
+
+lock_a = threading.Lock()
+lock_b = threading.Lock()
+
+def worker1():
+    while True:
+        with lock_a:
+            print("Worker1 acquired Lock A, trying for Lock B")
+            time.sleep(0.1)
+            if lock_b.acquire(blocking=False):
+                print("Worker1 acquired Lock B - work done")
+                lock_b.release()
+                break
+            else:
+                print("Worker1 couldn’t get Lock B, releasing Lock A and retrying")
+        time.sleep(0.1)  # Gives chance to other thread
+
+def worker2():
+    while True:
+        with lock_b:
+            print("Worker2 acquired Lock B, trying for Lock A")
+            time.sleep(0.1)
+            if lock_a.acquire(blocking=False):
+                print("Worker2 acquired Lock A - work done")
+                lock_a.release()
+                break
+            else:
+                print("Worker2 couldn’t get Lock A, releasing Lock B and retrying")
+        time.sleep(0.1)  # Gives chance to other thread
+
+t1 = threading.Thread(target=worker1)
+t2 = threading.Thread(target=worker2)
+
+t1.start()
+t2.start()
+
+t1.join()
+t2.join()
+```
+
+
+**What Happens Here**
+
+1. **Worker1** grabs Lock A, **Worker2** grabs Lock B.
+2. Each tries to acquire the other lock **without blocking**.
+3. If unsuccessful, they release their lock and retry.
+4. Both keep reacting to each other’s moves and releasing locks — **but neither progresses** → **Livelock**.
+
+**4. How to Avoid Livelock**
+
+* **Set backoff/wait times differently** so they don’t always retry in sync:
+
+```python
+time.sleep(random.uniform(0.05, 0.15))
+```
+
+* **Introduce priority** — let one thread keep its lock until done.
+* **Use a single lock** for both resources when possible.
+* **Use try-lock + order** — always acquire locks in a consistent order.
+
+**5. Key Points**
+
+* Livelock wastes CPU because threads keep running without progress.
+* It’s often caused by *overly polite* or *overly reactive* retry logic.
+* Random delays, consistent ordering, or priority assignment usually fix it.
+
+
+# Difference Between Deadlock, Livelock, and Starvation
+
+<img src="https://github.com/user-attachments/assets/392cce74-bb49-477c-a931-dbe2974a4e52" />
 
 
