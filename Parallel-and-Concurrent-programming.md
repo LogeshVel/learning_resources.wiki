@@ -512,12 +512,164 @@ A “try-lock” is a **non-blocking version of the standard lock or mutex** use
 <img alt="image" src="https://github.com/user-attachments/assets/70b0849a-a4f5-4362-9a9b-b21746c12a1f" />
 
 
+# Reader-Writer Locks
+
+> readerwriterlock is the external package we need to install. in-order to use it.
+
+**The Problem with Basic Locks**
+
+Basic locks restrict access to one thread at a time, regardless of whether it's reading or writing. This approach is not always efficient, especially when many threads only need to read shared data.
+
+**Reader-writer locks** (or shared mutexes) offer a more flexible solution for managing concurrent access. They can be locked in one of two modes:
+
+* Shared "READ" mode: Allows multiple threads to read simultaneously
+* Exclusive "WRITE" mode: Restricts access to one thread for writing
+
+**How Reader-Writer Locks Work**
+
+* Multiple threads can acquire a shared read lock concurrently
+* Only one thread can acquire an exclusive write lock at a time
+* When a thread holds a write lock, no other threads can acquire either a read or write lock
+* Write locks cannot be acquired while any read locks are held
+
+**Use Cases and Considerations**
+
+* Reader-writer locks are beneficial when there are significantly more read operations than write operations
+* They can improve performance in scenarios like certain types of database applications
+* A potential downside of reader-writer locks is that they are more complex to implement and typically use more resources than standard mutexes
+* The decision to use reader-writer locks should consider factors such as the ratio of read versus write operations, language-specific implementation details, and whether the lock gives preference to readers or writers
+
+**Best Practices**
+
+* Use reader-writer locks when there are many more reading threads than writing threads; however, if most threads are writing, a standard mutex may be more appropriate
+* Consider the specific requirements and characteristics of your application when choosing between lock types
+
+**1. Definition**
+
+A **Reader–Writer Lock** (also called **RWLock**) is a synchronization primitive that allows:
+
+* **Multiple readers at the same time** (concurrent read access).
+* **Only one writer at a time** (exclusive write access).
+* **No reader can read while a writer is writing** (prevents dirty reads).
+
+It’s used when **reads are more frequent than writes** — so instead of locking the resource for every read (like a normal mutex), you let multiple readers work in parallel and only block when a writer comes in.
 
 
+**2. Why It’s Useful**
+
+* Prevents unnecessary blocking for read-only operations.
+* Improves performance in read-heavy applications.
+* Ensures data integrity when writes occur.
+* Common in:
+
+  * Databases
+  * In-memory caches
+  * File read/write operations
+  * Shared memory in multiprocessing/multithreading
+
+**3. Reader–Writer Lock in Python**
+
+Python’s standard library **does not** have a built-in RWLock, but you can implement one yourself using `threading.Lock` and `threading.Condition`, or use third-party libraries such as:
+
+* **`readerwriterlock`** (`pip install readerwriterlock`)
+* `pyreadwrite`
+* Or write your own class
 
 
+### **3.1 Using `readerwriterlock` Library**
 
+```python
+from readerwriterlock import rwlock
+import threading
+import time
 
+# Create RW lock
+lock = rwlock.RWLockFair()  # Fair: avoids starvation of readers or writers
 
+# Reader example
+def reader_task(id):
+    with lock.gen_rlock():
+        print(f"Reader-{id} is reading")
+        time.sleep(1)
+    print(f"Reader-{id} done")
 
+# Writer example
+def writer_task(id):
+    with lock.gen_wlock():
+        print(f"Writer-{id} is writing")
+        time.sleep(2)
+    print(f"Writer-{id} done")
+
+# Create threads
+threads = []
+for i in range(3):
+    threads.append(threading.Thread(target=reader_task, args=(i,)))
+threads.append(threading.Thread(target=writer_task, args=(1,)))
+threads.append(threading.Thread(target=reader_task, args=(99,)))
+
+# Start and join
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+```
+
+**Key Points:**
+
+* `gen_rlock()` → Generates a **read lock** context manager.
+* `gen_wlock()` → Generates a **write lock** context manager.
+* Multiple `rlock`s can be held at the same time, but a `wlock` blocks all others.
+
+**4. Available Methods in `readerwriterlock`**
+
+Using `rwlock.RWLockFair()` (fair scheduling for readers & writers):
+
+| Method        | Purpose                                |
+| ------------- | -------------------------------------- |
+| `gen_rlock()` | Returns a read lock (context manager)  |
+| `gen_wlock()` | Returns a write lock (context manager) |
+| `acquire()`   | Manually acquire the lock              |
+| `release()`   | Manually release the lock              |
+| `locked()`    | Check if lock is currently held        |
+
+Example with manual acquire/release:
+
+```python
+read_lock = lock.gen_rlock()
+read_lock.acquire()
+# Read-only operations
+read_lock.release()
+```
+
+**5. When to Use Reader–Writer Lock**
+
+✅ Use it when:
+
+* You have **frequent reads** and **infrequent writes**.
+* Multiple threads/processes need **safe read access**.
+* You want **higher concurrency** than a normal mutex.
+
+❌ Avoid when:
+
+* Writes are frequent (can cause reader starvation without fairness policy).
+* Simplicity is more important than performance — then a normal `threading.Lock` might be enough.
+
+**6. Real-World Example**
+
+Imagine you have a shared **cache dictionary** that multiple threads read from but occasionally update:
+
+```python
+cache = {}
+lock = rwlock.RWLockFair()
+
+def read_cache(key):
+    with lock.gen_rlock():
+        return cache.get(key)
+
+def write_cache(key, value):
+    with lock.gen_wlock():
+        cache[key] = value
+```
+
+This allows many readers at once, but ensures writers get exclusive access when updating.
 
