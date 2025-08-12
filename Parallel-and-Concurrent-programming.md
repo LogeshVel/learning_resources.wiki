@@ -493,6 +493,30 @@ When multiple threads concurrently read and write to a shared resource, that can
 * Reentrant mutexes can simplify coding by reducing concerns about what has already been locked
 * Reentrant mutexes can facilitate easier integration of locks into existing code structures; however, there is debate in the programming community about their use, with some arguing for code refactoring to avoid nested locks instead
 
+# Try-Lock
+
+A “try-lock” is a **non-blocking version of the standard lock or mutex** used in multithreaded programming. Try-lock is useful when threads have multiple tasks, and constant blocking for lock acquisition is inefficient.
+
+**Acquiring a Try-Lock**
+
+* If the mutex is available, it gets locked, and the method returns true
+* If the mutex is already held by another thread, it immediately returns false
+* This allows threads to continue with other tasks rather than waiting for the lock
+
+**Advantages of Try-Lock**
+
+* Try-lock provides a way to attempt lock acquisition without forcing threads into a waiting state
+* It prevents unnecessary blocking when threads have other useful tasks to perform; this is particularly useful in scenarios where threads have multiple independent tasks to perform
+* It improves efficiency by allowing threads to switch to alternative tasks when a resource is unavailable, improving resource utilization
+
+<img alt="image" src="https://github.com/user-attachments/assets/70b0849a-a4f5-4362-9a9b-b21746c12a1f" />
+
+
+
+
+
+
+
 
 
 
