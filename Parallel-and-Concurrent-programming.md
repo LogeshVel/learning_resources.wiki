@@ -673,3 +673,124 @@ def write_cache(key, value):
 
 This allows many readers at once, but ensures writers get exclusive access when updating.
 
+
+# Abandoned Lock: A New Form of Deadlock
+
+* An abandoned lock occurs **when a thread acquires a lock on a shared resource and exits before releasing its lock** on that resource, leaving other threads trying to acquire the lock to wait indefinitely
+* When a thread or process acquires a lock and then terminates unexpectedly, it may not release the lock automatically
+* Deadlocks can occur not only through resource competition but also through unexpected thread termination
+
+**1. What is an Abandoned Lock?**
+
+An **abandoned lock** occurs when:
+
+* A thread **acquires a lock** but **never releases it** — usually because:
+
+  * The thread exits unexpectedly
+  * An exception occurs before the `release()` call
+  * The programmer simply forgot to release it
+
+**Problem:**
+Other threads that need the same lock will **wait forever** (deadlock situation).
+
+**2. Why it Happens in Python**
+
+In Python threading:
+
+* If a thread **dies without releasing a lock**, the lock stays acquired until the process ends.
+* Locks are not automatically released when a thread terminates.
+* The `threading.Lock` object does not know whether the owner is still alive — it just sees “locked” and blocks new acquisitions.
+
+**3. Example of an Abandoned Lock**
+
+```python
+import threading
+import time
+
+lock = threading.Lock()
+
+def worker():
+    lock.acquire()
+    print("Lock acquired by worker")
+    # Simulating an exception that prevents release
+    raise RuntimeError("Oops! Something went wrong")
+    lock.release()  # This never runs
+
+t1 = threading.Thread(target=worker)
+t1.start()
+t1.join()
+
+# Now main thread tries to acquire it
+print("Main thread trying to acquire...")
+lock.acquire()  # This will BLOCK forever
+print("Main thread acquired lock")
+```
+
+**What happens here:**
+
+* `t1` acquires the lock but crashes before releasing.
+* The lock remains locked forever → main thread gets stuck.
+
+**4. How to Avoid Abandoned Locks**
+
+**Best Practices:**
+
+**a) Use `with` Statement (Context Manager)**
+
+Always acquire/release in a `with` block — Python will release it even if an exception occurs.
+
+```python
+import threading
+
+lock = threading.Lock()
+
+def worker():
+    with lock:
+        print("Lock acquired safely")
+        raise RuntimeError("Error happens but lock is released automatically")
+
+threading.Thread(target=worker).start()
+```
+
+**b) Use `try...finally`**
+
+If you can’t use `with`, wrap it in `try/finally`:
+
+```python
+lock.acquire()
+try:
+    # Critical section
+    pass
+finally:
+    lock.release()
+```
+
+**c) Use Timeout on Acquire**
+
+Avoid indefinite blocking:
+
+```python
+if lock.acquire(timeout=5):
+    try:
+        print("Got the lock")
+    finally:
+        lock.release()
+else:
+    print("Could not acquire lock in time")
+```
+
+**d) Avoid Complex Logic Inside Locks**
+
+* Keep the locked section as **short** as possible.
+* Do **I/O outside** the locked section when possible.
+
+**5. Key Points**
+
+* **Abandoned locks = potential deadlocks**
+* Python won’t clean up locks for you if the owning thread dies unexpectedly
+* Always use `with lock:` or `try...finally`
+* Timeouts can prevent infinite waits
+
+
+
+
