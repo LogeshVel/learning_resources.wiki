@@ -919,4 +919,139 @@ time.sleep(random.uniform(0.05, 0.15))
 
 <img src="https://github.com/user-attachments/assets/392cce74-bb49-477c-a931-dbe2974a4e52" />
 
+# Condition Variables
+
+* Condition variables serve as a queue for threads waiting for a specific condition to occur
+* They work in conjunction with mutexes to implement a higher-level construct called a monitor
+
+## Limitations of Locks and Mutexes
+
+A lock or mutex restricts multiple threads from accessing a shared resource simultaneously; however, **it doesn't provide a way for threads to signal each other or synchronize** actions efficiently
+
+## Condition Variable Operations
+There are three main operations associated with condition variables:
+
+* **Wait**: Releases the mutex lock and puts the thread to sleep in a queue
+* **Signal**(or notify/wake): Wakes up a single thread from the waiting queue
+* **Broadcast**(or notifyAll/wakeAll): Wakes up all threads in the waiting queue
+
+**1. What is a Condition Variable?**
+
+A **Condition Variable** in Python (`threading.Condition`) is a synchronization primitive that:
+
+* Allows threads to **wait** until some condition is met.
+* Works with an **underlying lock** to protect shared state.
+* Lets one thread **signal** other waiting threads when the condition changes.
+
+Think of it as a “doorbell”:
+
+* Many threads can wait until the “doorbell” is rung.
+* Another thread rings the bell to tell them the state has changed.
+
+ **2. Why Use Condition Variables?**
+
+They are useful when:
+
+* You have **producer–consumer** type problems.
+* One thread needs to **wait** for another to **prepare data**.
+* You need to **coordinate** between threads beyond just locking.
+
+**3. How It Works**
+
+A `Condition` object has:
+
+* An **internal lock** (`RLock` by default).
+* Methods:
+
+  * **`wait()`** → Release the lock and block until notified.
+  * **`wait_for(predicate)`** → Wait until a function returns `True`.
+  * **`notify()`** → Wake **one** waiting thread.
+  * **`notify_all()`** → Wake **all** waiting threads.
+  * **`acquire()` / `release()`** → Manage the underlying lock (usually via `with`).
+
+**4. Basic Example**
+
+Producer–Consumer scenario:
+
+```python
+import threading
+import time
+
+condition = threading.Condition()
+shared_data = None
+
+def consumer():
+    global shared_data
+    with condition:  # Acquire condition's lock
+        print("Consumer waiting for data...")
+        condition.wait()  # Wait until notified
+        print(f"Consumer got data: {shared_data}")
+
+def producer():
+    global shared_data
+    time.sleep(2)  # Simulate work
+    with condition:
+        shared_data = "Hello from producer"
+        print("Producer setting data and notifying")
+        condition.notify()  # Wake one waiting thread
+
+t1 = threading.Thread(target=consumer)
+t2 = threading.Thread(target=producer)
+
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+```
+
+**Flow:**
+
+1. **Consumer** locks the condition, calls `wait()` → releases the lock and waits.
+2. **Producer** locks the condition, updates `shared_data`, calls `notify()` → wakes consumer.
+3. Consumer reacquires lock, resumes work.
+
+**5. `wait_for` Example**
+
+Instead of manually looping and checking, you can do:
+
+```python
+import threading
+import time
+
+condition = threading.Condition()
+data_ready = False
+
+def waiter():
+    with condition:
+        condition.wait_for(lambda: data_ready)
+        print("Data is ready!")
+
+def setter():
+    global data_ready
+    time.sleep(2)
+    with condition:
+        data_ready = True
+        condition.notify_all()
+
+t1 = threading.Thread(target=waiter)
+t2 = threading.Thread(target=setter)
+
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+```
+
+**6. Key Points**
+
+* **Always acquire** the condition’s lock before calling `wait()` or `notify()`.
+* **`wait()`** temporarily releases the lock so other threads can update the condition.
+* **`notify()`** wakes **one** waiting thread; **`notify_all()`** wakes **all**.
+* Use **`wait_for(predicate)`** to avoid manual `while not condition:` loops.
+* Without proper signaling, waiting threads can wait forever.
+
+
+
+
+
 
