@@ -1404,5 +1404,179 @@ To stop cleanly:
 * **Priority queues** (`multiprocessing.JoinableQueue`) to ensure task completion tracking.
 * **Process pools** with `concurrent.futures.ProcessPoolExecutor` — easier for simpler patterns.
 
+# Semaphore
+
+A **semaphore** is a synchronization primitive that controls access to a shared resource by using a counter.
+
+* When a thread/process acquires the semaphore → counter is decremented.
+* When it releases the semaphore → counter is incremented.
+* If the counter is `0`, further acquires will block until it’s released.
+
+
+## Why Use Semaphores?
+
+* To **limit concurrent access** to a resource (e.g., max 3 threads can access at once).
+* To implement **signaling** between threads or processes.
+* To **avoid race conditions**.
+
+> 
+* Threads can acquire a semaphore when its count is positive, decrementing the counter
+* If the counter reaches zero, threads attempting to acquire the semaphore are blocked and queued
+* Threads release the semaphore when done, incrementing the counter and potentially signaling waiting threads
+
+
+
+
+## Types of Semaphores
+
+### Counting Semaphore
+
+* Counter can be any positive integer.
+* Controls how many threads/processes can access a resource **at the same time**.
+* Example: A database connection pool with max 5 concurrent connections.
+
+### Binary Semaphore
+
+* **Special case of counting semaphore** where the counter can only be `0` or `1`.
+* Works like a **gate** — either **locked** (0) or **unlocked** (1).
+* Similar to a mutex, but:
+
+  * **Not owned**: Any thread can release it, not just the one that acquired it.
+  * Often used for **signaling** rather than strict ownership.
+
+
+## Key Methods
+
+Both `threading.Semaphore` and `multiprocessing.Semaphore` support:
+
+* `acquire(blocking=True, timeout=None)` → Decrease counter; block if zero.
+* `release()` → Increase counter; wake up a waiting thread/process.
+* `with semaphore:` → Context manager for acquire/release.
+
+
+## Threading Example – Counting Semaphore
+
+```python
+import threading
+import time
+
+sem = threading.Semaphore(2)  # At most 2 threads can enter
+
+def task(name):
+    print(f"{name} waiting...")
+    with sem:
+        print(f"{name} entered")
+        time.sleep(2)
+        print(f"{name} leaving")
+
+threads = [threading.Thread(target=task, args=(f"Thread-{i}",)) for i in range(4)]
+for t in threads: t.start()
+for t in threads: t.join()
+```
+
+**Behavior:** Only 2 threads run the critical section at the same time.
+
+
+## Threading Example – Binary Semaphore
+
+```python
+import threading
+import time
+
+binary_sem = threading.Semaphore(1)  # Binary semaphore
+
+def critical_section(name):
+    print(f"{name} waiting...")
+    with binary_sem:
+        print(f"{name} entered")
+        time.sleep(2)
+        print(f"{name} leaving")
+
+t1 = threading.Thread(target=critical_section, args=("Thread-1",))
+t2 = threading.Thread(target=critical_section, args=("Thread-2",))
+
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+```
+
+**Behavior:** Only 1 thread can run at a time — similar to a mutex, but no ownership rules.
+
+---
+
+## Multiprocessing Example – Counting Semaphore
+
+```python
+import multiprocessing
+import time
+
+def task(sem, pid):
+    print(f"Process-{pid} waiting...")
+    with sem:
+        print(f"Process-{pid} entered")
+        time.sleep(2)
+        print(f"Process-{pid} leaving")
+
+if __name__ == "__main__":
+    sem = multiprocessing.Semaphore(2)  # Allow 2 processes
+    processes = []
+
+    for i in range(4):
+        p = multiprocessing.Process(target=task, args=(sem, i))
+        processes.append(p)
+        p.start()
+
+    for p in processes:
+        p.join()
+```
+
+## Multiprocessing Example – Binary Semaphore
+
+```python
+import multiprocessing
+import time
+
+def critical_task(sem, pid):
+    print(f"Process-{pid} waiting...")
+    with sem:
+        print(f"Process-{pid} entered")
+        time.sleep(2)
+        print(f"Process-{pid} leaving")
+
+if __name__ == "__main__":
+    binary_sem = multiprocessing.Semaphore(1)  # Binary semaphore
+    processes = []
+
+    for i in range(2):
+        p = multiprocessing.Process(target=critical_task, args=(binary_sem, i))
+        processes.append(p)
+        p.start()
+
+    for p in processes:
+        p.join()
+```
+
+## When to Use
+
+* **Counting Semaphore** → When you want to limit concurrent access (e.g., allow up to N threads).
+* **Binary Semaphore** → When you just need a single permit (e.g., turnstile or signaling).
+* **Mutex/Lock** → When you want strict thread/process ownership rules.
+
+---
+
+# Mutex vs Semaphore
+
+## Binary Semaphore vs Mutex
+
+| Feature      | Binary Semaphore                              | Mutex (Lock)                      |
+| ------------ | --------------------------------------------- | --------------------------------- |
+| Ownership    | No ownership (any thread/process can release) | Owned by the thread that acquires |
+| Value Range  | 0 or 1                                        | N/A (locked/unlocked)             |
+| Usage        | Signaling or simple mutual exclusion          | Strict mutual exclusion           |
+| Process Safe | Yes                                           | Yes                               |
+
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c4702d3b-5190-47f8-9dce-34797892e7f0" />
 
 
