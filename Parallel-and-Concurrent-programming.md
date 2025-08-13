@@ -1196,6 +1196,123 @@ t2.join()
 * **Memory issues** if no limit (`maxsize`) is set.
 
 
+---
+
+# Graceful shutdown problem in the Producer–Consumer pattern
+
+If the producer stops producing but the consumer keeps calling `get()` (or waiting on `condition`), the consumer will wait **forever** unless we signal it to stop.
+
+**Why it happens**
+
+* `queue.get()` or `condition.wait()` blocks until an item arrives.
+* If no new items arrive and no one signals "we’re done", the consumer **never wakes up**.
+
+## Common Solutions
+
+### 1. Use a Sentinel Value
+
+* Special "poison pill" item placed in the queue to tell consumers to stop.
+* Consumer checks for it and exits instead of processing.
+
+Example with `queue.Queue`:
+
+```python
+import threading
+import queue
+import time
+
+SENTINEL = None
+buffer = queue.Queue()
+
+def producer():
+    for i in range(5):
+        buffer.put(f"Item-{i}")
+        time.sleep(0.2)
+    buffer.put(SENTINEL)  # Signal no more items
+
+def consumer():
+    while True:
+        item = buffer.get()
+        if item is SENTINEL:
+            buffer.task_done()
+            break
+        print(f"Consumed {item}")
+        buffer.task_done()
+
+t1 = threading.Thread(target=producer)
+t2 = threading.Thread(target=consumer)
+
+t1.start()
+t2.start()
+
+t1.join()
+t2.join()
+```
+
+
+
+### 2. Use a Shared “Stop” Flag
+
+* Have a shared variable like `stop_requested`.
+* Consumer checks this in a loop along with `condition.wait()`.
+
+Example:
+
+```python
+import threading
+import time
+
+buffer = []
+stop_requested = False
+condition = threading.Condition()
+
+def producer():
+    global stop_requested
+    for i in range(5):
+        with condition:
+            buffer.append(f"Item-{i}")
+            condition.notify()
+        time.sleep(0.2)
+    with condition:
+        stop_requested = True
+        condition.notify_all()  # Wake all waiting consumers
+
+def consumer():
+    while True:
+        with condition:
+            while not buffer and not stop_requested:
+                condition.wait()
+            if stop_requested and not buffer:
+                break
+            item = buffer.pop(0)
+        print(f"Consumed {item}")
+
+t1 = threading.Thread(target=producer)
+t2 = threading.Thread(target=consumer)
+
+t1.start()
+t2.start()
+
+t1.join()
+t2.join()
+```
+
+
+### 3. Timeout-based Waiting
+
+* Use `queue.get(timeout=...)` or `condition.wait(timeout=...)` to periodically check and break out.
+
+Example:
+
+```python
+item = buffer.get(timeout=2)
+```
+
+If the queue is empty for 2 seconds, a `queue.Empty` exception is raised, and you can handle shutdown.
+
+
+✅ **Best practice:**
+For a clean shutdown in **multi-threaded producer–consumer**, the sentinel approach is the most common, especially when you have **multiple consumers** — you send one sentinel per consumer so each gets the stop signal.
 
 
 
