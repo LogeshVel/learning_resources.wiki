@@ -958,6 +958,9 @@ They are useful when:
 
 **3. How It Works**
 
+<img src="https://github.com/user-attachments/assets/19200271-d85b-452f-a8dc-964d0b7b72a5" />
+
+
 A `Condition` object has:
 
 * An **internal lock** (`RLock` by default).
@@ -984,6 +987,8 @@ def consumer():
     global shared_data
     with condition:  # Acquire condition's lock
         print("Consumer waiting for data...")
+        # here we can also add our own condition for the wait method to call. but for this simple usecase its not required.
+        # we can have if shared_data is empty then wait. else consume.
         condition.wait()  # Wait until notified
         print(f"Consumer got data: {shared_data}")
 
@@ -1050,6 +1055,145 @@ t2.join()
 * Use **`wait_for(predicate)`** to avoid manual `while not condition:` loops.
 * Without proper signaling, waiting threads can wait forever.
 
+---
+
+# Producer-Consumer Pattern
+
+
+**1. What is the Producer–Consumer Pattern?**
+
+It’s a **multi-threading design pattern** used when:
+
+* **Producers** generate data and place it into a shared buffer.
+* **Consumers** take data from that buffer and process it.
+* Both run **independently**, but they must be **synchronized** to avoid race conditions.
+
+**Real-world analogy:**
+
+* A factory has workers (producers) making products.
+* Delivery trucks (consumers) take products to customers.
+* There’s a **warehouse** (shared buffer) between them.
+* If the warehouse is full, workers wait.
+* If the warehouse is empty, trucks wait.
+
+**2. Why Do We Need It?**
+
+Without proper synchronization:
+
+* Producer could **overwrite** data before it’s read.
+* Consumer could **read empty data**.
+* Multiple producers/consumers could **corrupt** shared memory.
+
+**3. Key Concepts**
+
+* **Shared Buffer** → Queue (FIFO storage).
+* **Mutual Exclusion** → Prevent multiple threads from changing the buffer at the same time (Locks).
+* **Signaling** → Wake up waiting threads when data/space is available (Condition variables or Semaphores).
+
+**4. Producer–Consumer in Python with `queue.Queue`**
+
+(`queue.Queue` is thread-safe and handles locking/signaling for you.)
+
+```python
+import threading
+import queue
+import time
+import random
+
+buffer = queue.Queue(maxsize=5)  # Shared buffer
+
+def producer():
+    for i in range(10):
+        item = f"Item-{i}"
+        buffer.put(item)  # Waits if buffer is full
+        print(f"Produced {item}")
+        time.sleep(random.uniform(0.2, 0.5))
+
+def consumer():
+    for _ in range(10):
+        item = buffer.get()  # Waits if buffer is empty
+        print(f"Consumed {item}")
+        buffer.task_done()
+        time.sleep(random.uniform(0.3, 0.6))
+
+t1 = threading.Thread(target=producer)
+t2 = threading.Thread(target=consumer)
+
+t1.start()
+t2.start()
+
+t1.join()
+t2.join()
+```
+
+**What happens here:**
+
+* `queue.Queue` automatically uses **locks + conditions**.
+* If `maxsize` is reached, `put()` blocks until there’s space.
+* If queue is empty, `get()` blocks until there’s an item.
+
+
+**5. Producer–Consumer Using Condition Variables (Manual Implementation)**
+
+If we **don’t** use `queue.Queue`, we can implement it ourselves:
+
+```python
+import threading
+import time
+import random
+
+buffer = []
+MAX_SIZE = 5
+condition = threading.Condition()
+
+def producer():
+    for i in range(10):
+        with condition:
+            while len(buffer) == MAX_SIZE:
+                condition.wait()  # Wait until there’s space
+            item = f"Item-{i}"
+            buffer.append(item)
+            print(f"Produced {item}")
+            condition.notify()  # Notify a waiting consumer
+        time.sleep(random.uniform(0.2, 0.5))
+
+def consumer():
+    for _ in range(10):
+        with condition:
+            while not buffer:
+                condition.wait()  # Wait until there’s data
+            item = buffer.pop(0)
+            print(f"Consumed {item}")
+            condition.notify()  # Notify a waiting producer
+        time.sleep(random.uniform(0.3, 0.6))
+
+t1 = threading.Thread(target=producer)
+t2 = threading.Thread(target=consumer)
+
+t1.start()
+t2.start()
+
+t1.join()
+t2.join()
+```
+
+**Here:**
+
+* `condition.wait()` releases the lock and waits.
+* `condition.notify()` wakes a waiting thread.
+* We manually check `while len(buffer) == MAX_SIZE` or `while not buffer` to avoid spurious wakeups.
+
+**6. Benefits**
+
+* Decouples data production from consumption.
+* Improves throughput by allowing concurrent execution.
+* Handles different speeds — producers can work ahead, consumers can catch up.
+
+**7. Common Pitfalls**
+
+* **Deadlock** if neither side signals properly.
+* **Starvation** if one side always gets priority.
+* **Memory issues** if no limit (`maxsize`) is set.
 
 
 
