@@ -1057,7 +1057,7 @@ t2.join()
 
 ---
 
-# Producer-Consumer Pattern
+# Producer-Consumer Pattern - Threads
 
 
 **1. What is the Producer–Consumer Pattern?**
@@ -1313,6 +1313,96 @@ If the queue is empty for 2 seconds, a `queue.Empty` exception is raised, and yo
 
 ✅ **Best practice:**
 For a clean shutdown in **multi-threaded producer–consumer**, the sentinel approach is the most common, especially when you have **multiple consumers** — you send one sentinel per consumer so each gets the stop signal.
+
+# Producer and Consumer Pattern - Process
+
+
+## 1. What is the Producer–Consumer Pattern?
+
+* **Producer**: generates data (tasks, items, etc.) and puts them into a shared buffer/queue.
+* **Consumer**: takes data from the shared buffer and processes it.
+* **Goal**: Decouple data production from data consumption so they can run in parallel.
+
+In **multiprocessing**, producers and consumers run in **separate processes** and communicate via **inter-process communication (IPC)** — most commonly, a `multiprocessing.Queue`.
+
+
+
+## 2. Why Multiprocessing Instead of Threading?
+
+* **Threading** is limited by Python’s **GIL** (Global Interpreter Lock), which prevents true parallel execution of CPU-bound code.
+* **Multiprocessing** spawns separate processes, each with its own Python interpreter and memory space → true parallelism.
+
+
+## 3. Multiprocessing Producer–Consumer Example
+
+Using `multiprocessing.Queue`:
+
+```python
+import multiprocessing
+import time
+import random
+
+SENTINEL = None  # Stop signal
+
+def producer(queue, producer_id):
+    for i in range(5):
+        item = f"Producer-{producer_id} Item-{i}"
+        print(f"[Producer-{producer_id}] Producing {item}")
+        queue.put(item)
+        time.sleep(random.uniform(0.2, 0.5))
+    queue.put(SENTINEL)  # Send stop signal
+
+def consumer(queue, consumer_id):
+    while True:
+        item = queue.get()
+        if item is SENTINEL:
+            print(f"[Consumer-{consumer_id}] Stopping")
+            queue.put(SENTINEL)  # Pass sentinel to other consumers
+            break
+        print(f"[Consumer-{consumer_id}] Consumed {item}")
+        time.sleep(random.uniform(0.3, 0.6))
+
+if __name__ == "__main__":
+    queue = multiprocessing.Queue()
+
+    # Multiple producers
+    producers = [multiprocessing.Process(target=producer, args=(queue, i)) for i in range(2)]
+    consumers = [multiprocessing.Process(target=consumer, args=(queue, i)) for i in range(2)]
+
+    for p in producers:
+        p.start()
+    for c in consumers:
+        c.start()
+
+    for p in producers:
+        p.join()
+    for c in consumers:
+        c.join()
+```
+
+### 4. How This Works
+
+1. **Queue** is the shared buffer between processes.
+2. **Producers** create items and put them in the queue.
+3. **Consumers** take items from the queue and process them.
+4. **Sentinel value (`None`)** tells consumers to stop.
+
+
+
+## 5. Why Use a Sentinel in Multiprocessing?
+
+In **multiprocessing**, consumers block indefinitely on `queue.get()` if no items arrive.
+To stop cleanly:
+
+* Send **one sentinel per consumer** so each process knows when to exit.
+* Or, as in the above example, **pass the sentinel along** until all consumers receive it.
+
+
+## 6. Variations
+
+* **Multiple producers** and **multiple consumers** — requires more sentinels.
+* **Priority queues** (`multiprocessing.JoinableQueue`) to ensure task completion tracking.
+* **Process pools** with `concurrent.futures.ProcessPoolExecutor` — easier for simpler patterns.
 
 
 
