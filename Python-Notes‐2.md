@@ -768,6 +768,10 @@ Semaphores are versatile and powerful synchronization tools, ideal for managing 
 
 ## Race condition
 
+> Data race is one kind of Race condition. And there are other race conditions as well.
+
+https://github.com/LogeshVel/learning_resources/wiki/Parallel-and-Concurrent-programming#data-race
+
 **What is a Race Condition?**
 
 A **race condition** occurs in a multi-threaded program when multiple threads access shared resources (e.g., variables, files) simultaneously and at least one thread modifies the resource. The final outcome depends on the timing or sequence of thread execution, leading to **unpredictable results**.
@@ -784,14 +788,20 @@ Let's look at an example where multiple threads increment a shared counter:
 
 ```python
 import threading
+import time
 
 # Shared resource
 counter = 0
 
 def increment():
     global counter
-    for _ in range(100000):
-        counter += 1  # Critical section: race condition occurs here
+    for _ in range(10000):
+        # counter += 1  # Critical section: race condition occurs here
+        # somehow the CPython runs this code as Atomic instruction so data race didn't occur. Now i will break down the update step in 3 steps.
+        v = counter
+        v += 1
+        time.sleep(0.000001)
+        counter = v
 
 # Create two threads
 thread1 = threading.Thread(target=increment)
