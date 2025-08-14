@@ -1645,29 +1645,32 @@ A **data race** is a **specific type of race condition** where:
 **Example (data race in Python):**
 
 ```python
+import time
 import threading
 
-shared_data = 0
+value = 0
 
-def writer():
-    global shared_data
-    for _ in range(1000000):
-        shared_data += 1  # write
+def increment():
+    global value
+    for _ in range(100000):
+        val = value  # read
+        val += 1                    # modify
+        time.sleep(0.000001)        # force context switch
+        value = val  # write
 
-def reader():
-    global shared_data
-    for _ in range(1000000):
-        _ = shared_data  # read
+if __name__ == "__main__":
 
-t1 = threading.Thread(target=writer)
-t2 = threading.Thread(target=reader)
+    t1 = threading.Thread(target=increment)
+    t2 = threading.Thread(target=increment)
 
-t1.start()
-t2.start()
-t1.join()
-t2.join()
+    t1.start()
+    t2.start()
+    t1.join()
+    t2.join()
 
-print(shared_data)  # Result is unpredictable
+    print("Expected:", 2 * 100000)
+    print("Actual:", value)
+
 ```
 
 Here:
@@ -1675,6 +1678,78 @@ Here:
 * Writer is **writing**.
 * Reader is **reading** at the same time.
 * No locks → **data race**.
+
+## Data race in Multiprocessing
+
+Data races can occur in multiprocessing, but the situation is a bit different from threads.
+
+### Why multiprocessing is different
+
+* In **threading**, threads share the same memory space, so a race happens naturally if multiple threads touch the same variable without synchronization.
+* In **multiprocessing**, each process has **its own separate memory space** by default, so normal Python variables are **not** shared — which means you *can’t* have a data race on a normal variable between processes.
+
+
+### When data races can happen in multiprocessing
+
+A race can occur if you **explicitly share memory** between processes, for example:
+
+* Using `multiprocessing.Value` or `multiprocessing.Array` (shared C-level memory).
+* Using `multiprocessing.shared_memory` (Python 3.8+).
+* Using memory-mapped files (`mmap`).
+* Using some database or file without locking.
+
+In these cases, **two processes can modify the same memory concurrently**, causing lost updates just like in threading.
+
+
+### Data race with `multiprocessing.Value`
+
+```python
+from multiprocessing import Process, Value
+import time
+
+def increment(shared_counter):
+    for _ in range(100000):
+        val = shared_counter.value  # read
+        val += 1                    # modify
+        time.sleep(0.000001)        # force context switch
+        shared_counter.value = val  # write
+
+if __name__ == "__main__":
+    counter = Value('i', 0)  # 'i' = signed int, shared memory
+
+    p1 = Process(target=increment, args=(counter,))
+    p2 = Process(target=increment, args=(counter,))
+
+    p1.start()
+    p2.start()
+    p1.join()
+    p2.join()
+
+    print("Expected:", 2 * 100000)
+    print("Actual:", counter.value)
+```
+
+**Possible output:**
+
+```
+Expected: 200000
+Actual: 134527
+```
+
+
+### How to avoid multiprocessing data races
+
+* Use a `multiprocessing.Lock`:
+
+```python
+def increment(shared_counter, lock):
+    for _ in range(100000):
+        with lock:
+            shared_counter.value += 1
+```
+
+* Or use `multiprocessing.Manager()` objects, which handle synchronization internally.
+* Or design processes to **pass messages via `multiprocessing.Queue`** instead of sharing memory directly.
 
 
 
