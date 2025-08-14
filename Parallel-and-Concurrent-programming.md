@@ -1580,3 +1580,126 @@ if __name__ == "__main__":
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c4702d3b-5190-47f8-9dce-34797892e7f0" />
 
 
+# Race condition vs Data Race
+
+
+## Race Condition
+
+**Definition:**
+A race condition happens when the **program’s correctness** depends on the **timing or interleaving** of threads/processes.
+If execution order changes, the output changes — often leading to bugs.
+
+> Race conditions are flaws in the timing or order of a program's execution that cause incorrect behavior
+They are often more difficult to detect and prevent than data races
+
+**Key Points:**
+
+* Caused by **unsynchronized access** to shared resources.
+* Can happen even without simultaneous access (e.g., bad logic relying on timing).
+* Happens in **multi-threaded or multi-process** environments.
+
+**Example (Python, threading):**
+
+```python
+import threading
+
+counter = 0
+
+def increment():
+    global counter
+    for _ in range(1000000):
+        counter += 1
+
+t1 = threading.Thread(target=increment)
+t2 = threading.Thread(target=increment)
+
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+
+print(counter)  # Expected 2,000,000 but often less
+```
+
+**Why?**
+Both threads read the old value and write back at the same time → lost updates.
+
+
+## Data Race
+
+**Definition:**
+A **data race** is a **specific type of race condition** where:
+
+> Data races occur when two or more threads concurrently access the same memory location, with at least one thread writing to or changing that memory value. This can lead to threads overwriting each other or reading incorrect values. Data races can be detected using automated tools and prevented by ensuring mutual exclusion for shared resources
+
+1. **Two or more threads** access the same variable **concurrently**.
+2. At least one of the accesses is a **write**.
+3. There is **no synchronization** (e.g., no locks).
+
+**Key Points:**
+
+* Always involves **shared data**.
+* Always causes undefined behavior (in languages like C++); in Python it causes logical errors.
+* Data race **is** a race condition, but not all race conditions are data races.
+
+**Example (data race in Python):**
+
+```python
+import threading
+
+shared_data = 0
+
+def writer():
+    global shared_data
+    for _ in range(1000000):
+        shared_data += 1  # write
+
+def reader():
+    global shared_data
+    for _ in range(1000000):
+        _ = shared_data  # read
+
+t1 = threading.Thread(target=writer)
+t2 = threading.Thread(target=reader)
+
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+
+print(shared_data)  # Result is unpredictable
+```
+
+Here:
+
+* Writer is **writing**.
+* Reader is **reading** at the same time.
+* No locks → **data race**.
+
+
+
+## Race Condition vs Data Race
+
+> Data races and race conditions are different problems that are often confused due to their similar names
+
+> It's possible to have data races without race conditions and vice versa
+
+> Many race conditions are caused by data races, and many data races lead to race conditions, but they are not dependent on each other
+
+| **Aspect**            | **Race Condition**                                         | **Data Race**                                                           |
+| --------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Definition            | Any bug where outcome depends on timing/order of execution | A race condition involving unsynchronized read/write to the same memory |
+| Involves shared data? | Not necessarily                                            | Always                                                                  |
+| Requires write?       | Not always                                                 | Yes, at least one write                                                 |
+| Fix method            | Synchronization, ordering guarantees, atomic operations    | Locks, atomic operations, thread-safe structures                        |
+
+
+## How to Avoid Both
+
+1. **Locks / Mutexes** – Ensure only one thread can access shared data at a time.
+2. **Atomic Operations** – Use atomic counters or thread-safe primitives.
+3. **Immutable Data** – No write access, only reads.
+4. **Queues / Channels** – Pass data between threads instead of sharing.
+5. **Proper Design** – Avoid depending on execution order when possible.
+
+
