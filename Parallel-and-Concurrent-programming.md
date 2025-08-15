@@ -1912,5 +1912,29 @@ If threads are allowed to advance independently, a thread could start computatio
 
 While **barriers do not protect individual updates to shared variables** (that requires locks or atomic operations), they do prevent race conditions arising from untimely progression—making sure all threads/processes stay in sync across stages where shared state consistency is crucial.
 
+---
 
+# Lock vs Barriers
 
+- **Locks/Mutexes**:  
+  Are used to prevent **data races** by ensuring only one thread or process accesses a shared resource (like a variable or data structure) at a time. They enforce *mutual exclusion* so that critical sections (where shared data is read/written) are protected from concurrent modification—this keeps data safe and consistent.[2][5][8]
+
+- **Barriers**:  
+  Are used to prevent certain types of **race conditions related to sequencing or coordination** (not data races on shared data). Barriers force all threads/processes to reach a specific execution point before any proceed, thus ensuring that operations depending on collective progress or multi-stage computations are correctly synchronized. Barriers do **not** provide mutual exclusion—they coordinate the timing of multiple participants, not direct critical section access.[7][8]
+
+## Key Differences
+
+| Purpose           | Lock/Mutex                              | Barrier                           |
+|-------------------|-----------------------------------------|-----------------------------------|
+| Main Role         | Protect shared data/critical section    | Synchronize execution phases      |
+| Prevent           | Data races (simultaneous data access)   | Race conditions (out-of-sequence) |
+| Enforces          | Only 1 thread in critical section       | All wait until group ready        |
+| Example Use       | Incrementing a shared counter           | Waiting for all to finish phase 1 |
+
+**Summary:**  
+- Use a lock/mutex for direct access protection to shared data.
+- Use a barrier to coordinate program phase progression and process/thread synchronization.
+
+Both prevent "race conditions" in the broader sense, but **mutex = data access safety**, **barrier = execution order safety**.
+
+---
