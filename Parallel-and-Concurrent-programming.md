@@ -1814,6 +1814,32 @@ A barrier is a synchronization primitive used in threading and multiprocessing t
 - **Initialization**: Ensure all workers are ready before starting the main task.
 
 
+### Example
+
+I have 2 threads, one thread will double the number and other will add 3 to it. With the lock we can avoid the Data race, however we still face the inconsistent result due to timing race condition.
+
+To overcome the timing related race condition we can use the Barrier.
+
+we need to decide where to use the barrier. 
+
+flow without barrier
+
+<img src="https://github.com/user-attachments/assets/2a80fede-26bc-48eb-84e9-078dbfe2b3df" />
+
+we make all the threads that add 3 to the variable to execute first and then the thread that doubles the value
+
+<img src="https://github.com/user-attachments/assets/009cdc0d-424f-4bda-942d-c99e8fc30e3e" />
+
+**Code**
+
+<img alt="image" src="https://github.com/user-attachments/assets/1f1bcec7-3267-48e3-9b6e-917bdc817b4a" />
+
+<img src="https://github.com/user-attachments/assets/d6ddbebc-d2d1-4bd3-82dc-a90840beea55" />
+
+> where we place the barrier.wait() matters for the thread to wait and continue. Now this code will first executes all the threads that calls the add 3 and then the doubler thread will get executed until that doubler threads will wait at the begining itself.
+
+
+
 ## Barrier in threading
 
 * Implemented by `threading.Barrier`.
