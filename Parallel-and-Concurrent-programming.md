@@ -1885,5 +1885,32 @@ if __name__ == "__main__":
         p.join()
 ```
 
+> Barriers help **prevent race conditions** by forcing multiple threads or processes to synchronize at a specific point in execution, ensuring all participants have reached a safe state before any advance further.
+
+## How Barriers Prevent Race Conditions
+
+- In concurrent programs, a race condition occurs when multiple threads/processes access and modify shared resources unpredictably, leading to incorrect or inconsistent results.
+- A barrier makes every worker stop and wait until all expected workers reach the barrier.
+- This ensures that shared data or resources have been fully prepared or processed before moving to the next stage—no thread/process can go ahead and use incomplete/unstable data.
+
+### Example Scenario
+
+Suppose each thread/process needs to initialize part of a shared array before all threads/processes start computation:
+1. Each thread initializes its assigned section.
+2. All threads/processes reach a barrier.
+3. Only when all are finished with initialization does anyone start computation, guaranteeing every array section is ready.
+
+If threads are allowed to advance independently, a thread could start computation with uninitialized data from others, causing a data race.
+
+### Why Use Barriers for Race Condition Prevention?
+
+- Coordinates stages: Ensures prerequisite work by all parties is complete before progressing.
+- Avoids accessing shared resources in inconsistent states.
+- Eliminates timing-based errors that happen when one worker gets ahead of others too soon.
+
+### Summary
+
+While **barriers do not protect individual updates to shared variables** (that requires locks or atomic operations), they do prevent race conditions arising from untimely progression—making sure all threads/processes stay in sync across stages where shared state consistency is crucial.
+
 
 
