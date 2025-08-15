@@ -1777,4 +1777,113 @@ def increment(shared_counter, lock):
 4. **Queues / Channels** – Pass data between threads instead of sharing.
 5. **Proper Design** – Avoid depending on execution order when possible.
 
+# Barrier
+
+A barrier is a synchronization primitive used in threading and multiprocessing to coordinate multiple threads or processes so they all wait at a certain point in the program until every participant has reached that point.
+
+> A barrier is a synchronization mechanism for thread coordination
+
+> It serves as a stopping point for a group of threads, preventing them from proceeding until all (or a sufficient number of) threads have reached the barrier
+
+## How a Barrier Works
+
+- Suppose you have several threads or processes working in parallel.
+
+- At some stage, they must all complete a certain part of work before any can move forward.
+
+- Each thread/process calls .wait() on the barrier when it reaches this point.
+
+- The barrier “blocks” each participant when they call .wait(), until all required participants have called .wait().
+
+- Once all participants have arrived, the barrier is lifted simultaneously, and every thread/process can proceed with the next stage of work.
+
+## Why Do We Need Barriers?
+- **Synchronization Across Participants**: Barriers ensure all threads or processes reach a specific stage before any move ahead. This is essential when the next steps depend on everyone finishing their current phase (e.g., parallel computations that need to be combined).
+
+- **Coordination of Phased Work**: In algorithms where work is structured in steps or phases, barriers let you cleanly transition to the next step only after all have completed the previous one.
+
+- **Simplifies Code**: Rather than manually tracking how many threads have finished and using multiple locks or conditions, barriers provide a simple, reusable object to synchronize groups of workers.
+
+
+## Example Use Cases
+
+- **Combining results**: Multiple threads process parts of a dataset. The main thread combines results only after everyone is finished.
+
+- **Phase synchronization**: Multiple stages in a complex algorithm, where all workers must align between stages (e.g., parallel matrix computations, distributed simulation time steps).
+
+- **Initialization**: Ensure all workers are ready before starting the main task.
+
+
+## Barrier in threading
+
+* Implemented by `threading.Barrier`.
+* Useful when you have a fixed number of threads that must all reach a certain stage before continuing.
+* The barrier resets automatically after all participants have passed through.
+
+**Example (threading.Barrier)**
+
+```python
+import threading
+import time
+import random
+
+def worker(barrier, thread_id):
+    print(f"Thread {thread_id} is working...")
+    time.sleep(random.uniform(0.5, 2))  # Simulate work
+    print(f"Thread {thread_id} waiting at barrier")
+    barrier.wait()  # Wait until all threads reach here
+    print(f"Thread {thread_id} passed the barrier")
+
+# Barrier for 3 threads
+barrier = threading.Barrier(3)
+
+threads = [threading.Thread(target=worker, args=(barrier, i)) for i in range(3)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+```
+
+**Output (order may vary):**
+
+```
+Thread 0 is working...
+Thread 1 is working...
+Thread 2 is working...
+Thread 1 waiting at barrier
+Thread 0 waiting at barrier
+Thread 2 waiting at barrier
+Thread 2 passed the barrier
+Thread 0 passed the barrier
+Thread 1 passed the barrier
+```
+
+All threads **start work**, but none pass the barrier until **all 3 reach it**.
+
+
+## Barrier in multiprocessing
+
+```python
+from multiprocessing import Process, Barrier
+import time, random
+
+def worker(barrier, pid):
+    print(f"Process {pid} working...")
+    time.sleep(random.uniform(0.5, 2))
+    print(f"Process {pid} waiting at barrier")
+    barrier.wait()
+    print(f"Process {pid} passed the barrier")
+
+if __name__ == "__main__":
+    # multiprocessing has Barrier only in Python 3.10+ (same API as threading.Barrier)
+    barrier = Barrier(3)
+
+    processes = [Process(target=worker, args=(barrier, i)) for i in range(3)]
+    for p in processes:
+        p.start()
+    for p in processes:
+        p.join()
+```
+
+
 
