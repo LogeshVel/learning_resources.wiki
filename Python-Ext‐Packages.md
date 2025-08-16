@@ -695,4 +695,235 @@ Summary Table
 This detailed explanation and usage guide should help you master these Poetry commands for managing Python projects effectively.
 
 
-# 
+# Pyro5
+
+
+**Pyro5** (**Python Remote Objects 5**) is a **remote method invocation (RMI)** library for Python.
+It lets you call methods on **Python objects located on another machine (or process)** as if they were **local**.
+
+👉 Think of it like **RPC (Remote Procedure Call) for Python objects**, similar to **Java RMI** or a lightweight alternative to **gRPC**.
+
+
+
+* You **expose (publish)** a Python object on one process/machine (the server).
+* Other processes/machines (the clients) **obtain a proxy** to that object.
+* Clients can **call methods on the proxy**, and Pyro5 takes care of the **serialization, network communication, and returning results**.
+
+So, you don’t need to manually manage sockets, serialization, etc.
+
+
+_**How to Use Pyro5**_
+
+**Install**
+
+```bash
+pip install Pyro5
+```
+
+
+**Server (expose an object)**
+
+```python
+import Pyro5.api
+
+@Pyro5.api.expose
+class Calculator:
+    def add(self, a, b):
+        return a + b
+
+# Start a Pyro daemon (server)
+daemon = Pyro5.api.Daemon()  
+uri = daemon.register(Calculator)  
+print("Ready. Object uri =", uri)
+
+daemon.requestLoop()  # keep server running
+```
+
+This server exposes a `Calculator` object.
+
+
+## Client (use the object remotely)
+
+```python
+import Pyro5.api
+
+# Replace with URI printed by server
+uri = "PYRO:obj_123456789@localhost:50000"
+calculator = Pyro5.api.Proxy(uri)
+
+print("3 + 4 =", calculator.add(3, 4))
+```
+
+✅ When you call `calculator.add(3, 4)`, the request goes across the network, executes on the server, and returns the result.
+
+
+**Use Cases Pyro5 Solves**
+
+1. **Distributed Computing**
+
+   * Run computation-heavy objects remotely (on another machine or process) and call them like local functions.
+
+2. **Microservices in Python**
+
+   * Expose Python services without needing REST or gRPC.
+   * Useful for small internal services where full-blown frameworks are overkill.
+
+3. **Multi-Process Coordination**
+
+   * Share Python objects between different processes (even across machines) without manually handling sockets.
+
+4. **Prototyping Distributed Systems**
+
+   * Quick and easy to prototype communication between distributed components.
+
+5. **Reusing Legacy Code**
+
+   * Wrap an old Python module in a Pyro service and expose it without rewriting into HTTP/gRPC APIs.
+
+
+**Comparison with Alternatives**
+
+* **vs. `multiprocessing`** → Pyro5 works across **machines**, not just local processes.
+* **vs. `socket` / `zmq`** → Pyro5 hides serialization, connection handling, and makes remote calls look like local calls.
+* **vs. `gRPC`/REST** → Pyro5 is Python-only, simpler, and object-oriented (not language-agnostic).
+
+
+**When to Use Pyro5**
+
+* You have a **Python-only distributed system**.
+* You want **object-oriented remote calls** instead of message-passing.
+* You’re **prototyping quickly** and don’t want heavy infra like gRPC/REST.
+
+
+# RPyC
+
+
+**RPyC** stands for **Remote Python Call**.
+It’s a **transparent and symmetric RPC (Remote Procedure Call) framework** for Python.
+
+👉 It lets you **call functions, access objects, or even execute code on a remote machine** as if you were working locally.
+
+Think of it as:
+
+* **SSH + Python REPL + RPC combined** 🚀
+
+
+**Key Features**
+
+* **Symmetric**: Both client and server can call each other’s functions/objects.
+* **Transparent**: You don’t have to serialize/deserialize manually; remote objects look like local ones.
+* **Object proxying**: You can directly use remote objects (`list`, `dict`, classes, etc.).
+* **Standard RPC** and **classic service model** (like exposing services).
+
+
+**How to Use RPyC**
+
+Install
+
+```bash
+pip install rpyc
+```
+
+Start a Classic RPyC Server
+
+```python
+# server.py
+import rpyc
+
+class MyService(rpyc.Service):
+    def on_connect(self, conn):
+        print("Client connected")
+
+    def on_disconnect(self, conn):
+        print("Client disconnected")
+
+    def exposed_add(self, x, y):  # exposed_* methods are accessible remotely
+        return x + y
+
+if __name__ == "__main__":
+    from rpyc.utils.server import ThreadedServer
+    t = ThreadedServer(MyService, port=18861)
+    t.start()
+```
+
+
+Client
+
+```python
+# client.py
+import rpyc
+
+conn = rpyc.connect("localhost", 18861)   # connect to server
+print(conn.root.add(5, 7))  # calls exposed_add remotely
+```
+
+✅ Output:
+
+```
+12
+```
+
+
+**Advanced: Transparent Access to Remote Objects**
+
+Unlike Pyro5, **RPyC lets you directly work with remote objects**:
+
+Server:
+
+```python
+# server.py
+import rpyc
+class ListService(rpyc.Service):
+    def exposed_get_list(self):
+        return [1, 2, 3, 4]
+```
+
+Client:
+
+```python
+import rpyc
+conn = rpyc.connect("localhost", 18861)
+
+remote_list = conn.root.get_list()
+print(remote_list)          # [1, 2, 3, 4]
+print(remote_list[0])       # works like a normal list!
+```
+
+⚡ This happens because RPyC wraps the list in a **proxy**, so you don’t need serialization/deserialization explicitly.
+
+
+**Use Cases RPyC Solves**
+
+1. **Distributed Computing**
+
+   * Run Python code remotely (like a lightweight cluster).
+   * Example: Offload heavy computation to another machine.
+
+2. **Remote Object Access**
+
+   * Directly interact with remote objects without converting them into messages or APIs.
+
+3. **Remote Administration**
+
+   * Connect to a Python process on another server and run commands interactively.
+   * (It’s almost like an SSH session but Python-native).
+
+4. **Microservices / Remote APIs**
+
+   * Expose Python functions as services, similar to Pyro5 but with symmetric access.
+
+5. **Testing & Debugging**
+
+   * Access internal state of remote Python processes for inspection/debugging.
+
+**RPyC vs Pyro5**
+
+| Feature          | Pyro5                           | RPyC                                |
+| ---------------- | ------------------------------- | ----------------------------------- |
+| Model            | Expose objects as services      | Direct access to remote objects     |
+| Symmetry         | Mostly client→server            | Both client ↔ server                |
+| Transparency     | Remote calls look local (proxy) | Remote objects feel *exactly* local |
+| Use Case         | Distributed services            | Remote execution & debugging        |
+| Language Support | Python-only                     | Python-only                         |
+
+---
