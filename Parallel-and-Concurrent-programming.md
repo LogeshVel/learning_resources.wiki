@@ -1,3 +1,7 @@
+> Multi-Threads - useful for I/O bounded tasks
+
+> Multi-Process - useful for CPU bounded tasks
+
 # Sequential vs. Parallel Computing
 
 ### Sequential computing
@@ -2018,6 +2022,32 @@ Both prevent "race conditions" in the broader sense, but **mutex = data access s
 - Reusing threads from a pool overcomes the overhead of creating new threads for each task
 - Thread pools are especially advantageous when the task execution time is less than thread creation time
 - Using preexisting threads in a pool can make programs more responsive by eliminating the delay of thread creation
+
+
+# Thread pool
+
+<img src="https://github.com/user-attachments/assets/c94e798a-df0c-4f7e-bc1d-d2ef9373822a" />
+
+
+# Future
+
+<img src="https://github.com/user-attachments/assets/7f81e314-6477-4118-b19a-e6e867623461" />
+
+- Asynchronous tasks allow multiple operations to be accomplished simultaneously
+- Futures are a mechanism for handling the results of asynchronous operations
+- It acts as a placeholder for a result that will be available at a later time
+- A future is like an "I owe you" note for the result of an asynchronous task
+
+<img src="https://github.com/user-attachments/assets/0129e8af-0e14-4256-be3c-e093653b0cec" />
+
+<img src="https://github.com/user-attachments/assets/353d711d-4de6-4f82-bd1a-13a14581b0af" />
+
+
+**Working with Futures**
+
+- Futures are read-only and may not have an immediate result
+- A thread might need to wait for the future to be resolved
+- "Resolving" or "fulfilling" a future means writing the result value to it
 
 
 
