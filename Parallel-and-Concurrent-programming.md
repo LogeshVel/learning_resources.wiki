@@ -2230,6 +2230,149 @@ Summary Table
 - Run the algorithm once before measurement to ensure a consistent cache state
 
 
+# Parallel design stages
+
+Parallel design in programming typically follows a sequence of well-defined stages that help convert a serial (single-threaded) problem into an efficient parallel algorithm. The aim is to maximize concurrency, minimize inter-process communication, and achieve balanced workload distribution across computational units.
+
+<img src="https://github.com/user-attachments/assets/09685f1c-6970-4f98-a012-b776fe21ff1f" />
+
+## Partitioning
+
+
+   - **Goal:** Divide the overall computation and data into smaller independent tasks.
+   - Tasks can be split via **data parallelism** (same operation, different data chunks) or **task parallelism** (different operations on either shared or private data).
+   - Example: In matrix multiplication, each element calculation can be handled as an independent task.
+
+<img src="https://github.com/user-attachments/assets/15b7869c-3ea1-42fe-87d0-bdf8d5de3a90" />
+
+- Partitioning involves dividing the problem into discrete chunks of work for distribution among multiple tasks
+- At this stage of the design process, the focus is on maximum decomposition without considering practical limitations like processor count
+- Different decomposition methods may have varying advantages depending on the problem and hardware
+- **Domain** decomposition and **functional **decomposition offer valuable perspectives on problem-solving in parallel computing
+
+
+### Domain (data) decomposition
+
+- Focuses on dividing the data associated with the problem into small, ideally equal-sized partitions
+- Computations are then associated with the partitioned data
+
+### Functional decomposition
+
+- Begins by considering all computational work required by the program
+- Divides the overall work into separate tasks performing different portions
+- Data requirements for these tasks are a secondary consideration
+
+## Communication
+
+> After decomposing a problem into separate tasks, the next step is to establish communication between tasks. Communication involves coordinating execution and sharing data
+
+<img src="https://github.com/user-attachments/assets/1b6856d7-612a-45f9-8649-f23f5fade1ae" />
+
+
+- **Goal:** Identify and design interactions needed between the tasks.
+- This includes transfer of intermediate data, synchronization signals, barriers, and locking mechanisms.
+- Minimizing communication and avoiding bottlenecks are key to performance.
+
+<img src="https://github.com/user-attachments/assets/b61f78da-c81d-4743-978f-c128075b89d2" />
+
+<img src="https://github.com/user-attachments/assets/5421070d-b33d-4529-87f7-0e276554ca3b" />
+
+<img src="https://github.com/user-attachments/assets/3e566481-ee2c-4a14-be83-1c765ce683a4" />
+
+### Types of Task Communication
+
+1. Independent tasks
+
+- Some problems can be decomposed into tasks that don't require data sharing
+
+2. Interdependent tasks
+
+- Tasks that require information from other tasks to complete their work
+
+### Communication Structures
+
+1. Point-to-point communication
+
+- Direct links between neighboring tasks
+- Suitable when each task communicates with a small number of other tasks
+- Involves sender (producer) and receiver (consumer) roles
+
+2. Collective communication
+
+- Used when tasks need to communicate with a larger group
+- Includes broadcasting (one-to-many) and scattering/gathering (distributing and collecting data)
+
+3. Centralized management
+
+- One task acts as a central coordinator for a group of distributed workers
+- Can become a bottleneck as the number of workers increases
+- Divide-and-conquer strategies can help distribute computation and communication load
+
+### Communication Factors to Consider
+
+1. Synchronous vs. asynchronous communication
+
+- Synchronous (blocking): Tasks wait for communication to complete before continuing
+- Asynchronous (non-blocking): Tasks can perform other work while communication is in progress
+
+2. Performance considerations
+
+- Processing overhead: Time spent on communication versus data processing
+- Latency: Time for a message to travel from sender to receiver
+- Bandwidth: Amount of data that can be communicated per unit of time
+
+
+## Agglomeration
+
+- **Goal:** Combine smaller tasks or groups for more efficient execution.
+- Merge fine-grained tasks to reduce scheduling overhead or communication costs.
+- Helps manage granularity: not too fine (overhead), and not too coarse (missed parallelism).
+
+<img src="https://github.com/user-attachments/assets/84070aa4-2194-47fd-aa51-b619a9b3a631" />
+
+### Granularity
+
+**Fine-grained parallelism**
+
+- Breaks a program into a large number of small tasks
+- Advantages: Allows for better load balancing across processors
+- Disadvantages: Increases overhead for communication and synchronization, resulting in a low computation-to-communication ratio
+
+**Coarse-grained parallelism**
+
+- Splits the program into a small number of large tasks
+- Advantages: Has lower communication overhead, allowing more time for computation
+- Disadvantages: May produce load imbalance, with some tasks processing more data while others remain idle
+
+**Medium-grained parallelism**
+
+- Balances the trade-offs between fine and coarse-grained approaches
+- Often the most efficient solution for general purpose computers
+
+_**Recommendations**_
+
+- Avoid hard-coded limits on the number of tasks
+- Use compile-time or runtime parameters to control granularity
+- Design programs to adapt to changes in the number of available processors
+
+## Mapping
+
+- **Goal:** Allocate tasks to processes, threads, or processors.
+- Tasks need to be mapped in a way that balances load and minimizes idle time, taking into account hardware and resource constraints.[3][5]
+- Consider dynamic vs. static mapping depending on workload variability.
+
+<img src="https://github.com/user-attachments/assets/bb6e1385-ba0b-4a3b-b172-c3e23dafefc8" />
+
+- Mapping is the fourth and final stage of our parallel design process
+- It involves specifying where each established task will be executed
+
+**Applicability**
+
+- Mapping is not applicable for single-processor systems or systems with automated task scheduling
+- It becomes relevant in distributed systems or specialized hardware with multiple parallel processors
+
+
+<img src="https://github.com/user-attachments/assets/f35596e4-157d-4bf5-a839-4f24665da7ad" />
 
 
 
