@@ -2178,6 +2178,8 @@ Summary Table
 - Amdahl's Law is an equation used to estimate the potential speedup of a parallel program
 - It helps determine the effectiveness of parallelizing a program based on its parallelizable portion
 
+> Amdahl's law is great for estimating the speedup that you might achieve by parallelizing a program
+
 <img width="1312" height="573" alt="image" src="https://github.com/user-attachments/assets/ef7e2cde-f588-45c5-afac-069aef086f3e" />
 
 
@@ -2207,5 +2209,28 @@ Summary Table
 - It illustrates why parallel computing is most beneficial for highly parallelizable programs
 - The costs and overhead of parallelization should be weighed against potential benefits
 - Parallelizing everything is not always the best approach, despite the availability of multicore processors
+
+
+# Measuring Speedup and Efficiency
+
+## Calculating Speedup
+
+<img src="https://github.com/user-attachments/assets/21239800-8af6-48c8-aa94-92011f9e1388" />
+
+## Calculating Efficiency
+
+<img src="https://github.com/user-attachments/assets/ec55a3b2-baf1-432a-a813-a846937116d8" />
+
+
+## Benchmarking Best Practices
+
+- Limit other running programs to avoid resource competition
+- Average multiple independent runs to account for execution variability
+- Allow for "warm-up" in environments with just-in-time compilation
+- Run the algorithm once before measurement to ensure a consistent cache state
+
+
+
+
 
 
