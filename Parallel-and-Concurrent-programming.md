@@ -2173,8 +2173,39 @@ Summary Table
 - For example, if one worker takes 60 minutes and two workers take 30 minutes, the speedup is 2
 
 
+# Amdahl's Law
+
+- Amdahl's Law is an equation used to estimate the potential speedup of a parallel program
+- It helps determine the effectiveness of parallelizing a program based on its parallelizable portion
+
+<img width="1312" height="573" alt="image" src="https://github.com/user-attachments/assets/ef7e2cde-f588-45c5-afac-069aef086f3e" />
 
 
+<img src="https://github.com/user-attachments/assets/d5d6e61d-f7db-4211-803f-c41b43210825" />
 
+## Limitations on the Effectiveness of Parallelization
+
+- The degree of parallelization significantly impacts potential speedup 
+- Programs with 90% parallelizable code have a maximum speedup of 10
+- 75% parallelizable programs are limited to a speedup of 4
+- 50% parallelizable programs can achieve a maximum speedup of only 2
+
+**2 Process that can run 95% of our code in parallel so the overall speedup of our entire program is 1.9 times.**
+
+<img src="https://github.com/user-attachments/assets/98c74308-3dec-4faa-b1ab-de84bd262afb" />
+
+**1000 Process, still the speedup stuck at ~20 times**
+
+<img src="https://github.com/user-attachments/assets/3b18117a-e3ac-4f1f-b8d2-b4c157169fed" />
+
+
+<img src="https://github.com/user-attachments/assets/2e1861ed-b807-4e45-a2fe-607a03fe4d7f" />
+
+## Decision-Making in Parallel Programming
+
+- Amdahl's Law helps determine whether parallelizing a program is worthwhile
+- It illustrates why parallel computing is most beneficial for highly parallelizable programs
+- The costs and overhead of parallelization should be weighed against potential benefits
+- Parallelizing everything is not always the best approach, despite the availability of multicore processors
 
 
