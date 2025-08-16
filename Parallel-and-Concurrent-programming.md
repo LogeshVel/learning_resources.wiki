@@ -2002,5 +2002,24 @@ Both prevent "race conditions" in the broader sense, but **mutex = data access s
 - **Span**: Shortest possible execution time with maximum parallelization (sum of critical path times)
 - **Ideal parallelism**: Ratio of work to span, indicating maximum speed improvement
 
+# Challenges with Creating Many Threads
+
+- As more tasks are added, they can spawn a new thread for each one
+- Creating a new thread for each task can lead to inefficiencies because thread creation incurs overhead in terms of processor time and memory usage
+
+## Thread Pools
+
+- Thread pools can be a more efficient alternative to creating individual threads for each task
+- Thread pools maintain a small collection of worker threads that can be reused to execute multiple tasks
+- Submitting tasks to a thread pool is analogous to adding items to a to-do list for worker threads
+
+## Benefits of thread pools
+
+- Reusing threads from a pool overcomes the overhead of creating new threads for each task
+- Thread pools are especially advantageous when the task execution time is less than thread creation time
+- Using preexisting threads in a pool can make programs more responsive by eliminating the delay of thread creation
+
+
+
 
 
