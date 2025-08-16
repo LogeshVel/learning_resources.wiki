@@ -2050,6 +2050,45 @@ Both prevent "race conditions" in the broader sense, but **mutex = data access s
 - "Resolving" or "fulfilling" a future means writing the result value to it
 
 
+# Divide and Conquer Algorithms
+
+- Divide-and-conquer algorithms break down complex problems into smaller, manageable subproblems
+- They are well suited for parallel execution across multiple processors
+
+A divide-and-conquer algorithm is structured in three parts:
+
+**Divide**: The main problem is split into smaller subproblems of roughly equal size
+**Conquer**: Each subproblem is solved recursively
+**Combine**: Solutions to subproblems are merged to form the final solution
+
+
+**Advantages**
+- Subproblems are independent, allowing for parallel execution on different processors
+- Can significantly reduce computation time for large datasets
+
+<img src="https://github.com/user-attachments/assets/4c5c32dd-0e6d-416d-aa92-2ca5ab5410fd" />
+
+<img src="https://github.com/user-attachments/assets/c67f1bb3-3809-4e98-a1f1-806e6498fc30" />
+
+<img src="https://github.com/user-attachments/assets/d948f109-7e9d-4081-83bc-99353479c530" />
+
+<img src="https://github.com/user-attachments/assets/f4927234-4cd3-4c50-bced-0106cc3f585d" />
+
+
+**Example - Single process**
+
+<img src="https://github.com/user-attachments/assets/ca87e09a-446f-4456-bcb2-ba53a5669f90" />
+
+
+**Example - Multi process**
+
+<img src="https://github.com/user-attachments/assets/21ae34cf-f7d2-4af4-868f-9faa007a55ea" />
+
+
+> here the process pool is created for the first time calling that function. Then we have the base class check where the actual work is done in the process pool and return the future object in list(so that we can combine them by looping thru the list). in the else class we have the divide and calling the recursive and adding the both the lists.
+
+> Then we have the sum of futures object in the list comprehension and sum them and return it.
+
 
 
 
