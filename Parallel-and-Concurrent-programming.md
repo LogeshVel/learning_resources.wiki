@@ -1964,3 +1964,43 @@ While **barriers do not protect individual updates to shared variables** (that r
 Both prevent "race conditions" in the broader sense, but **mutex = data access safety**, **barrier = execution order safety**.
 
 ---
+
+# Computational Graphs
+
+> The key to parallel programming is determining which steps within a program can be executed in parallel, and then figuring out how to coordinate them. And one tool to help model how steps in a program relate to each other is a computational graph
+
+- Computational graphs model relationships between program steps
+
+- Graphs visualize which steps can be executed in parallel to help coordinate parallel execution and identify dependencies
+
+## Directed acyclic graphs (DAGs)
+
+- Nodes represent tasks or units of work
+
+- Directed edges indicate progression and dependencies between tasks
+
+<img src="https://github.com/user-attachments/assets/b1f3c840-2f87-43ee-930e-f7140f2cf97b" />
+
+<img src="https://github.com/user-attachments/assets/2f84d3a5-5c3a-4059-bd4d-136da6704894" />
+
+<img src="https://github.com/user-attachments/assets/312c1243-1f48-44a4-9379-8a1a126d273e" />
+
+<img src="https://github.com/user-attachments/assets/890d4046-a330-487a-b6ff-c78e4613a2f4" />
+
+
+**Key Terminology**
+
+- Spawn/fork: Initiates parallel execution paths
+- Sync/join: Synchronizes completion of parallel tasks
+- Asynchronous: Tasks that can occur in any order relative to each other
+- Critical path: Longest sequence of dependent operations in the graph
+
+
+**Analyzing Parallel Potential**
+
+- **Work**: Total execution time on a single processor (sum of all task times)
+- **Span**: Shortest possible execution time with maximum parallelization (sum of critical path times)
+- **Ideal parallelism**: Ratio of work to span, indicating maximum speed improvement
+
+
+
